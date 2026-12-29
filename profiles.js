@@ -2,7 +2,7 @@
 
 // Real links work on GitHub Pages, in a new tab and in a local file preview.
 const tool=db.tools.find(e=>e.id===params.get('tool'));
-const dimensions=['capability',...axes];
+const summaryKeys=()=>['capability',hasValues('quality')?'quality':'functionality',speedKeys()[0],memoryKeys().find(hasValues)||speedKeys()[1]];
 function profileURL(e,key=sheet,preview=showPreview){
   const query=new URLSearchParams({tool:e.id});
   const track=e.tabs.includes(key)?key:e.tabs[0];
@@ -25,12 +25,19 @@ function rank(values,v,higher=true){
   return 1+values.filter(x=>higher?x>v:x<v).length;
 }
 function scoreStrip(e,group){
-  return '<div class="score-strip">'+dimensions.map(k=>{
-    const value=axisValue(e,k),values=group.map(t=>axisValue(t,k));
-    return '<div><h3>'+icon(k==='functionality'?'cols':k)+nice(k)+'</h3>'+
-      '<strong>'+scoreLabel(value)+'</strong><span> / 100</span>'+
-      '<p>Rank <b>'+rank(values,value)+'</b> of '+group.length+' · Median '+scoreLabel(median(values))+'</p></div>';
+  return '<div class="score-strip">'+summaryKeys().map((k,i)=>{
+    const value=axisValue(e,k),values=group.map(t=>axisValue(t,k)).filter(n=>n!=null);
+    return '<div><h3>'+icon(['capability','code','speed','memory'][i])+metricLabel(k)+'</h3>'+
+      '<strong>'+formatted(k,value)+'</strong><span> '+unit(k)+'</span>'+
+      '<p>'+(value==null?'Unreported':'Rank <b>'+rank(values,value,higher(k))+'</b> of '+values.length)+' · Median '+formatted(k,median(values))+'</p></div>';
   }).join('')+'</div>';
+}
+function codeReview(e){
+  const r=entry(e);
+  if(!r?.review||r.failed.length)return '';
+  return '<details class="protocol"><summary>Code quality · '+axisValue(e,'quality')+' / 100 '+sampleTag()+'</summary>'+
+    '<p>Each check on the workload implementation earns 0, 1 or 2 points. The sum multiplied by 5 gives the code quality score. '+(isPreview()?'These marks are fictional. No source review has been performed.':'See the linked evidence for review notes.')+'</p>'+
+    breakdown(Object.entries(reviewFields).map(([key,label])=>[label,r.review[key]+' / 2']))+'</details>';
 }
 function projectSummary(e){
   const facts=[['Stack',esc(e.stack)],['Repo language',display(e,'language')],['License',display(e,'license')],['Created',e.created],['GitHub stars',display(e,'stars')]];
@@ -45,12 +52,12 @@ function projectSummary(e){
 function profileResults(e){
   const r=entry(e),group=rankAxis('capability');
   const demo=PREVIEW_ENABLED&&!cohort?'<label class="toggle"><input id="preview-profile" role="switch" type="checkbox" '+(isPreview()?'checked':'')+'>Sample data</label>':'';
-  const status=isPreview()?'Fictional scores for preview only. No benchmarks run.':
+  const status=isPreview()?'Fictional scores and measurements. No benchmarks or code reviews run.':
     cohort?esc(cohort.environment)+(r?' · '+esc(r.version):'')+' · <a href="'+esc(cohort.evidence)+'">Evidence '+icon('external')+'</a>':'No measured results yet.';
   let html='<div class="profile-status"><span>'+status+'</span>'+demo+'</div>';
   if(!r)return html+'<p class="no-score">No results published for '+esc(e.name)+' in this workload.</p>';
   if(r.failed.length)return html+'<p class="no-score">Ineligible · '+esc(r.failed.join(', '))+'</p>'+
-    breakdown(Object.entries({...r.axes,...r.metrics}).map(([k,v])=>[nice(k),esc(+v.toFixed(3))]));
+    breakdown(Object.entries({...r.axes,...r.metrics}).map(([k,v])=>[metricLabel(k),withUnit(k,v)]));
   return html+scoreStrip(e,group)+'<div class="profile-grid">'+peerCharts(group,e)+
     measurements(group,e)+standings(e,'capability')+'</div>';
 }
@@ -60,7 +67,7 @@ function renderProfile(e){
   document.title=e.name+' · '+titles[sheet]+' | Web Analysis';
   const main=document.querySelector('main'),footer=main.querySelector('footer');
   main.id='profile';
-  main.innerHTML=projectSummary(e)+profileResults(e)+
+  main.innerHTML=projectSummary(e)+profileResults(e)+codeReview(e)+
     '<details class="protocol"><summary>Scoring and test protocol</summary><strong>'+formula+'</strong>'+
     '<p>'+esc(db.profiles[sheet].protocol)+'</p><button class="text" id="rules">Full methodology '+icon('arrow')+'</button></details>'+
     '<p class="metadata">GitHub metadata as of '+date+'. Language, stars and license apply to the entire repository.</p>';
@@ -70,68 +77,82 @@ function renderProfile(e){
   if($('preview-profile'))$('preview-profile').onchange=event=>location.assign(profileURL(e,sheet,event.target.checked).replaceAll('&amp;','&'));
 }
 
-// Plot the same normalized scores as the overview. Each point links to its tool.
-const pairs=[['speed','efficiency'],['speed','capability'],['efficiency','functionality']];
+// Keep the units of each observation. Never treat a missing measurement as zero.
+function pairs(){
+  const [cold,warm]=speedKeys();
+  return [[cold,'peak_rss_mib'],[cold,warm],['median_rss_mib','peak_rss_mib'],[warm,'quality'],[cold,'capability']]
+    .filter(pair=>pair.every(k=>members(sheet).filter(t=>entry(t)?.index!=null).every(t=>axisValue(t,k)!=null)));
+}
 function scatter(group,focus,pairIndex){
-  const [x,y]=pairs[pairIndex];
-  const low=Math.max(0,Math.floor((Math.min(...group.flatMap(t=>[axisValue(t,x),axisValue(t,y)]))-5)/20)*20);
-  const offset=n=>100*(n-low)/(100-low);
-  const ticks=Array.from({length:(100-low)/20+1},(_,i)=>low+i*20).map(n=>
-    '<div class="x-grid" style="left:'+offset(n)+'%"><span>'+n+'</span></div>'+
-    '<div class="y-grid" style="bottom:'+offset(n)+'%"><span>'+n+'</span></div>').join('');
+  const [x,y]=pairs()[pairIndex];
+  function scale(k){
+    const values=group.map(t=>axisValue(t,k));
+    const upper=scaleMax(k,values),step=upper/5;
+    const lower=Math.max(0,Math.floor(Math.min(...values)/step-0.2)*step);
+    return {pos:v=>100*(v-lower)/(upper-lower),ticks:Array.from({length:5},(_,i)=>short(lower+i*(upper-lower)/4))};
+  }
+  const sx=scale(x),sy=scale(y);
+  const ticks=[0,25,50,75,100].map((n,i)=>
+    '<div class="x-grid" style="left:'+n+'%"><span>'+sx.ticks[i]+'</span></div>'+
+    '<div class="y-grid" style="bottom:'+n+'%"><span>'+sy.ticks[i]+'</span></div>').join('');
   const points=group.map(t=>{
-    const a=axisValue(t,x),b=axisValue(t,y);
-    const info=esc(t.name)+' · '+nice(x)+' '+scoreLabel(a)+' · '+nice(y)+' '+scoreLabel(b);
+    const a=axisValue(t,x),b=axisValue(t,y),left=sx.pos(a);
+    const info=esc(t.name)+' · '+metricLabel(x)+' '+withUnit(x,a)+' · '+metricLabel(y)+' '+withUnit(y,b);
     return '<a class="point'+(t===focus?' target':'')+'" href="'+profileURL(t)+'" aria-label="'+info+
-      '" style="left:'+offset(a)+'%;bottom:'+offset(b)+'%;--color:'+paint(t)+'">'+logo(t)+
-      '<span class="point-tip" style="--shift:'+(offset(a)>65?'-90%':offset(a)<35?'-10%':'-50%')+'">'+info+'</span>'+
-'</a>';
+      '" style="left:'+left+'%;bottom:'+sy.pos(b)+'%;--color:'+paint(t)+'">'+logo(t)+
+      '<span class="point-tip" style="--shift:'+(left>65?'-90%':left<35?'-10%':'-50%')+'">'+info+'</span></a>';
   }).join('');
-  return '<div class="scatter" role="group" aria-label="'+nice(x)+' versus '+nice(y)+'">'+
-    '<span class="x-axis">'+nice(x)+' →</span><span class="y-axis">'+nice(y)+' →</span>'+
-    ticks+points+'</div>';
+  const label=k=>metricLabel(k)+' ('+unit(k)+')';
+  return '<div class="scatter" role="group" aria-label="'+label(x)+' versus '+label(y)+'">'+
+    '<span class="x-axis">'+label(x)+'</span><span class="y-axis">'+label(y)+'</span>'+ticks+points+'</div>';
 }
 function spread(group,focus){
-  return dimensions.map(k=>{
-    const values=group.map(t=>axisValue(t,k)),mid=median(values);
+  return summaryKeys().map(k=>{
+    const rows=group.filter(t=>axisValue(t,k)!=null);
+    const values=rows.map(t=>axisValue(t,k)),mid=median(values),max=scaleMax(k,values);
     const v=focus?axisValue(focus,k):null;
-    const legend=focus?'<b>'+scoreLabel(v)+'</b> · Median '+scoreLabel(mid):'Median <b>'+scoreLabel(mid)+'</b>';
-    return '<div class="spread"><div><strong>'+nice(k)+'</strong><span>'+legend+'</span></div>'+
-      '<div class="strip">'+values.map((n,i)=>'<a href="'+profileURL(group[i])+'" aria-label="'+esc(group[i].name)+' · '+nice(k)+' '+scoreLabel(n)+'" style="left:'+n+'%;--color:'+paint(group[i])+'"><span class="point-tip" style="--shift:'+(n>65?'-90%':n<35?'-10%':'-50%')+'">'+esc(group[i].name)+' · '+scoreLabel(n)+'</span></a>').join('')+
-      '<em style="left:'+mid+'%"></em>'+(focus?'<b style="left:'+v+'%"></b>':'')+'</div></div>';
+    const legend=(focus?'<b>'+withUnit(k,v)+'</b> · ':'')+'Median '+withUnit(k,mid);
+    return '<div class="spread"><div><strong>'+metricLabel(k)+'</strong><span>'+legend+'</span></div>'+
+      '<div class="strip">'+values.map((n,i)=>{
+        const pct=100*n/max;
+        const label=esc(rows[i].name)+' · '+withUnit(k,n);
+        return '<a href="'+profileURL(rows[i])+'" aria-label="'+metricLabel(k)+' · '+label+'" style="left:'+pct+'%;--color:'+paint(rows[i])+'"><span class="point-tip" style="--shift:'+(pct>65?'-90%':pct<35?'-10%':'-50%')+'">'+label+'</span></a>';
+      }).join('')+'<em style="left:'+100*mid/max+'%"></em>'+(v!=null?'<b style="left:'+100*v/max+'%"></b>':'')+'</div>'+
+      '<div class="ticks"><span>0</span><span>'+withUnit(k,max)+'</span></div></div>';
   }).join('');
 }
 function peerCharts(group,focus=null){
   return '<section class="peer-card"><div class="peer-head"><h3>Performance trade-offs</h3>'+sampleTag()+'</div>'+
-    '<select id="pair" aria-label="Choose chart axes">'+pairs.map(([x,y],i)=>'<option value="'+i+'">'+nice(x)+' vs. '+nice(y)+'</option>').join('')+'</select>'+
+    '<select id="pair" aria-label="Choose chart axes">'+pairs().map(([x,y],i)=>'<option value="'+i+'">'+metricLabel(x)+' vs. '+metricLabel(y)+'</option>').join('')+'</select>'+
     (focus?'<span class="active-key">'+esc(focus.name)+'</span>':'')+
     '<div id="scatter-area">'+scatter(group,focus,0)+'</div></section>'+
-    '<section class="peer-card"><div class="peer-head"><h3>Score distribution</h3>'+sampleTag()+'</div>'+
+    '<section class="peer-card"><div class="peer-head"><h3>Peer distribution</h3>'+sampleTag()+'</div>'+
     '<div class="dot-key">'+(focus?'<strong>'+esc(focus.name)+'</strong>':'')+'<span>'+group.length+' tools</span><span>Median</span></div>'+
-    spread(group,focus)+'<div class="ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div></section>';
+    spread(group,focus)+'</section>';
 }
 function measurements(group,e){
-  const p=db.profiles[sheet];
-  const rows=[...p.metrics.speed,...p.metrics.efficiency].map(m=>{
-    const [name,unit]=metricNames[m.name];
-    const values=group.map(t=>entry(t).metrics[m.name]),v=entry(e).metrics[m.name],mid=median(values);
-    const higher=m.best>m.worst,position=n=>100*n/Math.max(1,...values);
-    const label=n=>fmtMetric(m.name,n)+' '+unit;
-    return '<div class="measurement"><div><strong>'+name+'</strong><b>'+label(v)+'</b></div>'+
+  const rows=metricKeys().map(k=>{
+    const v=axisValue(e,k);
+    if(v==null)return '';
+    const values=group.map(t=>axisValue(t,k)).filter(n=>n!=null),mid=median(values);
+    const position=n=>100*n/Math.max(.001,...values);
+    return '<div class="measurement"><div><strong>'+metricLabel(k)+'</strong><b>'+withUnit(k,v)+'</b></div>'+
       '<div class="difference" aria-hidden="true"><i style="left:'+position(Math.min(v,mid))+'%;width:'+position(Math.abs(v-mid))+'%"></i>'+
       '<em style="left:'+position(mid)+'%"></em><b style="left:'+position(v)+'%"></b></div>'+
-      '<div>Rank '+rank(values,v,higher)+' of '+group.length+' · '+(higher?'Higher':'Lower')+' is better<span>Median '+label(mid)+'</span></div></div>';
+      '<div>Rank '+rank(values,v,higher(k))+' of '+values.length+' · '+direction(k)+'<span>Median '+withUnit(k,mid)+'</span></div></div>';
   });
   return '<section class="peer-card"><div class="peer-head"><h3>Workload metrics</h3>'+sampleTag()+'</div>'+
     '<div class="dot-key"><strong>'+esc(e.name)+'</strong><span>Median</span></div>'+rows.join('')+'</section>';
 }
 function standings(e,k){
-  const sorted=rankAxis(k),values=sorted.map(t=>axisValue(t,k));
+  const sorted=rankAxis(k),values=sorted.map(t=>axisValue(t,k)),max=scaleMax(k,values);
+  const options=['capability','quality','functionality',...metricKeys()].filter(key=>axisValue(e,key)!=null);
   return '<section class="peer-card" id="standings"><div class="peer-head"><h3>Rankings</h3>'+sampleTag()+'</div>'+
-    '<select id="rank-by" aria-label="Rank tools by">'+dimensions.map(key=>'<option value="'+key+'" '+(k===key?'selected':'')+'>'+nice(key)+'</option>').join('')+'</select>'+
-    '<div class="standings-list" tabindex="0" role="region" aria-label="All '+nice(k)+' rankings">'+
-    sorted.map((t,i)=>'<a href="'+profileURL(t)+'" '+(t===e?'aria-current="page"':'')+'><small>'+rank(values,values[i])+'</small>'+logo(t)+
-      '<span>'+esc(t.name)+'</span><i style="--color:'+paint(t)+';--value:'+values[i]+'%"></i><b>'+scoreLabel(values[i])+'</b></a>').join('')+'</div></section>';
+    '<select id="rank-by" aria-label="Rank tools by">'+options.map(key=>'<option value="'+key+'" '+(k===key?'selected':'')+'>'+metricLabel(key)+' ('+unit(key)+')</option>').join('')+'</select>'+
+    '<span class="rank-order">'+direction(k)+'</span>'+
+    '<div class="standings-list" tabindex="0" role="region" aria-label="All '+metricLabel(k)+' rankings">'+
+    sorted.map((t,i)=>'<a href="'+profileURL(t)+'" '+(t===e?'aria-current="page"':'')+'><small>'+rank(values,values[i],higher(k))+'</small>'+logo(t)+
+      '<span>'+esc(t.name)+'</span><i style="--color:'+paint(t)+';--value:'+100*values[i]/max+'%"></i><b>'+formatted(k,values[i])+'</b></a>').join('')+'</div></section>';
 }
 function revealActive(){
   const active=document.querySelector('.standings-list [aria-current]');
