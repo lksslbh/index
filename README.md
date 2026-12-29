@@ -1,4 +1,4 @@
-# Framework Index
+# Web Analysis
 
 [Explore the directory](https://lksslbh.github.io/index/) · [Benchmark tools](tools/) · [Methodology](tools/references/methodology.md) · [Data](data/)
 
@@ -6,9 +6,11 @@ A searchable directory of web frameworks, build tools, servers, JavaScript engin
 
 ## Explore locally
 
-Open [docs/index.html](docs/index.html) in a browser or serve the directory with `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs`. No dependencies, accounts, analytics or API keys are required. Web opens first. Each workload shows independent capability, speed and efficiency charts above a sortable leaderboard. The overall score uses 40%, 30% and 30% respectively. All tools remains an unranked directory.
+Open [docs/index.html](docs/index.html) in a browser or serve the directory with `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs`. No dependencies, accounts, analytics or API keys are required. Web opens first. Each workload opens with charts for Capability, Speed and Efficiency. Capability is the aggregate of Functionality (40%), Speed (30%) and Efficiency (30%). Below the news and release notes, choose Charts for detailed measurements or Table for the sortable leaderboard. Use `?view=table#analysis` for a direct link to the table. All tools remains an unranked directory.
 
 The temporary sample view generates illustrative values in the browser for sheets without a published cohort. These values are fictional. Hide them with the sample toggle or append `?demo=0` to the site URL. Set `PREVIEW_ENABLED` to false in `docs/app.js` to turn off the feature entirely. The site marks sample CSVs separately and never writes preview values into the result store.
+
+The three news cards in `docs/index.html` are curated, dated links to official announcements. Refresh the links and dates when selecting new releases. They are independent of the sample results.
 
 Use `/` to search. Choose a sheet to see its workload or select two to four tools for side-by-side inspection. Column headings change the order. CSV exports the filtered view. Search and sorting are reflected in the hosted URL.
 
