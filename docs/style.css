@@ -426,3 +426,33 @@ meter::-webkit-meter-optimum-value{background:#ef7f2f}
  .active-key{display:flex;margin:9px 0 0}
  .peer-card:has(.scatter){overflow:clip}
 }
+
+/* Metric names, units and independently scaled plots. */
+.chart-choice{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:7px;color:var(--gray);font-size:12px}
+.chart-choice select{min-width:0;padding:5px 6px;border-radius:6px;border:1px solid var(--border);background:white;color:#343943;font-weight:550;text-overflow:ellipsis}
+.chart-choice span{white-space:nowrap}
+.plot{margin-left:33px}
+.stick strong{font-variant-numeric:tabular-nums;font-size:11px}
+#tooltip div{gap:12px}
+#tooltip b{white-space:nowrap}
+.scatter{margin-left:62px}
+.x-axis,.y-axis{white-space:nowrap}
+.y-axis{left:-56px}
+.spread{margin-top:12px}
+.spread .ticks{margin-top:8px;font-size:10px}
+.rank-order{display:inline-block;margin:5px 0 5px 10px;font-size:12px;color:var(--gray)}
+.standings-list{max-height:480px}
+.standings-list a{grid-template-columns:20px 20px minmax(100px,34%) 1fr 58px}
+.standings-list a>b:last-child{font-size:12px}
+.protocol .sample-tag{vertical-align:middle}
+@container(max-width:380px){.stick strong{font-size:10px;padding:0}.chart-choice{font-size:11px}}
+@media(max-width:740px){
+ .scatter{margin-left:55px}
+ .y-axis{left:-48px}
+ .spread>div:first-child{flex-wrap:wrap;gap:3px}
+ .score-strip h3{font-size:13px}
+ .score-strip strong{font-size:23px}
+ .standings-list a{grid-template-columns:16px 18px minmax(80px,36%) 1fr 52px}
+ .measurement b{white-space:nowrap}
+ .measurement>div:last-child{flex-wrap:wrap;gap:5px}
+}
