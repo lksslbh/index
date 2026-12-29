@@ -13,7 +13,21 @@ class Directory(unittest.TestCase):
         self.assertEqual(sum(len(g["fields"]) for g in d["catalog"].values()), 285)
         ids = {entry["id"] for entry in d["tools"]}
         self.assertTrue({"krate", "krate-native-cpu", "krate-native-gpui", "opon"} <= ids)
-        self.assertEqual(sum(d["weights"].values()), 100)
+        self.assertEqual(d["weights"], {"capability": 40, "speed": 30, "efficiency": 30})
+
+    def test_dimensions(self):
+        from tools.scripts.index import axes, REG
+        for profile in REG["profiles"].values():
+            checks = {name: True for group in profile["checks"].values() for name in group}
+            for name in profile["checks"]["quality"]:
+                checks[name] = False
+            metrics = {m["name"]: m["best" if axis == "speed" else "worst"]
+                       for axis, group in profile["metrics"].items() for m in group}
+            result = axes(profile, {"checks": checks, "metrics": metrics})
+            self.assertEqual(set(result), set(REG["weights"]))
+            self.assertAlmostEqual(result["capability"], 200/3)
+            self.assertEqual(result["speed"], 100)
+            self.assertEqual(result["efficiency"], 0)
 
     def test_sources(self):
         for t in build.snapshot()["tools"]:
