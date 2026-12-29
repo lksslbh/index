@@ -193,11 +193,8 @@ def validate(base, pin):
         for k, x in row["checks"].items():
             require(type(x) is bool, f"{where}: missing or invalid check {k}")
         for k, x in row["metrics"].items():
-            require(number(x) and (x > 0 or k in ("loaded_js_kib", "billed_usd", "tool_calls", "valid_rps")),
+            require(number(x) and (x > 0 or k in ("loaded_js_kib", "valid_rps")),
                     f"{where}: missing or invalid measurement {k}")
-        if plan["profile"] == "agent":
-            require(type(row["metrics"]["tool_calls"]) is int and
-                    row["metrics"]["completion_s"] >= row["metrics"]["first_build_s"], "bad agent timing or calls")
         if plan["profile"] == "server" and row["metrics"]["valid_rps"] == 0:
             require(not row["checks"]["payload-equivalence"], f"{where}: no verified responses")
     require(set(data["catalog"]) == set(expected["catalog"]), "missing entrant")
@@ -408,7 +405,7 @@ def demo(dest, track="web"):
             fraction = ([.8, .45, .9] if k == "efficiency" else [.48, .85, .92])[i] + row["block"] * .004 * (i+1)
             for m in group:
                 value = m["worst"] + (m["best"] - m["worst"]) * fraction
-                row["metrics"][m["name"]] = round(value) if m["name"] == "tool_calls" else round(value, 4)
+                row["metrics"][m["name"]] = round(value, 4)
     for entrant, cells in data["catalog"].items():
         i = "ABC".index(entrant[-1])
         for key, value in [("Project.language", "Example"), ("Resources.peak_ram", 75+i*15),
