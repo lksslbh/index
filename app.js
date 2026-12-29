@@ -15,8 +15,8 @@ const glyphs = {
 };
 const icon = k => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+glyphs[k]+'"/></svg>';
 document.querySelectorAll('[data-icon]').forEach(i => i.outerHTML = icon(i.dataset.icon));
-const sheets = {all:'All tools',web:'Web',tooling:'Build tools',server:'Servers',engine:'JS engines',runtime:'Runtimes',native:'Desktop',agent:'Coding agents'};
-const primary = {all:'Tool',web:'Framework',tooling:'Build tool',server:'Server',engine:'Engine',runtime:'Runtime',native:'Toolkit',agent:'Agent'};
+const sheets = {all:'All tools',web:'Web',tooling:'Build tools',server:'Servers',engine:'JS engines',runtime:'Runtimes',native:'Desktop'};
+const primary = {all:'Tool',web:'Framework',tooling:'Build tool',server:'Server',engine:'Engine',runtime:'Runtime',native:'Toolkit'};
 const colors = {'Rust':'#b65c39','TypeScript':'#3073b7','JavaScript':'#edcc29','Go':'#00a9ca','C++':'#ea5389','C':'#555','Python':'#3777a8','Dart':'#20b4ac','C#':'#5d9925'};
 const params = new URLSearchParams(location.search);
 let sheet = Object.hasOwn(sheets,params.get('sheet')) ? params.get('sheet') : 'all';
@@ -158,7 +158,7 @@ function method(){
     '<p>All required checks must pass. The index combines pass rates and measurements on fixed scales. Experience covers usability or compatibility, depending on the task. Repository stars, age and language do not affect scores.</p>'+
     '<p>Only compare results within the same workload, hardware, software and measurement conditions. Inspect paired differences and missing coverage before drawing conclusions.</p>'+
     keys.map(k=>{const p=db.profiles[k];return '<details '+(keys.length===1?'open':'')+'><summary>'+esc(p.title)+'</summary><p>'+esc(p.protocol)+'</p><h4>Required checks</h4><p>'+p.required.map(x=>nice(x.replaceAll('-',' '))).join(' · ')+'</p><h4>Raw measurements</h4><p>'+Object.values(p.metrics).flat().map(m=>nice(m.name)).join(' · ')+'</p></details>'}).join('')+
-    '<p>Krate maintains this index and is a participant. The weights and scoring anchors are provisional.</p><a class="text" href="https://github.com/kratejs/index/blob/main/tools/references/methodology.md">Full methodology '+icon('external')+'</a>');
+    '<p>This personal index is maintained by Lukas (@lksslbh), a contributor to Krate. Krate is included in the comparisons. The weights and scoring anchors are provisional.</p><a class="text" href="https://github.com/lksslbh/index/blob/main/tools/references/methodology.md">Full methodology '+icon('external')+'</a>');
 }
 function dictionary(){
   const fields=Object.entries(db.catalog).flatMap(([group,c])=>Object.entries(c.fields).map(([key,[unit,def]])=>({group,key:nice(key),unit,def,tracks:c.tracks})));
@@ -183,7 +183,7 @@ function download(){
   const text=csv([columns.map(k=>options[k]),...visible.map(e=>columns.map(k=>k==='index'&&entry(e)?.failed.length?'Ineligible':raw(e,k)))]);
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));
-  a.download='krate-index-'+sheet+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  a.download='framework-index-'+sheet+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
 $('sheets').onclick=e=>{const btn=e.target.closest('[data-sheet]');if(btn){setSheet(btn.dataset.sheet);$('sheets').querySelector('[aria-current]').focus({preventScroll:true})}};
 $('heads').onclick=e=>{const k=e.target.closest('[data-sort]')?.dataset.sort;if(k){desc=k===sort?!desc:['stars','created','index'].includes(k);sort=k;render();$('heads').querySelector('[data-sort="'+k+'"]').focus({preventScroll:true})}};
