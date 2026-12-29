@@ -59,6 +59,7 @@ const palette = ['#386ed4','#f58138','#845dc8','#1eaaa2','#d65472','#5689ad','#d
 // Allocate a stable motif per workload. Near-identical brand colours keep their hue
 // and receive different patterns, even if the tools change rank between charts.
 const styles=new Map();
+const isDarkMark=color=>color.slice(1).match(/../g).every(c=>parseInt(c,16)<64);
 function identity(e){
   if(!styles.has(sheet)){
     const assigned=new Map();
@@ -69,7 +70,7 @@ function identity(e){
       const previous=[...assigned.values()];
       const separation=c=>Math.min(Infinity,...previous.map(o=>distance(o.color,c)));
       const color=db.colors[t.icon]||palette.slice().sort((a,b)=>separation(b)-separation(a))[0];
-      const taken=previous.filter(o=>distance(o.color,color)<70).map(o=>o.motif);
+      const taken=previous.filter(o=>distance(o.color,color)<70||(isDarkMark(o.color)&&isDarkMark(color))).map(o=>o.motif);
       const motif=['logo','diagonal','dots','cross','horizontal','reverse','vertical','mesh'].find(m=>!taken.includes(m))||'logo';
       const [r,g,b]=rgb(color);
       const ink=.299*r+.587*g+.114*b>175?'#151922':'#fff';
@@ -82,7 +83,8 @@ function identity(e){
 const paint=e=>identity(e).color;
 function barStyle(e,width,position){
   const {color,motif,ink}=identity(e);
-  return 'data-motif="'+motif+'" data-ink="'+(ink==='#fff'?'light':'dark')+'" style="'+(width==null?'':'width:'+width+'%;')+(position==null?'':'--value:'+position+'%;--color:'+color+';')+'--project:'+color+';--ink-pattern:'+ink+'"';
+  const dark=isDarkMark(color);
+  return 'data-shade="'+(dark?'dark':'color')+'" data-motif="'+motif+'" data-ink="'+(ink==='#fff'?'light':'dark')+'" style="'+(width==null?'':'width:'+width+'%;')+(position==null?'':'--value:'+position+'%;--color:'+color+';')+'--project:'+color+';--ink-pattern:'+ink+'"';
 }
 const compact = { 'krate-native-cpu':'Krate CPU','krate-native-gpui':'Krate GPUI','krate-webview':'Krate WebView',
   'react-native-windows':'RN Windows',javascriptcore:'JSC',spidermonkey:'SpiderMonkey','tanstack-start':'TanStack Start',
@@ -177,22 +179,49 @@ function planCards(){
         '<span>'+esc(metricLabel(m.name))+'</span><b>'+esc(reference(m))+'</b>'+icon('arrow')+'</a>').join('')+'</section>';
   }).join('');
 }
+// Reuse fixed display positions from the original UI mockup. These are drawing
+// templates only. Never pass them to entry(), rankAxis(), scoring or export.
+const mockBars={
+  index:[60.3,79.8,75.1,56.2,83,70,63.3,67.1,62.6,79.6,60.6,56.6,48,71,67,94,69,85,78],
+  speed:[59.5,75,87,74,69,84,81,55,79,63,45,66,57,48,94,70,85,60,78],
+  memory:[44.4,69,80,94,78,56,79,60,59,75,84,67,57,95,87,74,48,81,70]
+};
+const selectedBars=new Map();
+let references=params.get('demo')==='0';
+const previewing=()=>sheet!=='all'&&!cohort&&!references;
+const chartValue=(e,k)=>previewing()?mockBars[k][members(sheet).indexOf(e)]:axisValue(e,k);
+const products=()=>previewing()?members(sheet):rankAxis('index');
+function chartList(k){
+  return products().filter(e=>chartValue(e,k)!=null)
+    .sort((a,b)=>chartValue(b,k)-chartValue(a,k)||a.name.localeCompare(b.name));
+}
+function defaultGroup(){
+  const pool=products();
+  if(previewing()&&sheet==='server'){
+    return pool.filter(e=>['krate','next-js','hono','express','fastify','axum'].includes(e.id));
+  }
+  return pool.slice(0,6);
+}
+function activeGroup(){
+  return selectedBars.get(sheet)||defaultGroup().map(e=>e.id);
+}
 function chart(k,i){
-  const sorted=rankAxis(k),leaders=sorted.slice(0,6);
-  const max=scaleMax(k,leaders.map(e=>axisValue(e,k)));
+  const sorted=chartList(k);
+  const picked=activeGroup(),leaders=sorted.filter(e=>picked.includes(e.id));
+  const max=scaleMax(k,leaders.map(e=>chartValue(e,k)));
   const bars=leaders.map(e=>{
-    const val=axisValue(e,k);
-    const label=e.name+' · '+metricLabel(k)+' '+withUnit(k,val);
+    const val=chartValue(e,k);
+    const label=e.name+' · '+metricLabel(k)+' '+withUnit(k,val)+(previewing()?' · Fictional example':'');
     return '<a href="'+profileURL(e)+'" class="bar-item" data-project="'+e.id+'" data-axis="'+k+'" aria-label="'+esc(label)+'" style="--value:'+100*val/max+'%">'+
       '<span class="stick" '+barStyle(e)+'>'+(db.icons.includes(e.icon)?'<img class="bar-mark" src="assets/'+e.icon+'.svg" alt="">':'')+'<strong>'+formatted(k,val)+'</strong></span><span class="bar-caption">'+logo(e)+'<span>'+barName(e)+'</span></span></a>';
   }).join('');
   const grid=[100,75,50,25,0].map(n=>'<div class="rule" style="bottom:'+n+'%"><span>'+short(n*max/100)+'</span></div>').join('');
   const label=chartTypes[i];
   return '<section class="chart" aria-label="'+label+'">'+
-    '<div class="chart-top"><h2>'+icon(k)+label+'</h2>'+
+    '<div class="chart-top"><h2>'+icon(k)+label+'</h2>'+(previewing()?'<span class="preview-badge">Preview</span>':'')+
     '<button class="zoom" data-zoom="'+k+'" aria-label="Expand '+metricLabel(k)+'" title="View all '+sorted.length+' values">'+icon('enlarge')+'</button></div>'+
     '<p class="chart-note">'+chartSummary(k)+'<span>Points ↑</span></p>'+
-    (leaders.length?'<div class="plot"><div class="grid" aria-hidden="true">'+grid+'</div><div class="sticks" style="--slots:'+Math.max(4,leaders.length)+'">'+bars+'</div></div>':
+    (leaders.length?'<div class="plot"><div class="grid" aria-hidden="true">'+grid+'</div><div class="sticks" style="--slots:'+leaders.length+'">'+bars+'</div></div>':
     '<p class="emptychart">No '+metricLabel(k).toLowerCase()+' data published.</p>')+'</section>';
 }
 let chartIndex=0;
@@ -217,18 +246,57 @@ function renderCharts(){
   const show=sheet!=='all';
   $('charts').hidden=$('switcher').hidden=!show;
   markChart(chartIndex);
-  $('charts').innerHTML=show?headline.map(rankAxis('index').length?chart:composition).join(''):'';
+  $('charts').innerHTML=show?headline.map(previewing()||rankAxis('index').length?chart:composition).join(''):'';
+  $('show-references').hidden=!show||!!cohort;
+  $('show-references').textContent=references?'Product charts':'References';
+  $('choose-products').hidden=!show||products().length<2;
+  if(show&&!cohort)$('subtitle').textContent=previewing()?
+    'Preview only. These product scores are fictional. No benchmarks have run.':
+    'No results published yet. Bars show weights and reference values. Scores can exceed 100.';
   $('project-links').hidden=!show;
   $('project-links').innerHTML=show?'<span>Profiles</span>'+members(sheet).sort((a,b)=>a.name.localeCompare(b.name)).map(e=>
     '<a href="'+profileURL(e)+'" data-hint="'+esc(e.name)+'" aria-label="'+esc(e.name)+'">'+logo(e)+'</a>').join(''):'';
   $('tooltip').hidden=true;$('tooltip').replaceChildren();
 }
+$('show-references').onclick=()=>{
+  references=!references;
+  renderCharts();updateURL();
+};
+$('choose-products').onclick=()=>{
+  const selected=new Set(activeGroup());
+  const pool=products().sort((a,b)=>a.name.localeCompare(b.name));
+  modal('Choose products','<p>Select two to six products for all three charts.'+
+    (previewing()?' The scores in this preview are fictional.':'')+'</p>'+
+    '<div class="product-options">'+pool.map(e=>'<label><input type="checkbox" value="'+e.id+'" '+
+     (selected.has(e.id)?'checked':'')+'>'+logo(e)+esc(e.name)+'</label>').join('')+'</div>'+
+    '<div class="selection-actions"><button id="restore-group">Reset</button><button id="clear-group">Clear</button>'+
+    '<span id="product-count" role="status"></span><button class="control" id="apply-group">Compare</button></div>');
+  const boxes=[...document.querySelectorAll('.product-options input')];
+  const values=()=>boxes.filter(b=>b.checked).map(b=>b.value);
+  function refresh(){
+    const count=values().length;
+    for(const box of boxes)box.disabled=!box.checked&&count>=6;
+    $('product-count').textContent=count+' of 6';
+    $('apply-group').disabled=count<2;
+  }
+  boxes.forEach(box=>box.onchange=refresh);
+  $('clear-group').onclick=()=>{boxes.forEach(b=>b.checked=false);refresh()};
+  $('restore-group').onclick=()=>{
+    const defaults=defaultGroup().map(e=>e.id);
+    boxes.forEach(b=>b.checked=defaults.includes(b.value));refresh();
+  };
+  $('apply-group').onclick=()=>{
+    selectedBars.set(sheet,values());dialog.close();renderCharts();updateURL();
+  };
+  refresh();
+};
 function fullChart(k){
-  const list=rankAxis(k);
-  const max=scaleMax(k,list.map(e=>axisValue(e,k)));
-  modal(metricLabel(k),'<p>'+esc(titles[sheet])+' · '+unit(k)+' · '+direction(k)+' · '+esc(cohort.environment)+'</p>'+
+  const list=chartList(k);
+  const max=scaleMax(k,list.map(e=>chartValue(e,k)));
+  modal(metricLabel(k)+(previewing()?' · Preview':''),'<p>'+esc(titles[sheet])+' · '+unit(k)+' · '+direction(k)+' · '+
+    (previewing()?'Fictional scores for layout preview only.':esc(cohort.environment))+'</p>'+
     '<div class="ranklist">'+list.map(e=>{
-      const v=axisValue(e,k);
+      const v=chartValue(e,k);
       return '<a href="'+profileURL(e)+'" data-inspect="'+e.id+'">'+logo(e)+'<span>'+esc(e.name)+'</span><span class="rail"><i '+barStyle(e,100*v/max)+'></i></span><b>'+formatted(k,v)+'</b></a>';
     }).join('')+'</div>'+'<p>'+esc(explain[k])+'</p><a class="text" href="?page=methodology#scoring">Scoring methodology '+icon('arrow')+'</a>'+(!list.length?'<p>No published values.</p>':''));
 }
@@ -243,8 +311,8 @@ function highlight(btn){
   if(!btn || dialog.open){tooltip.hidden=true;tooltip.replaceChildren();return}
   const e=db.tools.find(t=>t.id===btn.dataset.project);
   tooltip.innerHTML='<strong>'+esc(e.name)+'</strong>'+
-    headline.map(k=>'<div class="'+(btn.dataset.axis===k?'emphasis':'')+'"><span>'+metricLabel(k)+'</span><b>'+withUnit(k,axisValue(e,k))+'</b></div>').join('');
-  tooltip.innerHTML+='<p>'+esc(resultSummary(e,btn.dataset.axis))+'</p>';
+    headline.map(k=>'<div class="'+(btn.dataset.axis===k?'emphasis':'')+'"><span>'+metricLabel(k)+'</span><b>'+withUnit(k,chartValue(e,k))+'</b></div>').join('');
+  tooltip.innerHTML+='<p>'+(previewing()?'Fictional preview · No measurements':esc(resultSummary(e,btn.dataset.axis)))+'</p>';
   tooltip.hidden=false;
   const box=btn.querySelector('.stick').getBoundingClientRect();
   tooltip.style.left=Math.max(8,Math.min(innerWidth-tooltip.offsetWidth-8,box.x+box.width/2-tooltip.offsetWidth/2))+'px';
@@ -357,6 +425,11 @@ function setSheet(key,first=false){
   if(!dialog.open) $('body').replaceChildren();
   cohort=db.results.find(c=>c.track===sheet);
   axisCeilings=cohort?Object.fromEntries(axes().map(k=>[k,scaleMax(k,rankAxis(k).map(e=>axisValue(e,k)))])):{};
+  if(first&&sheet!=='all'&&params.has('products')&&(!references||cohort)){
+    const valid=new Set(products().map(e=>e.id));
+    const ids=[...new Set(params.get('products').split(','))].filter(id=>valid.has(id));
+    if(ids.length>=2&&ids.length<=6)selectedBars.set(sheet,ids);
+  }
   columns=initial();
   options={name:primary[sheet],category:'Category',stack:'Stack',language:'Repo language',license:'License',created:'Created',repo:'Repository',owner:'Owner'};
   if(sheet!=='all'){
@@ -396,6 +469,8 @@ function updateURL(){
   const url=new URL(location.href);
   url.search='';
   if(preferredView==='table')url.searchParams.set('view','table');
+  if(references&&!cohort)url.searchParams.set('demo','0');
+  if(selectedBars.has(sheet)&&(!references||cohort))url.searchParams.set('products',selectedBars.get(sheet).join(','));
   if(url.hash.startsWith('#chart-')&&preferredView==='table')url.hash='analysis';
   if(sheet!=='web') url.searchParams.set('sheet',sheet);
   if($('q').value) url.searchParams.set('q',$('q').value);

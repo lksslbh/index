@@ -789,3 +789,58 @@ html body #charts .stick:not([data-motif=logo]) .bar-mark{opacity:.37}
 .paired .text img{width:20px;height:20px}
 .paired dd{font-variant-numeric:tabular-nums;text-align:right;margin-left:auto}
 .paired small{display:block;color:var(--gray);font-size:13px;margin-top:4px}
+
+/* The preview lives only in the three overview panels. */
+.chart-actions,.selection-actions{display:flex;align-items:center;gap:9px}
+.chart-actions .control{white-space:nowrap;gap:6px;font-size:13px;margin:0;justify-content:center}
+#choose-products,#apply-group{background:var(--ink);color:var(--surface);border-color:transparent}
+#choose-products:hover,#apply-group:hover{opacity:.88}
+#show-references{background:none;border-color:transparent;box-shadow:none;color:var(--gray)}
+#show-references:hover{color:var(--accent)}
+.preview-badge{color:var(--accent);background:var(--soft);font-size:11px;letter-spacing:.01em;font-weight:600;padding:3px 7px;border-radius:5px}
+.chart .plot{margin:32px 0 85px 27px}
+.chart .stick{width:min(72%,54px)}
+.chart .bar-caption{gap:7px;font-weight:550}
+.chart .bar-caption .brand-mark,.chart .bar-caption .letter{width:26px;height:26px}
+.stick strong{white-space:nowrap;font-size:12px}
+.product-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:15px;gap:5px}
+.product-options label{display:flex;align-items:center;gap:9px;cursor:pointer;padding:9px;border:1px solid transparent;border-radius:8px;font-size:14px}
+.product-options label:has(:checked){background:var(--subtle);border-color:var(--border)}
+.product-options label:has(:disabled){opacity:.6;cursor:default}
+.product-options input{flex:none}
+.product-options img{width:23px;height:23px}
+.selection-actions{margin-top:14px;border-top:1px solid var(--border);padding:15px 0 2px;position:sticky;bottom:0;background:var(--surface)}
+.selection-actions span{margin-left:auto;color:var(--gray)}
+.selection-actions button{font-size:13px}
+.selection-actions button:not(.control){padding:6px}
+.selection-actions .control{padding-inline:15px}
+@media(max-width:940px){
+ .intro{display:flex;flex-wrap:wrap;gap:12px}
+ .chart-actions{flex-wrap:wrap}
+}
+@media(max-width:525px){
+ .chart-actions{width:100%;gap:6px;justify-content:space-between}
+ .chart-actions .control{font-size:12px;padding-inline:7px;height:35px}
+ #show-references{padding:0}
+ .chart-actions svg{display:none}
+ .product-options{grid-template-columns:1fr}
+ .product-options label{padding:6px 9px}
+}
+@media(max-width:360px){
+ .chart-actions .control{font-size:11px;padding-inline:5px}
+ .selection-actions{gap:4px;font-size:12px}
+ .selection-actions button{padding:4px!important}
+}
+@container(max-width:340px){
+ .chart .bar-caption span{font-size:10px}
+ .chart .bar-caption .brand-mark{width:22px;height:22px}
+ .chart .stick strong{font-size:10px}
+}
+
+[data-theme=dark] .chart-actions #choose-products{background:var(--ink);color:var(--surface)}
+[data-theme=dark] .chart-actions #show-references{background:none;color:var(--gray)}
+[data-theme=dark] .chart-actions #show-references:hover{color:var(--accent)}
+[data-theme=dark] .chart [data-shade=dark],[data-theme=dark] .rail [data-shade=dark]{background-color:color-mix(in srgb,var(--project),#c2cde1 44%)}
+.chart .stick[data-motif]{--tint:color-mix(in srgb,var(--ink-pattern) 20%,transparent)}
+@media(max-width:525px){.chart-actions #choose-products{order:-1}.chart-actions{justify-content:start;gap:11px}.chart-actions #browse-projects{margin-left:auto}}
+@media(max-width:360px){.chart-actions{gap:6px}}
