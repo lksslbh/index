@@ -8,7 +8,7 @@ const decisionNotes={
  native:'Will the application launch quickly, type smoothly and coexist with other apps? Inspect startup and key-to-paint time together with idle memory and installation size.'
 };
 const explain={
-  index:'The weighted mean of hardware scores within one workload. A result at the reference earns 100 points. There is no upper limit.',
+  index:'The weighted average of category scores on a fixed 0–100 scale. Matching each reference earns 50 points.',
   ...Object.fromEntries(Object.entries(db.axes).map(([k,v])=>[k,v[1]])),
   ...Object.fromEntries(Object.entries(db.labels).map(([k,v])=>[k,v[2]]))
 };
@@ -29,34 +29,50 @@ function protocol(key){
     '<small>Reference '+esc(reference(m))+' · '+direction(m.name)+
     (m.offset?' · Add '+m.offset+' '+unit(m.name)+' to both values before dividing':'')+'</small></div>').join('')).join('');
   return guideSection(key,titles[key],'<p class="decision">'+decisionNotes[key]+'</p><h3>Run the workload</h3><p>'+esc(p.protocol)+'</p>'+
-    '<h3>Full Index weights</h3><p>The seven weights sum to 100% before rounding.</p><p>'+
+    '<h3>Category weights</h3><p>'+
     Object.entries(p.weights).map(([k,w])=>scoreNames[k]+' '+percent(w)).join(' · ')+'</p><div class="measure-grid">'+measures+
     '</div><h3>Checks in the protocol</h3>'+checks+'<a class="text" href="?sheet='+key+'">Explore '+titles[key].toLowerCase()+' '+icon('arrow')+'</a>');
 }
 function methodology(){
-  const run=db.study;
-  const setup=guideSection('design','Test setup',`
-    <p>Each framework served the same 100-product catalogue as a production static export. We ran all builds on one plugged-in ${esc(run.hardware)} with ${esc(run.os)}. We used ${esc(run.browser)} at ${run.viewport.join(' × ')} with a device pixel ratio of 1.</p>
-    <p>Each of the ${run.blocks} blocks included all ${db.tools.length} frameworks. Every framework ran once in each position. Each turn used five fresh browser sessions. We reran Krate and Next.js with the other entries and kept the earlier comparison separate.</p>
-    <details><summary>Tested builds and toolchains</summary><dl>${db.tools.map(e=>'<div><dt>'+esc(e.name)+' '+esc(run.versions[e.id])+'</dt><dd>'+esc(run.configurations[e.id].architecture)+'<br>'+esc(run.configurations[e.id].toolchain)+'</dd></div>').join('')}</dl></details>
-    <p>Automated checks covered every product page, a fresh deep link, filters, cart totals, keyboard operation and a 320 px layout. The catalogue and populated cart screenshots matched across builds. We did not verify scroll and selection restoration, cache refresh or 200% zoom. Those supporting checks carry no points.</p>`);
-  const scoring=guideSection('scoring','Scores and uncertainty',`
-    <p>100 points matches the reference for a measurement. Lower costs give higher scores. Adding another framework leaves the reference unchanged.</p>
-    <div class="equation">Points = max(0, 100 + 25 × log₂(reference ÷ reading))</div>
-    <p>We add one to both values for JavaScript size, transfer and slowdown. Each category averages the scores of its measurements within a block, then averages across blocks. Raw results show the median across blocks.</p>
-    <h3>Index calculation</h3><p>Protocol ${esc(db.version)} uses seven categories and excludes energy. The scoring rules and build hashes were fixed before the run.</p>
-    <div class="equation">Block Index = sum of category scores × their respective shares</div>
-    <p>We average the ${run.blocks} block scores for each framework. The displayed weights are rounded. The <a class="text" href="study.json">study file</a> contains the full weights, measurements and block scores.</p>
-    <h3>Paired comparisons</h3><p>We resampled the paired differences 2,000 times using seed ${run.seed}. The 50th and 1,950th sorted means give a descriptive 95% interval. The table compares each Index with the highest mean Index. An interval wholly inside ±2 points indicates a practical tie. An interval wholly beyond either margin favours one framework. The remaining results are unresolved. Profiles include intervals for every category. The intervals describe this run only. They do not account for multiple comparisons or variation between machines.</p>`);
-  const capture=guideSection('capture','Measurement boundaries',`
-    <h3>Responsiveness and rendering</h3><p>Each session included one fresh load, six clicks and a repeat visit. Interaction p95 covers 30 clicks per block through two animation frames after the expected change. The final session measured 660 scrolling frame intervals. These are browser timing proxies.</p>
-    <h3 id="memory">Memory and CPU</h3><p>We sampled browser process memory every 10 ms. Shared pages can count more than once. CPU time sums user and system time across the browser process tree, excluding the scroll trace.</p>
-    <h3>Transfer and output</h3><p>Local HTTP was uncompressed. Script sizes use gzip level 9. Output includes static route data and build metadata and excludes source maps.</p>
-`);
-  const disclosure=guideSection('evidence','Evidence and limitations',`
-    <p>Lukas maintains Web Analysis and contributes to Krate. This study has not been independently reviewed. It describes one Mac, browser and application. Background activity on a personal machine can affect the readings.</p>
-    <a class="text" href="study.json">Study data</a> · <a class="text" href="measurements.csv" download>Download CSV</a> · <a class="text" href="?page=metrics">Metric definitions</a>`);
-  return setup+scoring+capture+Object.keys(db.profiles).map(protocol).join('')+disclosure;
+  const design=guideSection('design','Test design',`
+    <p>We compare tools that complete the same task under the same conditions. Each workload defines the input, the expected output and the checks a tool must pass.</p>
+    <ol>
+      <li><b>Match the work.</b> Use the same data, features and user actions. Compare equivalent build and delivery modes. Give each implementation the same tuning budget.</li>
+      <li><b>Fix the conditions.</b> Record software versions, build settings, hardware, network limits, cache policy and power mode. Define the sample counts, warm-up, cooldown and failure rules before timing begins.</li>
+      <li><b>Check correctness.</b> Verify the output independently of the timing code. A failed required check rules out a score. Supporting checks document behaviour and carry no points.</li>
+      <li><b>Rotate the order.</b> A block is one round in which every tool runs once. Run at least six blocks in complete rotations so each tool occupies every position equally often.</li>
+    </ol>`);
+  const capture=guideSection('capture','Collecting measurements',`
+    <h3>Timing and responsiveness</h3>
+    <p>Time each operation from its defined start until the expected result appears. Measure fresh and repeat visits separately. The median describes a typical visit. The 95th percentile (p95) captures slower interactions by selecting the reading at rank ⌈0.95 × sample count⌉ after sorting.</p>
+    <h3 id="memory">Memory and CPU</h3>
+    <p>Sample resident memory across the application’s processes at a target interval of 10 ms. Record the median and the highest observed total. Short spikes may escape sampling, and shared pages can count more than once. CPU time combines user and system time across the same processes.</p>
+    <h3>Output and transfer</h3>
+    <p>Count the files needed to deploy a production build. Measure the bytes delivered during a visit separately. Use the same compression settings and accounting rules for every tool.</p>
+    <h3>Rendering and sustained work</h3>
+    <p>Record frame intervals during the same motion, including dropped frames. Compare early and late timings in repeated work to measure slowdown. Browser timing estimates when an update appears on screen.</p>`);
+  const scoring=guideSection('scoring','How the Index works',`
+    <p>Index, Speed and Memory use a <b>fixed 0–100 scale</b>. Higher scores are better. Each measurement has a fixed reference worth <b>50 points</b>. Adding or removing tools leaves the other scores unchanged.</p>
+    <h3>Convert a reading to points</h3>
+    <p>For time, memory and other costs, lower readings earn more points. For throughput, higher readings earn more. If a metric allows a measured zero, add its listed offset to both the reading and the reference first.</p>
+    <div class="equation">Lower is better<br>Points = 100 × reference ÷ (reference + reading)</div>
+    <div class="equation">Higher is better<br>Points = 100 × reading ÷ (reference + reading)</div>
+    <p>For example, a timing with a 100 ms reference earns 50 points at 100 ms, 66.7 at 50 ms and 33.3 at 200 ms. The scale approaches its limits gradually. A score of 80 describes performance on this scale. It does not mean an 80% improvement.</p>
+    <h3>Combine the measurements</h3>
+    <p>Within each block, average the points for each category. Speed and Memory show these category scores. Multiply each category score by its weight, add the contributions, then average the block totals to get the Index. Round only for display.</p>
+    <div class="weight-table" role="region" tabindex="0" aria-label="Weights by workload"><table><thead><tr><th>Category</th>${Object.keys(db.profiles).map(k=>'<th>'+sheets[k]+'</th>').join('')}</tr></thead><tbody>${Object.entries(db.axes).map(([key,[label]])=>'<tr><th>'+label+'</th>'+Object.values(db.profiles).map(p=>'<td>'+(p.weights[key]?percent(p.weights[key]):'—')+'</td>').join('')+'</tr>').join('')}</tbody></table></div>
+    <p>Weights sum to 100% before rounding. Energy and optional diagnostics carry no weight. Missing required measurements leave a score unavailable. Raw measurement charts show the median across blocks.</p>`);
+  const comparison=guideSection('comparison','Comparing scores',`
+    <h3>Matched comparisons</h3>
+    <p>Subtract the two Index scores from the same block, then repeat for every block. Resample those differences with replacement 2,000 times using the registered seed. The 50th and 1,950th sorted means form a descriptive 95% interval.</p>
+    <p>An interval entirely inside ±2 points indicates a practical tie. An interval entirely above +2 or below −2 favours one tool. Otherwise the comparison remains unresolved. Small samples and multiple comparisons limit how much we can infer from a ranking.</p>
+    <h3>Multiple configurations</h3>
+    <p>Calculate scores separately for each configuration. For a combined comparison, give each selected platform an equal share, split it equally among its machines, then split each machine’s share among the selected browser engines. Extra repetitions improve precision without changing the weights. A combined score requires complete coverage.</p>`);
+  const evidence=guideSection('evidence','Evidence and limitations',`
+    <p>Keep the run plan, build identifiers, raw readings and verification records together. Each study documents its setup, review status, exclusions and relevant project affiliations. Remove private details before sharing measurements.</p>
+    <p>Compare results only for matching workloads, conditions and scoring versions. References and weights are design choices. Check the underlying measurements against the needs of your project.</p>
+    <p>Scoring protocol ${esc(db.version)} · <a class="text" href="?page=metrics">Browse metric definitions ${icon('arrow')}</a></p>`);
+  return design+capture+scoring+comparison+Object.keys(db.profiles).map(protocol).join('')+evidence;
 }
 function renderGuide(){
   const method=currentPage==='methodology',title=method?'Methodology':'Metrics';
@@ -65,7 +81,7 @@ function renderGuide(){
   document.title=title+' | Web Analysis';
   $(method?'method':'dictionary').setAttribute('aria-current','page');
   main.innerHTML='<div class="guide-title"><h1>'+title+'</h1><p>'+
-    (method?'How we tested the same catalogue across frameworks and calculated each Index.':'Search hardware measurements by name, unit or definition. Scored inputs contribute to a category. Diagnostics help explain a result and carry no points.')+'</p></div>'+
+    (method?'How we design fair tests, collect measurements and calculate the Index.':'Search hardware measurements by name, unit or definition. Scored inputs contribute to a category. Diagnostics help explain a result and carry no points.')+'</p></div>'+
     (method?'<div class="reading" id="reading">'+methodology()+'</div>':
     '<div class="finder"><label class="search">'+icon('search')+'<input id="lookup" type="search" aria-label="Search metrics" placeholder="Search metrics, units or definitions"></label><select id="kind" aria-label="Measurement type"><option value="all">All measurements</option><option value="scored">Scored inputs</option><option value="diagnostics">Diagnostics</option></select><select id="scope" aria-label="Workload">'+Object.entries({all:'All workloads',web:titles.web}).map(([k,v])=>'<option value="'+k+'">'+(k==='all'?'All workloads':v)+'</option>').join('')+'</select><span id="total" role="status"></span></div><div id="reading" class="reading"></div>');
   main.append(footer);

@@ -137,7 +137,7 @@ function axisValue(e,k){
   if(k==='index')return r.index;
   return r.axes[k]??r.metrics[k]??null;
 }
-const formatted=(k,n)=>n==null?'—':fmtMetric(k,n);
+const formatted=(k,n)=>n==null?'—':scoreNames[k]?n.toFixed(1):fmtMetric(k,n);
 const withUnit=(k,n)=>n==null?'—':formatted(k,n)+(unit(k)==='%'?'':' ')+unit(k);
 const headline=['index','speed','memory'];
 const chartTypes=headline.map(metricLabel);
@@ -147,7 +147,7 @@ function chartSummary(k){
   return speedSummary[sheet];
 }
 function scaleMax(k,values){
-  if(scoreNames[k])return Math.ceil(Math.max(100,...values)/20)*20;
+  if(scoreNames[k])return db.scoring.maximum;
   const top=Math.max(0.001,...values),magnitude=10**Math.floor(Math.log10(top));
   return Math.ceil(top/magnitude*2)*magnitude/2;
 }
@@ -178,7 +178,7 @@ function composition(k){
   const bars=items.map(([key,value],i)=>{
     const name=metricLabel(key);
     const label=index?percent(value):withUnit(key,value);
-    const desc=name+' · '+label+(index?' of the Index. ': ' earns 100 points. ')+explain[key];
+    const desc=name+' · '+label+(index?' of the Index. ': ' earns 50 points. ')+explain[key];
     return '<a class="reference-bar" href="#chart-'+key+'" aria-label="'+esc(desc)+'" data-hint="'+esc(name+' · '+label)+'" data-explain="'+esc(explain[key])+
       '" style="--height:'+100*value/(tick*steps)+'%;--tint:'+colors[i]+'">'+
       '<i><b>'+esc(index?label:formatted(key,value))+'</b></i><span>'+esc(barLabels[key]||name)+'</span></a>';
@@ -198,7 +198,7 @@ function planCards(){
     const group=db.profiles[sheet].metrics[axis];
     return '<section class="metric-card plan-card" id="chart-'+axis+'"><div class="metric-head"><h3>'+
       '<i style="background:'+parts[axis]+'"></i>'+metricLabel(axis)+'</h3><b>'+percent(weights()[axis])+'</b></div>'+
-      '<p class="caption">'+esc(explain[axis])+'</p><div class="rule-label">100-point references</div>'+
+      '<p class="caption">'+esc(explain[axis])+'</p><div class="rule-label">50-point references</div>'+
       group.map(m=>'<a class="planned" id="chart-'+m.name+'" href="?page=metrics&amp;sheet='+sheet+'&amp;q='+m.name+'">'+
         '<span>'+esc(metricLabel(m.name))+'</span><b>'+esc(reference(m))+'</b>'+icon('arrow')+'</a>').join('')+'</section>';
   }).join('');
@@ -224,7 +224,7 @@ function chart(k,i){
     '<div class="chart-top"><h2>'+icon(k)+label+'</h2>'+
     '<button class="export-chart" data-export="'+k+'" '+(leaders.length?'':'disabled')+' aria-label="Share or download '+label+'" title="Share or download">'+icon('download')+'</button>'+
     '<button class="zoom" data-zoom="'+k+'" aria-label="Expand '+metricLabel(k)+'" title="View all '+sorted.length+' values">'+icon('enlarge')+'</button></div>'+
-    '<p class="chart-note">'+chartSummary(k)+'<span>Points ↑</span></p>'+
+    '<p class="chart-note">'+chartSummary(k)+'<span>0–100 ↑</span></p>'+
     (leaders.length?'<div class="plot"><div class="grid" aria-hidden="true">'+grid+'</div><div class="sticks" style="--slots:'+leaders.length+'">'+bars+'</div></div>':
     '<p class="emptychart">No '+metricLabel(k).toLowerCase()+' data published.</p>')+'</section>';
 }
@@ -340,7 +340,7 @@ function detailedCharts(){
     const bars=axes().map(k=>metricBar(parts[k],r.axes[k]*weights()[k]/ceiling)).join('');
     return metricRow(e,'index',bars,formatted('index',r.index),'Index '+withUnit('index',r.index));
   });
-  const cards=[detailCard('index','Index breakdown','Contributions in points · 100 is the reference',scores,key)];
+  const cards=[detailCard('index','Index breakdown','Contributions in points · 50 is the reference',scores,key)];
   for(const k of [...axes(),...metricKeys()]){
     const sorted=rankAxis(k);
     if(!sorted.length)continue;
@@ -376,7 +376,7 @@ function renderView(){
   $('view-charts').setAttribute('aria-selected',String(!table&&!trends));
   $('view-table').tabIndex=table?0:-1;
   $('view-charts').tabIndex=table||trends?-1:0;
-  $('legend').innerHTML=cohort?.cells?esc(cohort.environment)+' · '+rawNote(cohort):trends?'Compare revisions across dates':available?(cohort?(table?'Higher scores are better · 100 is the reference':'Select a tool to open its profile'):(table?'Project details · no measured rankings':'Protocol '+db.version+' · reference values')):'';
+  $('legend').innerHTML=cohort?.cells?esc(cohort.environment)+' · '+rawNote(cohort):trends?'Compare revisions across dates':available?(cohort?(table?'Higher scores are better · 50 is the reference':'Select a tool to open its profile'):(table?'Project details · no measured rankings':'Protocol '+db.version+' · reference values')):'';
   $('compare').hidden=!table||!chosen.size;
 }
 function pickView(view){
@@ -473,7 +473,7 @@ function setSheet(key,first=false,id=first?params.get('study'):null){
     runtime:'Compare startup times, job latency and memory use.',
     native:'Compare launch times, rendering and input latency on desktop.'};
   $('subtitle').textContent=key==='all'?'Browse '+db.tools.length+' tools in this study. Select two or more to compare.':
-    cohort?intro[key]:id?'This study is unavailable for rankings. Showing reference values.':'Bars show weights and reference values. Scores can exceed 100.';
+    cohort?intro[key]:id?'This study is unavailable for rankings. Showing reference values.':'Bars show weights and reference values. References are worth 50 points.';
   $('browse-projects').innerHTML=icon('table')+(cohort?'Leaderboard':'Browse '+members(sheet).length+' tools');
   renderHomeStories();
   document.querySelector('.news').hidden=key==='all';
