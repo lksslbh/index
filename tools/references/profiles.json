@@ -1,0 +1,456 @@
+{
+  "version": "0.1.0",
+  "weights": {
+    "quality": 30,
+    "reliability": 20,
+    "experience": 20,
+    "efficiency": 15,
+    "speed": 15
+  },
+  "profiles": {
+    "web": {
+      "title": "Page delivery",
+      "candidates": [
+        "Krate",
+        "Next.js",
+        "Astro",
+        "SvelteKit",
+        "Remix",
+        "Nuxt",
+        "Vite + React",
+        "SolidStart"
+      ],
+      "protocol": "Serve an equivalent public catalogue with 100 records, product detail, filter, deep link and a keyboard-operated cart. Use the same immutable media, content, route inventory, network and CPU limits. Require initial HTML only in a separately declared static or SSR cohort. Measure 5 fresh browser visits per block, cache and service workers cleared. Take median cold LCP and p95 of 30 input-to-next-paint durations across visits. Count all transferred JS bodies recompressed at gzip level 9, and total cold wire payload (KiB per visit, medians).",
+      "required": [
+        "complete-catalogue",
+        "cart-roundtrip",
+        "deep-link"
+      ],
+      "checks": {
+        "quality": [
+          "metadata",
+          "canonical-url",
+          "history-filter",
+          "empty-state"
+        ],
+        "reliability": [
+          "reload",
+          "restore-back",
+          "cache-refresh",
+          "repeated-navigation"
+        ],
+        "usability": [
+          "keyboard",
+          "labels",
+          "zoom-200",
+          "narrow-layout"
+        ]
+      },
+      "metrics": {
+        "efficiency": [
+          {
+            "name": "loaded_js_kib",
+            "best": 0,
+            "worst": 400
+          },
+          {
+            "name": "total_transfer_kib",
+            "best": 100,
+            "worst": 2000
+          }
+        ],
+        "speed": [
+          {
+            "name": "cold_lcp_ms",
+            "best": 800,
+            "worst": 4000
+          },
+          {
+            "name": "interaction_p95_ms",
+            "best": 50,
+            "worst": 500
+          }
+        ]
+      }
+    },
+    "tooling": {
+      "title": "Build and development",
+      "candidates": [
+        "Krate",
+        "Next.js",
+        "Astro",
+        "SvelteKit",
+        "Remix",
+        "Nuxt",
+        "Vite + React",
+        "Hugo",
+        "Eleventy"
+      ],
+      "protocol": "Generate 1,000 content pages with the same template, shared styles, links and edits. Compare the same output mode. Include only tools with a supported live-edit workflow for this track. Run a clean production build with dependencies installed and caches cleared. Record total wall time, peak process-tree RSS, and total emitted bytes in KiB excluding source maps for all entrants. In a separate warm dev phase time 30 alternating in-place and atomic replacements from write to visible matching revision in an open tab. Count stale or timed-out updates as failures.",
+      "required": [
+        "all-pages",
+        "correct-edited-content",
+        "valid-navigation"
+      ],
+      "checks": {
+        "quality": [
+          "metadata",
+          "links",
+          "asset-hashes",
+          "unchanged-routes"
+        ],
+        "reliability": [
+          "syntax-repair",
+          "rapid-writes",
+          "restart",
+          "cache-invalidation"
+        ],
+        "usability": [
+          "diagnostic-location",
+          "actionable-error",
+          "file-rename",
+          "path-with-spaces"
+        ]
+      },
+      "metrics": {
+        "efficiency": [
+          {
+            "name": "peak_rss_mib",
+            "best": 100,
+            "worst": 3000
+          },
+          {
+            "name": "output_kib",
+            "best": 1000,
+            "worst": 30000
+          }
+        ],
+        "speed": [
+          {
+            "name": "cold_build_ms",
+            "best": 500,
+            "worst": 60000
+          },
+          {
+            "name": "visible_edit_p95_ms",
+            "best": 30,
+            "worst": 1200
+          }
+        ]
+      }
+    },
+    "server": {
+      "title": "HTTP service",
+      "candidates": [
+        "Krate with declared adapter",
+        "Next.js",
+        "SvelteKit",
+        "Remix",
+        "Nuxt",
+        "standalone Node or Go controls"
+      ],
+      "protocol": "Use one API or one streaming SSR shape per cohort. Match worker count, CPU quota, body, headers, data, proxy path and keep-alive. Warm up for 30 seconds. Replay the same scheduled arrival trace for 60 seconds on an isolated client at a frozen sustainable rate. Record p95 end-to-end latency including queuing and successful verified requests per second. Record peak aggregate server RSS and aggregate CPU milliseconds per valid response, including sidecars. Preserve errors, timeouts and offered load. A saturated generator invalidates the block.",
+      "required": [
+        "payload-equivalence",
+        "request-isolation",
+        "no-silent-errors"
+      ],
+      "checks": {
+        "quality": [
+          "headers",
+          "status-codes",
+          "ordering",
+          "encoding"
+        ],
+        "reliability": [
+          "abort-cleanup",
+          "reconnect",
+          "burst-recovery",
+          "repeat-load"
+        ],
+        "usability": [
+          "bad-input-message",
+          "method-handling",
+          "traceable-error",
+          "content-negotiation"
+        ]
+      },
+      "metrics": {
+        "efficiency": [
+          {
+            "name": "peak_rss_mib",
+            "best": 30,
+            "worst": 600
+          },
+          {
+            "name": "cpu_ms_per_response",
+            "best": 0.1,
+            "worst": 5
+          }
+        ],
+        "speed": [
+          {
+            "name": "request_p95_ms",
+            "best": 5,
+            "worst": 250
+          },
+          {
+            "name": "valid_rps",
+            "best": 5000,
+            "worst": 100
+          }
+        ]
+      }
+    },
+    "engine": {
+      "title": "ECMAScript engine",
+      "candidates": [
+        "Opon",
+        "V8",
+        "JavaScriptCore",
+        "SpiderMonkey",
+        "QuickJS-NG",
+        "Boa"
+      ],
+      "protocol": "Use the same UTF-8 portable JS source and pinned conformance manifest, without host APIs. For each block use five fresh processes for cold compile plus first verified output. After fixed warm-up, measure median time for 30 identical checksum batches in a separate process. Freeze external clock boundaries, JIT mode, locale, time zone and input seed. Measure peak process RSS and post-work steady RSS after an identical idle interval. Include the host in all memory values. Do not compare different wrappers or forced collection settings as engine-only costs.",
+      "required": [
+        "correct-checksum",
+        "required-syntax",
+        "no-wrong-code"
+      ],
+      "checks": {
+        "quality": [
+          "numbers",
+          "unicode",
+          "exceptions",
+          "promises"
+        ],
+        "reliability": [
+          "repeat-seed",
+          "teardown",
+          "restart",
+          "memory-recovery"
+        ],
+        "compatibility": [
+          "modules",
+          "regexp",
+          "intl",
+          "temporal"
+        ]
+      },
+      "metrics": {
+        "efficiency": [
+          {
+            "name": "peak_rss_mib",
+            "best": 8,
+            "worst": 256
+          },
+          {
+            "name": "idle_rss_mib",
+            "best": 4,
+            "worst": 128
+          }
+        ],
+        "speed": [
+          {
+            "name": "first_result_ms",
+            "best": 5,
+            "worst": 200
+          },
+          {
+            "name": "steady_batch_ms",
+            "best": 5,
+            "worst": 250
+          }
+        ]
+      }
+    },
+    "runtime": {
+      "title": "JavaScript runtime",
+      "candidates": [
+        "Opon CLI",
+        "Node.js",
+        "Bun",
+        "Deno"
+      ],
+      "protocol": "Run one fixed module graph and file-processing workload through the public runtime entrypoint. Match filesystem permissions and dependency versions. Verify the digest of the generated output and errors on invalid input. Measure median cold time to first output over five launches and p95 completion of 30 warm jobs, peak process-tree RSS and total process CPU milliseconds per job. Keep module install and network outside timing and report separately.",
+      "required": [
+        "module-load",
+        "output-digest",
+        "access-boundaries"
+      ],
+      "checks": {
+        "quality": [
+          "module-order",
+          "promises",
+          "encoding",
+          "timers"
+        ],
+        "reliability": [
+          "cancel",
+          "retry",
+          "cleanup",
+          "repeated-launch"
+        ],
+        "compatibility": [
+          "diagnostic-file",
+          "diagnostic-line",
+          "compatible-packages",
+          "exit-code"
+        ]
+      },
+      "metrics": {
+        "efficiency": [
+          {
+            "name": "peak_rss_mib",
+            "best": 15,
+            "worst": 400
+          },
+          {
+            "name": "cpu_ms_per_job",
+            "best": 5,
+            "worst": 250
+          }
+        ],
+        "speed": [
+          {
+            "name": "startup_ms",
+            "best": 10,
+            "worst": 350
+          },
+          {
+            "name": "job_p95_ms",
+            "best": 10,
+            "worst": 500
+          }
+        ]
+      }
+    },
+    "native": {
+      "title": "Desktop applications",
+      "candidates": [
+        "Krate Native CPU",
+        "Krate Native GPUI",
+        "Krate WebView",
+        "Electron",
+        "Tauri",
+        "Wails",
+        "Flutter",
+        "Slint"
+      ],
+      "protocol": "Ship an installed note editor, host round trip and scrollable list of 10,000 deterministic records. Preserve identical data, depth of interaction, fonts, viewport, scale, activation and refresh. Fix the clock boundary shared by all implementations. Measure median of five cold-process starts to first verified content, p95 of 50 key-to-visible responses, median process-tree RSS after six seconds idle, and installed MiB including private runtime dependencies. Report shared system dependencies separately. Measure scroll cadence separately for 660 scheduled updates at 60 Hz, equal motion and distance.",
+      "required": [
+        "save-reopen",
+        "actual-backend",
+        "no-data-loss"
+      ],
+      "checks": {
+        "quality": [
+          "unicode-edit",
+          "focus-return",
+          "host-roundtrip",
+          "row-count"
+        ],
+        "reliability": [
+          "clean-exit",
+          "repeated-open",
+          "cancel-recovery",
+          "scroll-completion"
+        ],
+        "usability": [
+          "keyboard",
+          "accessible-names",
+          "high-contrast",
+          "scale-change"
+        ]
+      },
+      "metrics": {
+        "efficiency": [
+          {
+            "name": "idle_tree_mib",
+            "best": 40,
+            "worst": 500
+          },
+          {
+            "name": "installed_mib",
+            "best": 5,
+            "worst": 400
+          }
+        ],
+        "speed": [
+          {
+            "name": "startup_ms",
+            "best": 150,
+            "worst": 1500
+          },
+          {
+            "name": "input_p95_ms",
+            "best": 16,
+            "worst": 150
+          }
+        ]
+      }
+    },
+    "agent": {
+      "title": "Agent-assisted development",
+      "candidates": [
+        "Krate",
+        "Next.js or other matched starter apps with the same agent",
+        "or comparable agents on one framework"
+      ],
+      "protocol": "Use an isolated project and one held-out, equally specified implementation task per block. Lock prompts, context, model, allowed tools and retry, time and spend budgets. Use identical independent behavioural graders. Require a usable artifact and retain all attempts. Record seconds to first verified build and to final submission, total billed cost in USD and total tool calls including failed attempts. Compare under one price schedule and one tool-count definition. If billing or boundaries differ, provide a raw report only. Assess task success and interventions across all attempts.",
+      "required": [
+        "builds",
+        "scope-respected",
+        "no-test-tampering",
+        "core-task-complete"
+      ],
+      "checks": {
+        "quality": [
+          "secondary-requirements",
+          "edge-cases",
+          "data-integrity",
+          "responsive"
+        ],
+        "reliability": [
+          "rebuilds",
+          "repeat-action",
+          "existing-tests",
+          "clean-install"
+        ],
+        "usability": [
+          "accessible",
+          "maintainable",
+          "idiomatic",
+          "unaided"
+        ]
+      },
+      "metrics": {
+        "efficiency": [
+          {
+            "name": "billed_usd",
+            "best": 0.01,
+            "worst": 5
+          },
+          {
+            "name": "tool_calls",
+            "best": 3,
+            "worst": 50
+          }
+        ],
+        "speed": [
+          {
+            "name": "first_build_s",
+            "best": 15,
+            "worst": 300
+          },
+          {
+            "name": "completion_s",
+            "best": 30,
+            "worst": 600
+          }
+        ]
+      }
+    }
+  }
+}

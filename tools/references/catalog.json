@@ -1,0 +1,1360 @@
+{
+  "Project": {
+    "tracks": [
+      "*"
+    ],
+    "fields": {
+      "source": [
+        "text",
+        "Canonical repository and exact revision or release URL"
+      ],
+      "maintainer": [
+        "text",
+        "Owning organisation and funding disclosure"
+      ],
+      "license": [
+        "text",
+        "SPDX identifiers including bundled runtimes"
+      ],
+      "first_release": [
+        "date",
+        "First stable release or documented debut"
+      ],
+      "latest_release": [
+        "date",
+        "Most recent stable release at snapshot"
+      ],
+      "language": [
+        "text",
+        "Primary implementation languages"
+      ],
+      "architecture": [
+        "text",
+        "Execution model, rendering strategy or JIT tiers"
+      ],
+      "targets": [
+        "text",
+        "Advertised OS, architecture and browser versions"
+      ],
+      "tested_targets": [
+        "text",
+        "Verified targets and suite version"
+      ],
+      "source_lines": [
+        "lines",
+        "Production nonblank noncomment lines excluding generated and vendor files"
+      ],
+      "stars": [
+        "count",
+        "Repository snapshot, never a quality proxy"
+      ],
+      "contributors": [
+        "count",
+        "Distinct nonbot contributors during trailing 365 days"
+      ],
+      "releases": [
+        "count",
+        "Stable releases in trailing 365 days"
+      ],
+      "resolution_p50": [
+        "days",
+        "Median time to close confirmed defects opened in same window, report unresolved too"
+      ],
+      "unresolved": [
+        "count",
+        "Still-open confirmed defects from that window"
+      ]
+    }
+  },
+  "Distribution": {
+    "tracks": [
+      "*"
+    ],
+    "fields": {
+      "binary": [
+        "MiB",
+        "Stripped release executable or supplied runtime"
+      ],
+      "download": [
+        "MiB",
+        "Compressed package and required private assets"
+      ],
+      "installed": [
+        "MiB",
+        "Installed private footprint including dependencies"
+      ],
+      "shared_runtime": [
+        "text",
+        "External runtime version and storage excluded"
+      ],
+      "direct_deps": [
+        "count",
+        "Distinct direct production packages"
+      ],
+      "transitive_deps": [
+        "count",
+        "Resolved production package versions including indirect only"
+      ],
+      "dev_deps": [
+        "count",
+        "Distinct additional development packages"
+      ],
+      "cold_install": [
+        "s",
+        "Empty cache to usable locked install"
+      ],
+      "warm_install": [
+        "s",
+        "Same install with populated registry cache"
+      ],
+      "reproducible": [
+        "%",
+        "Byte-identical outputs over repeated isolated builds"
+      ],
+      "sbom": [
+        "bool",
+        "Machine-readable inventory covers shipped components"
+      ],
+      "provenance": [
+        "bool",
+        "Verified release origin and artifact integrity"
+      ],
+      "advisories": [
+        "count",
+        "Applicable unpatched advisories against pinned snapshot with affected denominator"
+      ],
+      "permissions": [
+        "text",
+        "Required system capabilities and default isolation"
+      ]
+    }
+  },
+  "Resources": {
+    "tracks": [
+      "*"
+    ],
+    "fields": {
+      "startup_cpu": [
+        "ms",
+        "Process-tree CPU until verified readiness"
+      ],
+      "idle_cpu": [
+        "%",
+        "Tree CPU over fixed idle interval relative to one logical core"
+      ],
+      "peak_ram": [
+        "MiB",
+        "Peak simultaneous aggregate RSS including helpers"
+      ],
+      "idle_ram": [
+        "MiB",
+        "Median aggregate RSS after fixed quiet period"
+      ],
+      "retained_growth": [
+        "MiB/h",
+        "Slope after warm-up in a timed soak"
+      ],
+      "gpu_peak": [
+        "MiB",
+        "Peak attributable GPU allocation"
+      ],
+      "gpu_busy": [
+        "%",
+        "Mean device utilisation with idle baseline logged"
+      ],
+      "energy": [
+        "J",
+        "Calibrated energy per successful workload with idle corrected"
+      ],
+      "disk_reads": [
+        "MiB",
+        "Process-tree bytes read per run"
+      ],
+      "disk_writes": [
+        "MiB",
+        "Process-tree bytes written per run"
+      ],
+      "network": [
+        "KiB",
+        "All on-wire traffic including background requests"
+      ],
+      "processes": [
+        "count",
+        "Peak simultaneous processes"
+      ],
+      "threads": [
+        "count",
+        "Peak simultaneous threads"
+      ],
+      "handles": [
+        "count",
+        "Peak open files or OS handles"
+      ],
+      "cpu_scale": [
+        "ratio",
+        "Verified throughput at fixed N cores divided by one core"
+      ]
+    }
+  },
+  "Outcomes": {
+    "tracks": [
+      "*"
+    ],
+    "fields": {
+      "cases": [
+        "count",
+        "All applicable cases attempted including failures"
+      ],
+      "passed": [
+        "count",
+        "Cases meeting the frozen oracle"
+      ],
+      "skips": [
+        "count",
+        "Planned cases without an attempt"
+      ],
+      "crashes": [
+        "count",
+        "Process failures across attempted cases"
+      ],
+      "timeouts": [
+        "count",
+        "Expired attempts at frozen timeout"
+      ],
+      "wrong_output": [
+        "count",
+        "Completed attempts failing output validation"
+      ],
+      "flake_rate": [
+        "%",
+        "Repeated cases with changing verdicts"
+      ],
+      "recovery": [
+        "ms",
+        "Fault removal to first verified success"
+      ],
+      "soak": [
+        "h",
+        "Uninterrupted valid workload duration"
+      ],
+      "data_loss": [
+        "count",
+        "Attempted writes lost or corrupted"
+      ],
+      "success": [
+        "%",
+        "End-to-end tasks completed correctly over attempts"
+      ],
+      "cold_p50": [
+        "ms",
+        "Median fresh process to first valid result"
+      ],
+      "warm_p50": [
+        "ms",
+        "Median warmed action"
+      ],
+      "warm_p95": [
+        "ms",
+        "Nearest rank warmed action latency"
+      ],
+      "warm_p99": [
+        "ms",
+        "Nearest rank warmed action latency"
+      ],
+      "worst": [
+        "ms",
+        "Maximum observed action latency"
+      ],
+      "throughput": [
+        "ops/s",
+        "Validated operations per elapsed second"
+      ],
+      "jitter": [
+        "ms",
+        "Median absolute deviation of action latency"
+      ],
+      "sample_size": [
+        "count",
+        "Number of measured action observations"
+      ]
+    }
+  },
+  "Developer workflow": {
+    "tracks": [
+      "*"
+    ],
+    "fields": {
+      "setup_steps": [
+        "count",
+        "Documented manual steps through first working run"
+      ],
+      "first_success": [
+        "s",
+        "Clean start to first passing fixture"
+      ],
+      "app_lines": [
+        "lines",
+        "Authored nonblank noncomment implementation excluding starter"
+      ],
+      "config_lines": [
+        "lines",
+        "Handwritten configuration delta"
+      ],
+      "boilerplate": [
+        "files",
+        "Added files beyond shared starter"
+      ],
+      "docs_pass": [
+        "%",
+        "Pinned examples passing in clean environment"
+      ],
+      "type_coverage": [
+        "%",
+        "Typed public exports verified by fixture"
+      ],
+      "diagnostics": [
+        "%",
+        "Seeded errors correctly located by file and line"
+      ],
+      "debugger": [
+        "%",
+        "Breakpoints and source mappings landing correctly"
+      ],
+      "test_support": [
+        "%",
+        "Unit, integration and end-to-end fixtures supported"
+      ],
+      "migration": [
+        "min",
+        "Elapsed effort to upgrade agreed prior version and pass suite"
+      ],
+      "breaking_changes": [
+        "count",
+        "Verified API breaks on fixed consumer corpus"
+      ],
+      "editor_support": [
+        "%",
+        "Completion, navigation and rename probes passing"
+      ],
+      "platform_pass": [
+        "%",
+        "Passing environments over full predefined roster"
+      ],
+      "cost_per_1000": [
+        "USD",
+        "Total disclosed compute and service cost per thousand valid operations"
+      ]
+    }
+  },
+  "Capabilities": {
+    "tracks": [
+      "web",
+      "tooling",
+      "server"
+    ],
+    "fields": {
+      "ssg": [
+        "bool",
+        "Static export survives offline serving"
+      ],
+      "ssr": [
+        "bool",
+        "Complete initial request HTML"
+      ],
+      "streaming": [
+        "bool",
+        "First valid chunk precedes full completion"
+      ],
+      "islands": [
+        "bool",
+        "Selective activation verified"
+      ],
+      "spa": [
+        "bool",
+        "Client navigation without document replacement"
+      ],
+      "revalidation": [
+        "bool",
+        "Correct refresh after invalidation"
+      ],
+      "edge": [
+        "bool",
+        "Runs on pinned restricted worker"
+      ],
+      "i18n": [
+        "%",
+        "Locale, pluralisation and RTL cases passing"
+      ],
+      "routing": [
+        "%",
+        "Nested, dynamic, error, redirect and deep link cases passing"
+      ],
+      "forms": [
+        "%",
+        "Validation and progressive form cases passing"
+      ],
+      "deploy_targets": [
+        "count",
+        "Verified adapters on frozen list"
+      ],
+      "browser_matrix": [
+        "%",
+        "Cases passing across pinned Chromium, Firefox and WebKit"
+      ]
+    }
+  },
+  "Page delivery": {
+    "tracks": [
+      "web"
+    ],
+    "fields": {
+      "html": [
+        "KiB",
+        "Cold document transferred body"
+      ],
+      "css": [
+        "KiB",
+        "Cold transferred CSS"
+      ],
+      "js_raw": [
+        "KiB",
+        "Uncompressed JavaScript fetched over journey"
+      ],
+      "js_brotli": [
+        "KiB",
+        "Same JS bodies at fixed Brotli settings"
+      ],
+      "unused_js": [
+        "%",
+        "Unused script bytes over scripted journey"
+      ],
+      "images": [
+        "KiB",
+        "Cold image and font bytes"
+      ],
+      "requests": [
+        "count",
+        "All cold resource requests"
+      ],
+      "dom_nodes": [
+        "count",
+        "DOM nodes at ready state"
+      ],
+      "ttfb": [
+        "ms",
+        "Navigation start to response start"
+      ],
+      "fcp": [
+        "ms",
+        "First contentful paint"
+      ],
+      "lcp_p75": [
+        "ms",
+        "Lab p75 largest contentful paint"
+      ],
+      "cls": [
+        "score",
+        "Layout instability session score"
+      ],
+      "interaction_p75": [
+        "ms",
+        "Lab p75 interaction to next paint across visits"
+      ],
+      "blocking": [
+        "ms",
+        "Total blocking time in fixed observation window"
+      ],
+      "hydration": [
+        "ms",
+        "Initial HTML ready to first confirmed handler"
+      ],
+      "navigation": [
+        "ms",
+        "Link activation to correct next view"
+      ],
+      "repeat_visit": [
+        "ms",
+        "Warm load to correct visible content"
+      ],
+      "offline": [
+        "%",
+        "Specified offline actions completed"
+      ],
+      "seo": [
+        "%",
+        "Indexable HTML, canonical links, metadata and structured data checks"
+      ]
+    }
+  },
+  "Interface": {
+    "tracks": [
+      "web",
+      "native"
+    ],
+    "fields": {
+      "pixel_delta": [
+        "%",
+        "Unmasked pixels over fixed threshold versus reference"
+      ],
+      "layout_delta": [
+        "px",
+        "Maximum box edge displacement in CSS pixels"
+      ],
+      "keyboard": [
+        "%",
+        "Tasks completed using keyboard alone"
+      ],
+      "a11y_violations": [
+        "count",
+        "Unique rule and node failures from pinned automated audit"
+      ],
+      "screen_reader": [
+        "%",
+        "Scripted tasks verified with actual assistive technology"
+      ],
+      "zoom": [
+        "%",
+        "Scale and reflow cases passing"
+      ],
+      "contrast": [
+        "%",
+        "Text/background pairs meeting agreed contrast"
+      ],
+      "input_methods": [
+        "%",
+        "Touch, pointer, IME and composition cases passing"
+      ],
+      "frame_p95": [
+        "ms",
+        "Nearest rank presented frame interval"
+      ],
+      "dropped": [
+        "%",
+        "Missed planned deadlines over eligible slots"
+      ],
+      "scroll_distance": [
+        "px",
+        "Actual movement at end of standard scroll"
+      ],
+      "first_paint": [
+        "ms",
+        "Launch or navigation to first painted frame"
+      ]
+    }
+  },
+  "Toolchain": {
+    "tracks": [
+      "tooling"
+    ],
+    "fields": {
+      "dev_ready": [
+        "ms",
+        "Dev command to first verified route"
+      ],
+      "first_edit": [
+        "ms",
+        "First save to visible revision"
+      ],
+      "hmr_p50": [
+        "ms",
+        "Median save to visible revision"
+      ],
+      "hmr_p99": [
+        "ms",
+        "Tail save to visible revision"
+      ],
+      "state_retention": [
+        "%",
+        "Edits retaining expected state"
+      ],
+      "stale_edits": [
+        "count",
+        "Missing or stale revisions"
+      ],
+      "warm_build": [
+        "ms",
+        "Repeat build with warm cache"
+      ],
+      "incremental": [
+        "ms",
+        "Single changed leaf to rebuilt output"
+      ],
+      "full_invalidation": [
+        "ms",
+        "Shared root edit to correct rebuild"
+      ],
+      "build_rate": [
+        "pages/s",
+        "Verified pages per cold build second"
+      ],
+      "cache_size": [
+        "MiB",
+        "Build cache after warm build"
+      ],
+      "tree_shaking": [
+        "%",
+        "Unused fixture exports removed"
+      ],
+      "chunks": [
+        "count",
+        "Produced client chunks"
+      ],
+      "source_maps": [
+        "%",
+        "Generated mappings reaching expected source"
+      ],
+      "watch_idle_cpu": [
+        "%",
+        "Idle watcher CPU over one minute"
+      ],
+      "scale_10x": [
+        "ratio",
+        "Wall time multiplier for ten times the pages"
+      ]
+    }
+  },
+  "Service": {
+    "tracks": [
+      "server"
+    ],
+    "fields": {
+      "rps_max": [
+        "req/s",
+        "Highest sustained verified throughput within latency and error budget"
+      ],
+      "offered": [
+        "req/s",
+        "Scheduled open-loop arrivals"
+      ],
+      "error_rate": [
+        "%",
+        "Invalid, dropped, late or failed over offered"
+      ],
+      "latency_p50": [
+        "ms",
+        "Median arrival to final byte"
+      ],
+      "latency_p99": [
+        "ms",
+        "Tail arrival to final byte"
+      ],
+      "first_byte": [
+        "ms",
+        "Median arrival to first payload byte"
+      ],
+      "cold_request": [
+        "ms",
+        "Cold instance to first verified response"
+      ],
+      "concurrency": [
+        "count",
+        "Maximum active clients within agreed objectives"
+      ],
+      "backpressure": [
+        "MiB",
+        "Peak queue memory with slow consumer"
+      ],
+      "abort_cleanup": [
+        "ms",
+        "Client abort to resource release"
+      ],
+      "wire_bytes": [
+        "KiB",
+        "Mean bytes per response including headers"
+      ],
+      "cache_hit": [
+        "%",
+        "Validated cache hits under fixed trace"
+      ],
+      "isolation": [
+        "%",
+        "Concurrent cross-session isolation checks passing"
+      ],
+      "scale_out": [
+        "ratio",
+        "Valid capacity at N replicas divided by one replica"
+      ]
+    }
+  },
+  "JavaScript": {
+    "tracks": [
+      "engine",
+      "runtime"
+    ],
+    "fields": {
+      "es_target": [
+        "text",
+        "Advertised ECMAScript edition and extensions"
+      ],
+      "jit": [
+        "text",
+        "Actual tier, warm-up threshold and flags"
+      ],
+      "test262_legacy": [
+        "%",
+        "ES1 to ES5 applicable pinned manifest passing"
+      ],
+      "test262_es6": [
+        "%",
+        "ES2015 applicable manifest passing"
+      ],
+      "test262_recent": [
+        "%",
+        "ES2016 onward applicable manifest passing"
+      ],
+      "test262_skips": [
+        "count",
+        "Total skipped variants with reasons"
+      ],
+      "test262_failures": [
+        "count",
+        "Failed variants with IDs"
+      ],
+      "parse": [
+        "ms",
+        "Parse fixed corpus"
+      ],
+      "compile": [
+        "ms",
+        "Compile without execution if separable"
+      ],
+      "warmup": [
+        "count",
+        "Iterations to declared steady-state criterion"
+      ],
+      "deopts": [
+        "count",
+        "Tier exits per fixed workload"
+      ],
+      "gc_pause": [
+        "ms",
+        "p99 observed stop pauses"
+      ],
+      "gc_total": [
+        "ms",
+        "Total collection time per workload"
+      ],
+      "heap_peak": [
+        "MiB",
+        "Peak managed heap use"
+      ],
+      "regexp": [
+        "ops/s",
+        "Verified expression corpus"
+      ],
+      "arrays": [
+        "ops/s",
+        "Verified array algorithms"
+      ],
+      "objects": [
+        "ops/s",
+        "Property access and allocation workload"
+      ],
+      "numeric": [
+        "ops/s",
+        "Numeric kernel with checksum"
+      ],
+      "strings": [
+        "ops/s",
+        "Unicode processing tasks"
+      ],
+      "json": [
+        "ops/s",
+        "JSON parse and encode round trips"
+      ],
+      "async": [
+        "ops/s",
+        "Ordered promise chain completions"
+      ],
+      "wasm": [
+        "ops/s",
+        "Validated WebAssembly workload"
+      ]
+    }
+  },
+  "Runtime": {
+    "tracks": [
+      "runtime"
+    ],
+    "fields": {
+      "node_api": [
+        "%",
+        "Pinned Node compatibility assertions passing"
+      ],
+      "packages": [
+        "%",
+        "Pinned packages with working entrypoint and tests"
+      ],
+      "esm": [
+        "%",
+        "ES module graph cases passing"
+      ],
+      "cjs": [
+        "%",
+        "CommonJS loading cases passing"
+      ],
+      "typescript": [
+        "%",
+        "TS execution and diagnostic cases passing"
+      ],
+      "web_api": [
+        "%",
+        "Selected Web Platform Tests passing"
+      ],
+      "module_load": [
+        "ms",
+        "Cold fixed module graph load"
+      ],
+      "event_loop_p99": [
+        "ms",
+        "Tail scheduled callback delay"
+      ],
+      "file_io": [
+        "MiB/s",
+        "Verified local file throughput"
+      ],
+      "http": [
+        "req/s",
+        "Validated local responses under fixed load"
+      ],
+      "worker_start": [
+        "ms",
+        "Worker creation to first reply"
+      ],
+      "permission_tests": [
+        "%",
+        "Declared sandbox policy assertions passing"
+      ]
+    }
+  },
+  "Desktop": {
+    "tracks": [
+      "native"
+    ],
+    "fields": {
+      "backend": [
+        "text",
+        "Observed raster and presentation backends"
+      ],
+      "package": [
+        "MiB",
+        "Distributable package download"
+      ],
+      "install_time": [
+        "s",
+        "Install through first valid launch"
+      ],
+      "warm_launch": [
+        "ms",
+        "Warm process launch to visible content"
+      ],
+      "ipc": [
+        "ms",
+        "p95 host bridge echo"
+      ],
+      "resize": [
+        "ms",
+        "p95 resize to stable layout"
+      ],
+      "frame_cpu": [
+        "ms",
+        "Median CPU work per frame"
+      ],
+      "upload": [
+        "ms",
+        "Median texture transfer time"
+      ],
+      "present": [
+        "ms",
+        "Median submission to presentation"
+      ],
+      "miss_burst": [
+        "%",
+        "Missed planned slots under fixed allocation burst"
+      ],
+      "post_idle": [
+        "MiB",
+        "Retained process tree after recovery"
+      ],
+      "windows": [
+        "count",
+        "Stable simultaneous windows at declared budget"
+      ],
+      "resume": [
+        "ms",
+        "Suspend to verified active window after wake"
+      ],
+      "os_integration": [
+        "%",
+        "Menu, dialog, clipboard, focus and file association cases"
+      ],
+      "upgrade": [
+        "%",
+        "Upgrade and rollback fixtures preserving user data"
+      ]
+    }
+  },
+  "Agents": {
+    "tracks": [
+      "agent"
+    ],
+    "fields": {
+      "host": [
+        "text",
+        "Client and version, tools and sandbox"
+      ],
+      "model": [
+        "text",
+        "Model ID, reasoning setting and provider"
+      ],
+      "attempts": [
+        "count",
+        "All started independent attempts"
+      ],
+      "pass_at_1": [
+        "%",
+        "Tasks passing on first attempt"
+      ],
+      "pass_at_k": [
+        "%",
+        "Tasks solved within declared fixed k attempts"
+      ],
+      "input_tokens": [
+        "tokens",
+        "All billed input tokens"
+      ],
+      "cached_tokens": [
+        "tokens",
+        "Cached input subset"
+      ],
+      "output_tokens": [
+        "tokens",
+        "Output including reported reasoning"
+      ],
+      "retries": [
+        "count",
+        "Failed attempts before final submission"
+      ],
+      "interventions": [
+        "count",
+        "Human corrective actions"
+      ],
+      "cost_per_pass": [
+        "USD",
+        "Total spend including failures divided by successful tasks"
+      ],
+      "time_per_pass": [
+        "s",
+        "Total elapsed including failures divided by successful tasks"
+      ],
+      "unaided": [
+        "%",
+        "Correct completions without intervention"
+      ],
+      "review_findings": [
+        "count",
+        "Confirmed issues from concealed review"
+      ],
+      "changed_lines": [
+        "lines",
+        "Added and deleted implementation lines"
+      ]
+    }
+  },
+  "Standards and integration": {
+    "tracks": [
+      "*"
+    ],
+    "fields": {
+      "conformance": [
+        "%",
+        "Applicable pinned specification assertions passing with skipped variants disclosed"
+      ],
+      "extensions": [
+        "%",
+        "Frozen plugin and extension integration cases passing"
+      ],
+      "interop": [
+        "%",
+        "Fixed foreign library and data format round trips passing"
+      ],
+      "api_stability": [
+        "%",
+        "Previously supported public API fixtures passing without migration"
+      ],
+      "localisation": [
+        "%",
+        "Locale, direction, encoding and time zone probes passing"
+      ],
+      "supported_versions": [
+        "text",
+        "Documented minimum toolchain, runtime and operating systems"
+      ],
+      "support_window": [
+        "days",
+        "Published maintenance window for this version"
+      ],
+      "offline_install": [
+        "bool",
+        "Reproducible from an approved local mirror without network"
+      ],
+      "observability": [
+        "%",
+        "Trace, metric, crash and log correlation probes passing"
+      ],
+      "deployment_time": [
+        "s",
+        "Artifact ready to successful health and content checks"
+      ],
+      "rollback_time": [
+        "s",
+        "Rollback invocation to healthy prior version with preserved data"
+      ]
+    }
+  },
+  "Quality and operations": {
+    "tracks": [
+      "*"
+    ],
+    "fields": {
+      "audit_coverage": [
+        "%",
+        "Shipped components covered by the disclosed dependency inventory audit"
+      ],
+      "defaults": [
+        "%",
+        "Documented safe configuration assertions passing on a clean install"
+      ],
+      "telemetry": [
+        "text",
+        "Observed outbound destinations and opt-out behaviour on clean start"
+      ],
+      "privacy": [
+        "%",
+        "Declared data handling and deletion requirements verified"
+      ],
+      "documentation_coverage": [
+        "%",
+        "Public interfaces with working documented examples"
+      ],
+      "setup_success": [
+        "%",
+        "Fresh supported environments completing documented onboarding"
+      ],
+      "task_completion": [
+        "%",
+        "Participants completing the same task unaided under a fixed protocol"
+      ],
+      "task_time": [
+        "s",
+        "Median elapsed human time across successful tasks with censored failures disclosed"
+      ],
+      "satisfaction": [
+        "score",
+        "Mean fixed questionnaire score with scale, sample size and uncertainty"
+      ],
+      "support_response": [
+        "h",
+        "Median first maintainer response for matched issues with censored share"
+      ],
+      "compute_cost": [
+        "USD",
+        "Metered compute cost over fixed workload and region"
+      ],
+      "memory_cost": [
+        "USD",
+        "Billed memory cost over fixed workload"
+      ],
+      "egress_cost": [
+        "USD",
+        "Billed network cost over fixed workload"
+      ],
+      "licensing_cost": [
+        "USD",
+        "Published licensing fee for declared seats and period"
+      ],
+      "maintenance_effort": [
+        "h",
+        "Measured developer hours for predefined upkeep and repair tasks"
+      ]
+    }
+  },
+  "Rendering": {
+    "tracks": [
+      "web",
+      "native"
+    ],
+    "fields": {
+      "paint_time": [
+        "ms",
+        "First complete verified view after state change"
+      ],
+      "long_tasks": [
+        "count",
+        "Main thread tasks exceeding 50 ms during fixed interaction"
+      ],
+      "animation_p99": [
+        "ms",
+        "Tail displayed frame intervals over the same animation"
+      ],
+      "text_wrap": [
+        "%",
+        "Expected line-break and truncation cases across pinned fonts"
+      ],
+      "bidi": [
+        "%",
+        "Bidirectional and vertical writing cases passing"
+      ],
+      "contrast_mode": [
+        "%",
+        "Forced colours and increased contrast cases passing"
+      ],
+      "reduced_motion": [
+        "%",
+        "Reduced motion preference assertions passing"
+      ],
+      "touch": [
+        "%",
+        "Touch target and gesture tasks completed"
+      ],
+      "printing": [
+        "%",
+        "Page break, text and asset print probes passing"
+      ],
+      "high_dpi": [
+        "%",
+        "Raster, hit testing and scale transition cases passing"
+      ]
+    }
+  },
+  "Server rendering": {
+    "tracks": [
+      "web",
+      "server"
+    ],
+    "fields": {
+      "ssr_cpu": [
+        "ms",
+        "Process-tree CPU per complete verified HTML response"
+      ],
+      "stream_gap": [
+        "ms",
+        "First to last useful streamed chunk"
+      ],
+      "response_size": [
+        "KiB",
+        "Median on-wire response body including inline state"
+      ],
+      "revalidation_time": [
+        "ms",
+        "Content update to first visible fresh result"
+      ],
+      "cache_correctness": [
+        "%",
+        "Cold, warm, varied and invalidated response assertions"
+      ],
+      "concurrent_users": [
+        "count",
+        "Active sessions with correct isolated state and within SLO"
+      ],
+      "serverless_start": [
+        "ms",
+        "Invocation to first correct response from a fresh instance"
+      ]
+    }
+  },
+  "Component updates": {
+    "tracks": [
+      "web",
+      "native"
+    ],
+    "fields": {
+      "create_rows": [
+        "ms",
+        "Create and display 1000 records from empty state"
+      ],
+      "replace_rows": [
+        "ms",
+        "Replace all 1000 records with new keyed records"
+      ],
+      "partial_update": [
+        "ms",
+        "Update every tenth row in 1000 records"
+      ],
+      "select_row": [
+        "ms",
+        "Select one row near the end and verify highlight"
+      ],
+      "swap_rows": [
+        "ms",
+        "Swap second and penultimate rows preserving focus and identity"
+      ],
+      "remove_row": [
+        "ms",
+        "Delete one record with its event handlers"
+      ],
+      "create_large": [
+        "ms",
+        "Create 10000 records with the same data contract"
+      ],
+      "append_rows": [
+        "ms",
+        "Append 1000 records to an existing 10000"
+      ],
+      "clear_rows": [
+        "ms",
+        "Clear all records and remove listeners"
+      ],
+      "retained_nodes": [
+        "count",
+        "Live detached nodes after repeated mount and teardown"
+      ],
+      "rerenders": [
+        "count",
+        "Instrumented component renders for one leaf update"
+      ],
+      "subscriptions": [
+        "count",
+        "Surviving reactive subscriptions after disposal"
+      ],
+      "heap_after_clear": [
+        "MiB",
+        "Managed heap after clear and fixed idle interval"
+      ],
+      "list_strategy": [
+        "text",
+        "Keyed, positional or virtualised, use separate cohorts"
+      ],
+      "update_latency_p99": [
+        "ms",
+        "Tail observed paint delay for a fixed stream of changes"
+      ]
+    }
+  },
+  "Engine workloads": {
+    "tracks": [
+      "engine",
+      "runtime"
+    ],
+    "fields": {
+      "suite": [
+        "text",
+        "Pinned benchmark suite, revision, driver and host adjustments"
+      ],
+      "richards": [
+        "score",
+        "Reported scheduler workload result in pinned suite units"
+      ],
+      "deltablue": [
+        "score",
+        "Reported constraint solver workload result"
+      ],
+      "raytrace": [
+        "score",
+        "Reported ray tracing workload result"
+      ],
+      "earley_boyer": [
+        "score",
+        "Reported compiler workload result"
+      ],
+      "regexp_suite": [
+        "score",
+        "Reported regular expression suite result"
+      ],
+      "splay": [
+        "score",
+        "Reported tree workload result"
+      ],
+      "navier_stokes": [
+        "score",
+        "Reported fluid simulation workload result"
+      ],
+      "typed_arrays": [
+        "ops/s",
+        "Verified typed array transformations"
+      ],
+      "bigint": [
+        "ops/s",
+        "Verified integer arithmetic workload"
+      ],
+      "maps_sets": [
+        "ops/s",
+        "Validated map and set insert and lookup sequences"
+      ],
+      "promise_latency": [
+        "ms",
+        "Time to drain a fixed nested microtask queue"
+      ],
+      "exceptions": [
+        "ops/s",
+        "Verified throw and catch chains"
+      ],
+      "module_graph": [
+        "ms",
+        "Resolve and evaluate a fixed graph to checksum"
+      ],
+      "bytecode": [
+        "KiB",
+        "Portable compiled output on identical input where available"
+      ],
+      "embedding": [
+        "KiB",
+        "Incremental stripped host executable size when embedding engine"
+      ]
+    }
+  },
+  "Packaging and deployment": {
+    "tracks": [
+      "tooling",
+      "server",
+      "web",
+      "native"
+    ],
+    "fields": {
+      "cold_ci": [
+        "s",
+        "Fresh checkout to full successful CI result without waiting for runner"
+      ],
+      "warm_ci": [
+        "s",
+        "Same pipeline with restored matched caches"
+      ],
+      "artifact_count": [
+        "count",
+        "Files in final production delivery"
+      ],
+      "compressed_output": [
+        "KiB",
+        "Production distribution archived using fixed reproducible settings"
+      ],
+      "container_size": [
+        "MiB",
+        "Compressed application image including declared base layers"
+      ],
+      "build_cpu": [
+        "s",
+        "CPU seconds across complete build process tree"
+      ],
+      "rebuild_scope": [
+        "count",
+        "Modules rebuilt after leaf change"
+      ],
+      "dependency_resolution": [
+        "s",
+        "Fresh lock resolution time with common registry snapshot"
+      ],
+      "upgrade_success": [
+        "%",
+        "Clean upgrade tasks passing across pinned previous versions"
+      ],
+      "deployment_success": [
+        "%",
+        "Healthy deployments over clean independent attempts"
+      ],
+      "startup_failures": [
+        "count",
+        "Failed launches across installed artifacts"
+      ]
+    }
+  }
+}

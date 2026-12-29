@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore frameworks, JavaScript engines, runtimes, desktop toolkits and coding agents. Compare project details and inspect reproducible benchmark protocols.">
+  <title>Krate Index — Frameworks and developer tools</title>
+  <link rel="icon" href="assets/krate.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="snapshot.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap head">
+  <a class="brand" href="./"><img src="assets/krate.svg" alt="" width="33" height="33">Krate <span>Index</span></a>
+  <nav aria-label="Resources">
+    <button id="method">Methodology</button>
+    <button id="dictionary">Metrics</button>
+    <a class="tools" aria-label="Benchmark tools" href="https://github.com/kratejs/index/tree/main/tools"><i data-icon="code"></i> Benchmark tools</a>
+    <a class="git" href="https://github.com/kratejs/index" aria-label="GitHub repository"><i data-icon="github"></i></a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <section class="intro">
+    <div><h1>Frameworks &amp; tools</h1><p id="subtitle"></p></div>
+    <button class="status" id="status"></button>
+  </section>
+  <nav class="sheets" aria-label="Benchmark sheets" id="sheets"></nav>
+  <section class="bar" aria-label="Table controls">
+    <label class="search"><i data-icon="search"></i><input id="q" type="search" autocomplete="off" placeholder="Search tools or repositories" aria-label="Search tools or repositories"><kbd>/</kbd></label>
+    <label class="field"><i data-icon="filter"></i><select id="filter" aria-label="Filter by repository language"></select><i data-icon="down"></i></label>
+    <label class="field"><i data-icon="order"></i><select id="order" aria-label="Order tools"></select><i data-icon="down"></i></label>
+    <div class="spacer"></div>
+    <div class="columns"><button class="control" id="columns" aria-expanded="false"><i data-icon="cols"></i>Columns</button><div id="pick" hidden></div></div>
+    <button class="control" id="csv" aria-label="Download visible columns as CSV" title="Download CSV"><i data-icon="download"></i></button>
+  </section>
+  <div id="context" hidden></div>
+  <div class="tablebox" role="region" tabindex="0" aria-label="Tool directory">
+    <table><thead id="heads"></thead><tbody id="rows"></tbody></table>
+    <div id="empty" hidden><strong>No matching tools</strong><p>Try a different search or language.</p><button class="control" id="reset">Clear filters</button></div>
+  </div>
+  <div class="bottom"><span id="counter" role="status"></span><span id="foot"></span></div>
+  <aside id="compare" hidden><span id="selected"></span><button id="clear">Clear</button><button id="show">Compare</button></aside>
+  <footer><a href="https://github.com/kratejs">Krate</a><span>·</span><a href="https://github.com/kratejs/index/tree/main/data">Source data</a><span>·</span><a href="https://github.com/kratejs/index/issues">Suggest a correction</a></footer>
+</main>
+<dialog aria-labelledby="title"><header><h2 id="title"></h2><button id="close" aria-label="Close"><i data-icon="close"></i></button></header><div id="body"></div></dialog>
+<noscript>JavaScript is needed to sort and search. <a href="https://github.com/kratejs/index/tree/main/data">Open the data directly</a>.</noscript>
+</body>
+</html>
