@@ -4,7 +4,7 @@ The offline Python CLI prepares a balanced schedule, validates submitted data, s
 
 ## Prepare a study
 
-Read the [methodology](references/methodology.md), [protocols](references/profiles.json) and [metric catalogue](references/catalog.json). Use Python 3.10+ from the repository root. Choose one of `web`, `tooling`, `server`, `engine`, `runtime`, `native`, `agent` or unscored `catalog`. Use a fresh private folder outside the public checkout for inputs and output.
+Read the [methodology](references/methodology.md), [protocols](references/profiles.json) and [metric catalogue](references/catalog.json). Use Python 3.10+ from the repository root. Choose one of `web`, `tooling`, `server`, `engine`, `runtime`, `native` or unscored `catalog`. Use a fresh private folder outside the public checkout for inputs and output.
 
 ```sh
 python3 tools/scripts/index.py --help

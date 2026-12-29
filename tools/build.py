@@ -45,7 +45,7 @@ def snapshot():
         seen.add(track)
         check(cohort["version"] == rules["version"] and cohort["environment"].strip(), track)
         check(re.fullmatch("[a-f0-9]{64}", cohort["plan"]), "invalid plan digest")
-        check(re.fullmatch(r"https://github\.com/kratejs/index/[\w./-]+", cohort["evidence"]), "invalid evidence")
+        check(re.fullmatch(r"https://github\.com/lksslbh/index/[\w./-]+", cohort["evidence"]), "invalid evidence")
         check(len(cohort["entries"]) >= 2, "need paired results")
         metrics = {m["name"] for group in profiles[track]["metrics"].values() for m in group}
         for key, entry in cohort["entries"].items():
