@@ -9,8 +9,8 @@ from tools import build
 class Directory(unittest.TestCase):
     def test_snapshot(self):
         d = build.snapshot()
-        self.assertEqual(len(d["profiles"]), 7)
-        self.assertEqual(sum(len(g["fields"]) for g in d["catalog"].values()), 300)
+        self.assertEqual(set(d["profiles"]), {"web", "tooling", "server", "engine", "runtime", "native"})
+        self.assertEqual(sum(len(g["fields"]) for g in d["catalog"].values()), 285)
         ids = {entry["id"] for entry in d["tools"]}
         self.assertTrue({"krate", "krate-native-cpu", "krate-native-gpui", "opon"} <= ids)
         self.assertEqual(sum(d["weights"].values()), 100)
