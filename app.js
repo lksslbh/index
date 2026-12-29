@@ -29,7 +29,19 @@ const short = n => new Intl.NumberFormat('en',{notation:'compact',maximumFractio
 const nice = k => k.replaceAll('_',' ').replace(/^./,c=>c.toUpperCase());
 const date = new Date(db.snapshot+'T00:00:00Z').toLocaleDateString('en-GB',{dateStyle:'medium',timeZone:'UTC'});
 const repoLink = e => '<a class="source" href="https://github.com/'+e.repo+'">'+esc(e.repo)+' '+icon('external')+'</a>';
-const logo = e => db.icons.includes(e.icon) ? '<img width="23" height="23" alt="" src="assets/'+e.icon+'.svg">' : '<b aria-hidden="true" class="letter '+e.icon+'">'+esc(e.name[0])+'</b>';
+// Keep brand silhouettes transparent. Lift monochrome marks on dark surfaces.
+function markStyle(id){
+  const color=db.colors[id]||'#7893bf';
+  const [r,g,b]=color.slice(1).match(/../g).map(v=>parseInt(v,16));
+  const lightness=.299*r+.587*g+.114*b;
+  const tone=lightness<56?'mono':lightness<120?'deep':lightness>195?'pale':'color';
+  return 'class="brand-mark" data-tone="'+tone+'" style="--brand-color:'+color+'"';
+}
+const logo = e => db.icons.includes(e.icon) ? '<img '+markStyle(e.icon)+' width="26" height="26" alt="" src="assets/'+e.icon+'.svg">' : '<b aria-hidden="true" class="letter '+e.icon+'">'+esc(e.name[0])+'</b>';
+for(const mark of document.querySelectorAll('.updates img')){
+  const name=mark.getAttribute('src').split('/').pop().split('.')[0];
+  mark.outerHTML='<img '+markStyle(name)+' alt="" src="assets/'+name+'.svg">';
+}
 const weights=()=>db.profiles[sheet].weights;
 const axes=()=>Object.keys(weights());
 const titles = {web:'Web frameworks',tooling:'Build tools',server:'HTTP servers',engine:'JavaScript engines',runtime:'JavaScript runtimes',native:'Desktop frameworks',all:'All frameworks & tools'};
@@ -113,32 +125,43 @@ function scaleMax(k,values){
   const top=Math.max(0.001,...values),magnitude=10**Math.floor(Math.log10(top));
   return Math.ceil(top/magnitude*2)*magnitude/2;
 }
-function weightedRing(items,colors,noun){
-  let cumulative=0;
-  const segments=items.map(([label,value],i)=>{
-    const start=cumulative;
-    cumulative+=value;
-    return colors[i]+' '+start+'% '+(cumulative-.5)+'%, var(--surface) '+(cumulative-.5)+'% '+cumulative+'%';
-  });
-  return '<div class="ring" aria-hidden="true" style="background:conic-gradient('+segments.join(',')+')">'+
-    '<div><b>'+items.length+'</b>'+noun+'</div></div>';
-}
+const barLabels={
+  speed:'Speed',memory:'RAM',cpu:'CPU',output:'Size',graphics:'Render',io:'I/O',energy:'Energy',stability:'Stability',
+  cold_lcp_ms:'Cold LCP',interaction_p95_ms:'Interaction p95',repeat_load_ms:'Repeat load',
+  cold_build_ms:'Clean build',visible_edit_p95_ms:'Edit p95',warm_build_ms:'Warm build',
+  request_p95_ms:'Response p95',cold_request_ms:'First response',first_result_ms:'First result',steady_batch_ms:'Warm batch',
+  startup_ms:'Startup',job_p95_ms:'Job p95',input_p95_ms:'Key to paint p95',
+  median_rss_mib:'Median',peak_rss_mib:'Peak',idle_rss_mib:'Idle',idle_tree_mib:'Idle'
+};
 function composition(k){
   const index=k==='index';
-  const group=db.profiles[sheet].metrics[k];
-  const items=index?axes().map(key=>[metricLabel(key),weights()[key],key]):
-    group.map(m=>[metricLabel(m.name),100/group.length,m.name]);
-  const colors=index?axes().map(key=>parts[key]):k==='speed'?['#5575df','#759aea','#73cadf']:['#139d82','#64cdaa','#9abe48'];
+  const group=db.profiles[sheet].metrics[k]||[];
+  // Rate and duration cannot share a numeric scale.
+  const rate=group.find(m=>m.stat==='rate');
+  const items=index?axes().map(key=>[key,weights()[key]]):
+    group.filter(m=>m!==rate).map(m=>[m.name,m.reference]);
+  const colors=index?axes().map(key=>parts[key]):k==='speed'?['#497de5','#82aff5','#5c99ef']:['#29b496','#179879','#78cfaf'];
   const link=index?'?page=methodology#scoring':'?page=methodology#'+sheet;
-  const legend=items.map(([name,weight,key],i)=>{
-    const desc=index?explain[key]:explain[key]+' Reference '+reference(group[i])+'.';
-    return '<a href="#chart-'+key+'" title="'+esc(desc)+'"><i style="background:'+colors[i]+'"></i>'+
-      '<span>'+esc(name)+'</span><b>'+(index?weight+'%':esc(reference(group[i])))+'</b></a>';
+  const suffix=index?'%':k==='speed'?'ms':'MiB';
+  const peak=Math.max(...items.map(([,value])=>value));
+  const step=10**Math.floor(Math.log10(peak/4));
+  const tick=index?5:step*[1,1.5,2,2.5,3,4,5,6,8,10].find(x=>x*step*4>=peak);
+  const steps=Math.ceil(peak/tick);
+  const grid=Array.from({length:steps+1},(_,i)=>'<div class="rule" style="bottom:'+100*i/steps+'%"><span>'+
+    (tick*i).toLocaleString('en')+(index?'%':'')+'</span></div>').join('');
+  const bars=items.map(([key,value],i)=>{
+    const name=metricLabel(key);
+    const label=index?value+'%':withUnit(key,value);
+    const desc=name+' · '+label+(index?' of the Index. ': ' earns 100 points. ')+explain[key];
+    return '<a class="reference-bar" href="#chart-'+key+'" aria-label="'+esc(desc)+'" data-hint="'+esc(name+' · '+label)+'" data-explain="'+esc(explain[key])+
+      '" style="--height:'+100*value/(tick*steps)+'%;--tint:'+colors[i]+'">'+
+      '<i><b>'+esc(index?label:formatted(key,value))+'</b></i><span>'+esc(barLabels[key]||name)+'</span></a>';
   }).join('');
-  return '<section class="chart composition" aria-label="'+scoreNames[k]+' composition">'+
-    '<div class="chart-top"><h2>'+icon(k)+scoreNames[k]+'</h2><small>'+(index?'Weights':'References')+'</small></div>'+
-    '<p>'+chartSummary(k)+'</p><div class="composition-body '+(index?'weights':'')+'">'+
-    weightedRing(items,colors,index?'areas':'inputs')+'<div class="key">'+legend+'</div></div>'+
+  const note=rate?'Latency · <a href="#chart-valid_rps" class="rate-link">Throughput reference '+esc(reference(rate))+'</a>':esc(chartSummary(k));
+  return '<section class="chart composition" aria-label="'+scoreNames[k]+' '+(index?'weights':'references')+'">'+
+    '<div class="chart-top"><h2>'+icon(k)+scoreNames[k]+'</h2><small>'+(index?'Index weight':'Reference · <span>'+suffix+'</span>')+'</small></div>'+
+    '<p>'+note+'</p><div class="reference-plot '+(index?'weights':'')+'">'+grid+
+    '<div class="key" style="--count:'+items.length+'">'+bars+'</div></div>'+
     '<a class="read-method" href="'+link+'">'+(index?'How the Index works':'How we measure '+k)+icon('arrow')+'</a></section>';
 }
 function reference(m){
@@ -197,7 +220,7 @@ function renderCharts(){
   $('charts').innerHTML=show?headline.map(rankAxis('index').length?chart:composition).join(''):'';
   $('project-links').hidden=!show;
   $('project-links').innerHTML=show?'<span>Profiles</span>'+members(sheet).sort((a,b)=>a.name.localeCompare(b.name)).map(e=>
-    '<a href="'+profileURL(e)+'" title="'+esc(e.name)+'" aria-label="'+esc(e.name)+'">'+logo(e)+'</a>').join(''):'';
+    '<a href="'+profileURL(e)+'" data-hint="'+esc(e.name)+'" aria-label="'+esc(e.name)+'">'+logo(e)+'</a>').join(''):'';
   $('tooltip').hidden=true;$('tooltip').replaceChildren();
 }
 function fullChart(k){
@@ -360,7 +383,7 @@ function setSheet(key,first=false){
   $('browse-projects').href='?sheet='+sheet+'&view=table#analysis';
   $('subtitle').textContent=key==='all'?'Browse '+db.tools.length+' tools across six workloads. Select up to four to compare.':
     cohort?(rankAxis('index').length?cohort.environment+' · 100 is the reference. Scores can go higher.':'No eligible results in this study. Showing the scoring rules.'):
-    'No results published yet. A score of 100 matches the reference. Higher scores are possible.';
+    'No results published yet. Bars show weights and reference values. Scores can exceed 100.';
   document.querySelector('.news').hidden=key==='all';
   $('legend').textContent='Project details';
   $('workload').href=guideLink('methodology',key);
@@ -446,7 +469,7 @@ $('browse-projects').onclick=e=>{
   e.preventDefault();pickView('table');$('analysis').scrollIntoView();$('q').focus({preventScroll:true});
 };
 $('charts').addEventListener('click',e=>{
-  if(e.target.closest('.key a')&&preferredView==='table')pickView('charts');
+  if(e.target.closest('.composition a[href^="#chart-"]')&&preferredView==='table')pickView('charts');
 });
 $('charts').onclick=e=>{
   const btn=e.target.closest('button');
