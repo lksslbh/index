@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Explore sample charts for frameworks, JavaScript engines, runtimes and desktop toolkits. Compare project details and inspect reproducible benchmark protocols.">
-  <title>Framework Index — Frameworks and developer tools</title>
-  <link rel="icon" href="assets/index.svg">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script defer src="snapshot.js?v=3"></script>
-  <script defer src="app.js?v=3"></script>
+  <title>Web Analysis — Frameworks and developer tools</title>
+  <link rel="icon" href="assets/index.svg?v=4">
+  <link rel="stylesheet" href="style.css?v=4">
+  <script defer src="snapshot.js?v=4"></script>
+  <script defer src="app.js?v=4"></script>
 </head>
 <body>
 <header><div class="wrap head">
-  <a class="brand" href="./"><img src="assets/index.svg" alt="" width="33" height="33">Framework <span>Index</span></a>
+  <a class="brand" href="./"><img src="assets/index.svg?v=4" alt="" width="33" height="33">Web <span>Analysis</span></a>
   <nav aria-label="Resources">
     <button id="method">Methodology</button>
     <button id="dictionary">Metrics</button>
@@ -29,7 +29,41 @@
   <nav id="switcher" aria-label="Choose a chart" hidden></nav>
   <div id="charts" role="region" aria-label="Index charts" hidden></div>
   <div id="tooltip" role="tooltip" hidden></div>
-  <div id="context" hidden><h2>Leaderboard</h2><span id="legend"></span><button id="workload">View protocol <i data-icon="arrow"></i></button></div>
+  <section class="news" aria-labelledby="news-heading">
+    <h2 id="news-heading">Framework news</h2>
+    <div class="news-grid">
+      <a class="story" href="https://nextjs.org/blog/deprecating-webpack-support-as-nextjs-moves-to-turbopack">
+        <div class="cover next-cover" aria-hidden="true"><img src="assets/nextdotjs.svg" alt=""><b>Next.js</b><span class="mesh"></span></div>
+        <div class="copy"><small>Next.js <time datetime="2026-12-16">16 Dec 2026</time></small>
+          <h3>Next.js 17 will drop webpack</h3>
+          <p>Turbopack will become the only bundler. Teams on Next.js 16 get extended support through late 2028.</p>
+          <span>Read announcement <i data-icon="external"></i></span>
+        </div>
+      </a>
+      <a class="story" href="https://astro.build/blog/astro-750/">
+        <div class="cover astro-cover" aria-hidden="true"><img src="assets/astro.svg" alt=""><b>Astro 7.5</b><span class="orbit"></span></div>
+        <div class="copy"><small>Astro <time datetime="2026-12-10">10 Dec 2026</time></small>
+          <h3>Astro builds can move between machines</h3>
+          <p>Astro 7.5 makes build output portable and adds a Rust image service for processing assets.</p>
+          <span>Explore the release <i data-icon="external"></i></span>
+        </div>
+      </a>
+      <section class="updates" aria-labelledby="changelog">
+        <h3 id="changelog"><i data-icon="history"></i>Framework changelog</h3>
+        <a href="https://astro.build/blog/astro-750/"><img src="assets/astro.svg" alt=""><span><b>Astro 7.5</b><time datetime="2026-12-10">10 Dec 2026</time><small>Custom routes for server islands</small></span><i data-icon="external"></i></a>
+        <a href="https://nextjs.org/blog/next-16-5"><img src="assets/nextdotjs.svg" alt=""><span><b>Next.js 16.5</b><time datetime="2026-12-02">2 Dec 2026</time><small>Remote cache reuse across deployments</small></span><i data-icon="external"></i></a>
+        <a href="https://github.com/nuxt/nuxt/releases/tag/v4.7.0"><img src="assets/nuxt.svg" alt=""><span><b>Nuxt 4.7</b><time datetime="2026-11-23">23 Nov 2026</time><small>New diagnostics for template errors</small></span><i data-icon="external"></i></a>
+      </section>
+    </div>
+  </section>
+  <section id="analysis" aria-labelledby="detail-heading">
+    <div id="context"><h2 id="detail-heading">Detailed analysis</h2><span id="legend"></span><button id="workload">View protocol <i data-icon="arrow"></i></button></div>
+    <div id="views" role="tablist" aria-label="Analysis view">
+      <button type="button" id="view-charts" role="tab" aria-controls="details-panel" aria-selected="true"><i data-icon="bars"></i>Charts</button>
+      <button type="button" id="view-table" role="tab" aria-controls="table-panel" aria-selected="false"><i data-icon="table"></i>Table</button>
+    </div>
+    <div id="details-panel" role="tabpanel" aria-labelledby="view-charts"></div>
+    <div id="table-panel" role="tabpanel" aria-labelledby="view-table" hidden>
   <section class="bar" aria-label="Table controls">
     <label class="search"><i data-icon="search"></i><input id="q" type="search" autocomplete="off" placeholder="Search tools or repositories" aria-label="Search tools or repositories"><kbd>/</kbd></label>
     <label class="field"><i data-icon="filter"></i><select id="filter" aria-label="Filter by repository language"></select><i data-icon="down"></i></label>
@@ -43,6 +77,8 @@
     <div id="empty" hidden><strong>No matching tools</strong><p>Try a different search or language.</p><button class="control" id="reset">Clear filters</button></div>
   </div>
   <div class="bottom"><span id="counter" role="status"></span><span id="foot"></span></div>
+    </div>
+  </section>
   <aside id="compare" hidden><span id="selected"></span><button id="clear">Clear</button><button id="show">Compare</button></aside>
   <footer><a href="https://github.com/lksslbh">Lukas · @lksslbh</a><span>·</span><a href="https://github.com/lksslbh/index/tree/main/data">Source data</a><span>·</span><a href="https://github.com/lksslbh/index/issues">Suggest a correction</a></footer>
 </main>
