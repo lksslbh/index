@@ -42,12 +42,12 @@ $('requirements').onclick=event=>{
 };
 function renderLeaders(){
   const box=$('leaders');
-  box.hidden=!cohort||!rankAxis('speed').length;
+  box.hidden=!cohort||!rankAxis('index').length;
   if(box.hidden){box.replaceChildren();return}
   const main=speedKeys()[0];
-  const topics=[['interaction_p95_ms','Fastest interaction p95'],[main,'Fastest '+({web:'page load',tooling:'clean build',native:'launch',engine:'first result',runtime:'startup',server:'p95 response'})[sheet]],
+  const topics=[['index','Highest Index'],[main,'Fastest '+({web:'page load',tooling:'clean build',native:'launch',engine:'first result',runtime:'startup',server:'p95 response'})[sheet]],
     ['peak_rss_mib','Lowest peak memory'],[outputKey(),'Smallest output']];
-  box.innerHTML='<div class="lead-head"><h2>Category leaders</h2><span>'+rankAxis('speed').length+' eligible tools · '+studyDate(cohort)+'</span></div><div class="lead-grid">'+topics.map(([key,title])=>{
+  box.innerHTML='<div class="lead-head"><h2>Category leaders</h2><span>'+rankAxis('index').length+' eligible tools · '+studyDate(cohort)+'</span></div><div class="lead-grid">'+topics.map(([key,title])=>{
     const ranked=rankAxis(key);
     if(!ranked.length)return '';
     const value=axisValue(ranked[0],key);
@@ -98,7 +98,7 @@ $('advanced').onclick=()=>{
 };
 
 // Only snapshots within this workload's series can be compared.
-const hasHistory=()=>!!cohort?.history&&rankAxis('speed').some(e=>entry(e).past);
+const hasHistory=()=>!!cohort?.history&&rankAxis('index').some(e=>entry(e).past);
 const pastValue=(r,k)=>k==='index'?r.index:r.axes[k]??r.metrics[k];
 const trendColors=['#db5b19','#3a72d6','#0f9878','#9651bf','#bc427d','#92720b'];
 let trendKey=params.get('metric')||'index';
@@ -125,7 +125,7 @@ function renderHistory(){
     return;
   }
   if(!metrics.includes(trendKey))trendKey='index';
-  const group=rankAxis('speed').filter(e=>(!chosen.size||chosen.has(e.id))&&historyRows(e).length>=2).slice(0,6);
+  const group=rankAxis('index').filter(e=>(!chosen.size||chosen.has(e.id))&&historyRows(e).length>=2).slice(0,6);
   panel.innerHTML='<div class="trend-head"><h3>Performance history</h3><select id="trend-metric" aria-label="History metric">'+
     metrics.map(k=>'<option value="'+k+'" '+(trendKey===k?'selected':'')+'>'+metricLabel(k)+' ('+unit(k)+')</option>').join('')+
     '</select><button class="control" id="trend-tools">Choose products</button></div><div id="trend-content"></div>';

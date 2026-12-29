@@ -54,7 +54,7 @@ function showCoverage(){
       (issues.length?'<p>'+issues.join('<br>')+'</p>':'')+'</li>';
   }).join('');
   modal('Coverage & weights','<p>'+esc(studyLabel(cohort))+' · '+esc(cohort.policy.replaceAll('-',' '))+'</p>'+
-    '<p>Both frameworks ran on the same Mac. Only this configuration contributes to the category scores. The overall Index requires calibrated energy data and remains unpublished. '+rawNote(cohort)+'</p>'+
+    '<p>Both frameworks ran on the same Mac. Each Index covers this configuration only. Protocol 0.7.0 weights the seven categories shown in the breakdown. Energy is excluded. '+rawNote(cohort)+'</p>'+
     '<ul class="coverage-list">'+rows+'</ul><a class="text" href="?page=methodology#scoring">Scoring methodology '+icon('arrow')+'</a>');
 }
 
@@ -66,14 +66,14 @@ function platformBreakdown(e){
   const list=campaign().filter(c=>c.scope.browser===cohort.scope.browser&&!c.scope.device);
   const rows=list.sort((a,b)=>a.scope.platform.localeCompare(b.scope.platform));
   const engine='Chromium 161';
-  const values=rows.map(c=>c.entries[e.id].axes.cpu).filter(v=>v!=null);
+  const values=rows.map(c=>c.entries[e.id].index).filter(v=>v!=null);
   const max=Math.max(...values,1);
   return '<section class="platform-card"><h2>Performance by platform</h2><p>'+[studyDate(cohort),engine].filter(Boolean).map(esc).join(' · ')+
-    ' · Select a row for the full results.</p><div class="platform-row platform-head"><span>Platform</span><span>CPU</span><span>Speed</span><span>Memory</span><span>Coverage</span></div>'+
+    ' · Select a row for the full results.</p><div class="platform-row platform-head"><span>Platform</span><span>Index</span><span>Speed</span><span>Memory</span><span>Coverage</span></div>'+
     rows.map(c=>{
       const r=c.entries[e.id];
       return '<a class="platform-row" href="'+esc(profileLink(e,c))+'" '+(c===cohort?'aria-current="true"':'')+'><b>'+esc('macOS')+'</b>'+
-        '<span>'+(r.axes.cpu!=null?'<i class="rail" style="--value:'+(100*r.axes.cpu/max)+'%"><i '+barStyle(e)+'></i></i>':'')+formatted('cpu',r.axes.cpu)+'</span>'+
+        '<span>'+(r.index!=null?'<i class="rail" style="--value:'+(100*r.index/max)+'%"><i '+barStyle(e)+'></i></i>':'')+formatted('index',r.index)+'</span>'+
         '<span>'+formatted('speed',r.axes.speed)+'</span><span>'+formatted('memory',r.axes.memory)+'</span>'+
         '<span>'+esc(coverageText(r,c))+'</span></a>';
     }).join('')+'</section>';

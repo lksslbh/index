@@ -62,9 +62,9 @@ function pairDetails(e){
   if(!eligible(e))return '';
   const sign=e.id==='krate'?1:-1;
   const other=db.tools.find(t=>t!==e);
-  return '<details class="protocol"><summary>Paired comparisons · '+axes().length+'</summary>'+
+  return '<details class="protocol"><summary>Paired comparisons · '+(axes().length+1)+'</summary>'+
     '<p>'+esc(e.name)+' minus '+esc(other.name)+' in points across the same ten blocks. An interval crossing zero leaves the direction uncertain.</p>'+
-    '<dl class="extra-readings paired">'+axes().map(k=>{
+    '<dl class="extra-readings paired">'+['index',...axes()].map(k=>{
       const d=cohort.summary[k],lo=sign===1?d.low:-d.high,hi=sign===1?d.high:-d.low;
       return '<div><dt>'+esc(metricLabel(k))+'</dt><dd><b>'+signed(d.delta*sign)+' pts</b><small>95% interval '+signed(lo)+' to '+signed(hi)+'</small></dd></div>';
     }).join('')+'</dl></details>';
@@ -94,7 +94,7 @@ function projectSummary(e){
     '<nav class="workloads" aria-label="Workloads">'+e.tabs.map(k=>'<a href="'+profileURL(e,k)+'" '+(sheet===k?'aria-current="page"':'')+'>'+titles[k]+'</a>').join('')+'</nav>';
 }
 function profileResults(e){
-  const r=entry(e),group=rankAxis('speed');
+  const r=entry(e),group=rankAxis('index');
   const status=cohort?esc(studyLabel(cohort))+(r?' · '+esc(r.version):'')+(cohort.evidence?' · <a href="'+esc(cohort.evidence)+'">Evidence '+icon('external')+'</a>':''):'No measured results published for this workload.';
   const config=Object.entries(r?.configuration||{}).map(([k,v])=>esc(nice(k))+' · '+esc(v)).join(' / ');
   const html='<div class="profile-status"><span>'+status+'</span>'+(config?'<p>'+config+'</p>':'')+'</div>';
@@ -105,7 +105,7 @@ function profileResults(e){
   if(r.failed.length)return html+'<p class="no-score">Ineligible · '+esc(r.failed.join(', '))+'</p>'+
     breakdown(Object.entries({...r.axes,...r.metrics}).map(([k,v])=>[metricLabel(k),withUnit(k,v)]));
   return html+scoreStrip(e,group)+profileHistory(e)+platformBreakdown(e)+(cohort?.cells?'<p class="metadata">'+rawNote(cohort)+'</p>':'')+'<div class="profile-analysis"><div class="profile-grid">'+peerCharts(group,e)+
-    measurements(group,e)+standings(e,'speed')+'</div></div>';
+    measurements(group,e)+standings(e,'index')+'</div></div>';
 }
 function renderProfile(e){
   if(!e.tabs.includes(sheet))sheet=e.tabs[0];
@@ -127,7 +127,7 @@ function renderProfile(e){
 // Keep the units of each observation. Never treat a missing measurement as zero.
 function pairs(){
   const [cold,warm]=speedKeys();
-  return [[cold,'peak_rss_mib'],[cold,warm],['median_rss_mib','peak_rss_mib'],[outputKey(),'speed'],['cpu','io'],['output','memory'],[cold,'speed'],['speed','memory']]
+  return [[cold,'peak_rss_mib'],[cold,warm],['median_rss_mib','peak_rss_mib'],[outputKey(),'speed'],['cpu','io'],['output','memory'],[cold,'index'],['speed','memory']]
     .filter(pair=>pair.every(k=>members(sheet).filter(t=>eligible(t)).every(t=>axisValue(t,k)!=null)));
 }
 function scatter(group,focus,pairIndex){
@@ -193,7 +193,7 @@ function measurements(group,e){
 }
 function standings(e,k){
   const sorted=rankAxis(k),values=sorted.map(t=>axisValue(t,k)),max=scaleMax(k,values);
-  const options=[...axes(),...metricKeys()].filter(key=>axisValue(e,key)!=null);
+  const options=['index',...axes(),...metricKeys()].filter(key=>axisValue(e,key)!=null);
   return '<section class="peer-card" id="standings"><div class="peer-head"><h3>Rankings</h3></div>'+
     '<select id="rank-by" aria-label="Rank tools by">'+options.map(key=>'<option value="'+key+'" '+(k===key?'selected':'')+'>'+metricLabel(key)+' ('+unit(key)+')</option>').join('')+'</select>'+
     '<span class="rank-order">'+direction(k)+'</span>'+
@@ -206,7 +206,7 @@ function revealActive(){
   if(active)active.parentElement.scrollTop=active.offsetTop-active.parentElement.clientHeight/2+active.offsetHeight/2;
 }
 document.addEventListener('change',event=>{
-  if(event.target.id==='pair')$('scatter-area').innerHTML=scatter(rankAxis('speed'),tool,Number(event.target.value));
+  if(event.target.id==='pair')$('scatter-area').innerHTML=scatter(rankAxis('index'),tool,Number(event.target.value));
   if(event.target.id==='rank-by'){
     $('standings').outerHTML=standings(tool,event.target.value);
     $('standings').querySelector('.peer-head').insertAdjacentHTML('afterend','<p class="caption">Identical readings share a rank. Only eligible tools with results are listed.</p>');

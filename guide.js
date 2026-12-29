@@ -25,13 +25,13 @@ function protocol(key){
   const checks=Object.entries(groups).map(([name,items])=>'<details><summary>'+(name==='required'?'Required checks':nice(name)+' checks')+' · '+items.length+'</summary><dl>'+
     items.map(id=>'<div><dt>'+esc(nice(id.replaceAll('-',' ')))+'</dt><dd>'+esc(p.procedures[id])+'</dd></div>').join('')+'</dl></details>').join('');
   const measures=Object.entries(p.metrics).map(([axis,items])=>items.map(m=>
-    '<div><small>'+metricLabel(axis)+' · '+fmtMetric(axis,p.weights[axis]/items.length)+'% of full Index</small>'+
+    '<div><small>'+metricLabel(axis)+' · '+percent(p.weights[axis]/items.length)+' of Index</small>'+
     '<strong>'+esc(metricLabel(m.name))+'</strong><p>'+esc(explain[m.name])+'</p>'+
-    '<small>Reference '+esc(reference(m))+(m.name==='energy_j'?' per '+esc(p.unit):'')+' · '+direction(m.name)+
+    '<small>Reference '+esc(reference(m))+' · '+direction(m.name)+
     (m.offset?' · Add '+m.offset+' '+unit(m.name)+' to both values before dividing':'')+'</small></div>').join('')).join('');
   return guideSection(key,titles[key],'<p class="decision">'+decisionNotes[key]+'</p><h3>Run the workload</h3><p>'+esc(p.protocol)+'</p>'+
-    '<h3>Full Index weights</h3><p>Energy accounts for the remaining 5%. Only the seven measured categories are shown.</p><p>'+
-    Object.entries(p.weights).map(([k,w])=>scoreNames[k]+' '+w+'%').join(' · ')+'</p><div class="measure-grid">'+measures+
+    '<h3>Full Index weights</h3><p>The seven weights sum to 100% before rounding.</p><p>'+
+    Object.entries(p.weights).map(([k,w])=>scoreNames[k]+' '+percent(w)).join(' · ')+'</p><div class="measure-grid">'+measures+
     '</div><a class="text" href="?sheet='+key+'">Explore '+titles[key].toLowerCase()+' '+icon('arrow')+'</a>');
 }
 function methodology(){
@@ -43,14 +43,16 @@ function methodology(){
     <p>100 points matches the reference for a measurement. Lower costs give higher scores. Adding another framework leaves the reference unchanged.</p>
     <div class="equation">Points = max(0, 100 + 25 × log₂(reference ÷ reading))</div>
     <p>We add one to both values for JavaScript size, transfer and slowdown. Each category averages the scores of its measurements within a block, then averages across blocks. Raw results show the median across blocks.</p>
-    <h3>Why there is no overall Index</h3><p>The full Index gives 5% to calibrated energy measurements. This run has seven category scores. Its separate macOS power estimates carry no points.</p>
-    <h3>Paired comparisons</h3><p>We resampled the paired differences 2,000 times using seed 421. The 50th and 1,950th sorted means give a descriptive 95% interval. The table compares Speed against the highest mean Speed. An interval wholly inside ±2 points indicates a practical tie. An interval wholly beyond either margin favours one framework. The remaining results are unresolved. Profiles include intervals for every category.</p>`);
+    <h3>Index calculation</h3><p>Protocol ${esc(db.version)} removes energy and preserves the relative weights of the remaining categories. We applied this formula to the original Mac measurements after collection. The power estimates carry no points.</p>
+    <div class="equation">Block Index = sum of category scores × their respective shares</div>
+    <p>We average the ten block scores for each framework. The displayed weights are rounded. The <a class="text" href="study.json">study file</a> contains the full weights, measurements and block scores.</p>
+    <h3>Paired comparisons</h3><p>We resampled the paired differences 2,000 times using seed 421. The 50th and 1,950th sorted means give a descriptive 95% interval. The table compares each Index with the highest mean Index. An interval wholly inside ±2 points indicates a practical tie. An interval wholly beyond either margin favours one framework. The remaining results are unresolved. Profiles include intervals for every category.</p>`);
   const capture=guideSection('capture','Measurement boundaries',`
     <h3>Responsiveness and rendering</h3><p>Each session included one fresh load, six clicks and a repeat visit. Interaction p95 covers 30 clicks per block through two animation frames after the expected change. The final session measured 660 scrolling frame intervals. These are browser timing proxies.</p>
     <h3 id="memory">Memory and CPU</h3><p>We sampled browser process memory every 10 ms. Shared pages can count more than once. CPU time sums user and system time across the browser process tree, excluding the scroll trace.</p>
     <h3>Transfer and output</h3><p>Local HTTP was uncompressed. Script sizes use gzip level 9. Output includes static route data and build metadata and excludes source maps.</p>
-    <h3 id="power">Power estimate</h3><p><b>Inconclusive.</b> CPU and GPU power averaged 38.5 W in a six-second window before the workload and 12.2 W in a six-second window afterwards. We cannot attribute differences to the frameworks.</p>
-    <p>${esc(db.power.method)}</p><dl>${db.tools.map(t=>{const w=db.power.watts[t.id];return '<div><dt>'+esc(t.name)+'</dt><dd>'+median(w).toFixed(1)+' W · Range '+Math.min(...w).toFixed(1)+'–'+Math.max(...w).toFixed(1)+' W</dd></div>'}).join('')}</dl>`);
+    ${db.power ? `<h3 id="power">Power estimate</h3><p><b>Inconclusive.</b> CPU and GPU power averaged ${db.power.context_watts.before.toFixed(1)} W in a six-second window before the workload and ${db.power.context_watts.after.toFixed(1)} W in a six-second window afterwards. We cannot attribute differences to the frameworks.</p>
+    <p>${esc(db.power.method)}</p><dl>${db.tools.map(t=>{const w=db.power.watts[t.id];return '<div><dt>'+esc(t.name)+'</dt><dd>'+median(w).toFixed(1)+' W · Range '+Math.min(...w).toFixed(1)+'–'+Math.max(...w).toFixed(1)+' W</dd></div>'}).join('')}</dl>` : ''}`);
   const disclosure=guideSection('evidence','Evidence and limitations',`
     <p>Lukas maintains Web Analysis and contributes to Krate. This study has not been independently reviewed. It describes one Mac, browser and application. Background activity on a personal machine can affect the readings.</p>
     <a class="text" href="study.json">Study data</a> · <a class="text" href="measurements.csv" download>Download CSV</a> · <a class="text" href="?page=metrics">Metric definitions</a>`);
@@ -235,7 +237,7 @@ function limits(){
 }
 function matchTools(){
   const constraints=[['time-limit',speedKeys()[0]],['ram-limit','peak_rss_mib'],['size-limit',outputKey()]];
-  const group=rankAxis('speed');
+  const group=rankAxis('index');
   const active=constraints.filter(([id])=>$(id).value!=='');
   if(constraints.some(([id])=>!$(id).validity.valid)){
     $('matches').textContent='Enter a nonnegative limit in each field you want to apply.';
@@ -253,7 +255,11 @@ function matchTools(){
     const v=axisValue(e,k),cut=$(id).valueAsNumber;
     return v!=null&&(higher(k)?v>=cut:v<=cut);
   }));
-  const note='';
+  const best=matches[0];
+  const top=best?matches.filter(e=>formatted('index',entry(e).index)===formatted('index',entry(best).index)):[];
+  const note=best?'<span class="match-best">Highest Index within budget · '+top.map(e=>esc(e.name)).join(', ')+
+    ' ('+withUnit('index',entry(best).index)+')</span>':'';
+
   $('matches').innerHTML='<b>'+matches.length+' of '+group.length+' match'+'</b> · Missing measurements cannot qualify.'+note+'<div>'+
     matches.map(e=>'<a href="'+profileURL(e)+'">'+logo(e)+esc(e.name)+icon('right')+'</a>').join('')+'</div>';
 }

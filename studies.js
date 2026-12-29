@@ -6,7 +6,7 @@ const activeStudy=(key,id)=>db.results.find(c=>c.track===key&&!c.archived&&(id?c
 const studyDate=c=>c.date?new Date(c.date+'T00:00:00Z').toLocaleDateString('en-GB',
   {day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'Undated';
 const studyLabel=c=>[studyDate(c),c.environment].join(' · ');
-const eligible=e=>!!e&&entry(e)?.status==='measured'&&!entry(e).failed.length;
+const eligible=e=>!!e&&entry(e)?.index!=null&&!entry(e).failed.length;
 const sameSeries=(a,b)=>a?.series&&a.series===b?.series;
 function historyRows(e){
   if(!eligible(e)||!entry(e).past)return [];
@@ -96,7 +96,7 @@ function uncertaintyCell(e,reference){
 }
 function uncertaintyNote(reference){
   if(!reference)return '';
-  return '<div class="paired-note">'+icon('info')+'<span>Speed differences are relative to <b>'+esc(reference.name)+
+  return '<div class="paired-note">'+icon('info')+'<span>Index differences are relative to <b>'+esc(reference.name)+
     '</b>. A 95% interval inside ±2 points indicates a practical tie. Intervals crossing a margin are unresolved. '+
     '<a class="text" href="?page=methodology#scoring">How it works</a></span></div>';
 }
