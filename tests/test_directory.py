@@ -29,14 +29,17 @@ class Directory(unittest.TestCase):
             self.assertEqual(result["speed"], 100)
             self.assertEqual(result["efficiency"], 0)
 
-    def test_review_and_memory(self):
-        review = dict.fromkeys(build.REVIEW, 2)
-        entry = {"metrics": {"peak_rss_mib": 12}, "review": review,
+    def test_maintenance_and_memory(self):
+        records = {f"{task}-{i}": dict.fromkeys(build.GATES, True) | {"evidence": f"{task}-{i}"}
+                   for task in build.TASKS for i in range(1, 7)}
+        entry = {"metrics": {"peak_rss_mib": 12}, "maintenance": records,
                  "memory": {"median_rss_mib": 9, "peak_rss_mib": 12}}
         build.check_supplements(entry)
         build.check_supplements({"metrics": {}})
-        for field, bad in [("review", {}), ("review", dict(review, tests=True)),
-                           ("review", dict(review, tests=3)),
+        for bad in [{"acceptance": 1}, {"regressions": None}, {"evidence": "repair-2"}, {"evidence": ""}]:
+            with self.assertRaises(ValueError):
+                build.check_supplements(dict(entry, maintenance=records | {"extend-1": records["extend-1"] | bad}))
+        for field, bad in [("maintenance", {}),
                            ("memory", {"median_rss_mib": 13, "peak_rss_mib": 12}),
                            ("memory", {"median_rss_mib": 5, "peak_rss_mib": 9})]:
             with self.assertRaises(ValueError):
