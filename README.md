@@ -6,7 +6,11 @@ A searchable directory of web frameworks, build tools, servers, JavaScript engin
 
 ## Explore locally
 
-Open [docs/index.html](docs/index.html) in a browser or serve the directory with `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs`. No dependencies, accounts, analytics or API keys are required. Use `/` to search. Choose a sheet to see its workload or select two to four tools for side-by-side inspection. Column headings change the order. CSV exports the filtered view. Search and sorting are reflected in the hosted URL.
+Open [docs/index.html](docs/index.html) in a browser or serve the directory with `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs`. No dependencies, accounts, analytics or API keys are required. Web opens first. Each workload shows independent capability, speed and efficiency charts above a sortable leaderboard. The overall score uses 40%, 30% and 30% respectively. All tools remains an unranked directory.
+
+The temporary sample view generates illustrative values in the browser for sheets without a published cohort. These values are fictional. Hide them with the sample toggle or append `?demo=0` to the site URL. Set `PREVIEW_ENABLED` to false in `docs/app.js` to turn off the feature entirely. The site marks sample CSVs separately and never writes preview values into the result store.
+
+Use `/` to search. Choose a sheet to see its workload or select two to four tools for side-by-side inspection. Column headings change the order. CSV exports the filtered view. Search and sorting are reflected in the hosted URL.
 
 ## Data and scope
 
@@ -23,6 +27,8 @@ python3 tools/build.py
 python3 tools/build.py --check
 python3 -m unittest discover -s tests
 ```
+
+To check the interactive sample view, use a development environment with Playwright and Chromium installed and run `node tests/charts.cjs`. This check only exercises the UI with fictional data.
 
 Commit the generated `docs/snapshot.js` with its inputs. The Pages deployment branch is `gh-pages` with `/` as the source. Deploy only the contents of `docs/`, including `.nojekyll`. For a later release with an up-to-date local main and the published branch fetched, use `git subtree split --prefix=docs -b site-release` and review the diff against `origin/gh-pages`. Publish a normal fast-forward or merge the reviewed static tree on that branch. Do not force-push over other maintainers.
 
