@@ -1,4 +1,4 @@
-# Framework Comparison Index · experimental 0.3.0
+# Web Analysis · experimental 0.4.0
 
 A score describes one task on one platform at one point in time. Compare raw measurements first. Keep web delivery, build tools, servers, JS engines, runtimes and desktop applications separate. Never pool different architectures, browsers, hardware, operating systems, output modes, task sets or rules versions into one ranking. Use a new plan for each. A broad project may have several profiles. A narrow library can use a matched adapter and be labelled as part of that stack. If no profile fits, report raw data and design a new protocol before scoring.
 
@@ -36,9 +36,17 @@ For an inventory across multiple classes use `init catalog draft.json`. Keep zer
 
 For example `"Resources.peak_ram": {"status":"measured","value":154.2,"evidence":"logs/tree.json"}`. A measured false or zero is a valid observation when the field allows it. Structural metadata, ecosystem activity and optional measurements never earn points. Report coverage separately. A sparse catalogue must be labelled partial. Avoid broad claims when important trade-offs remain unmeasured. Extend the catalogue with a new version, field definition, direction where relevant, units, evidence and tests. Keep the original release for reproducing older reports.
 
+## Calculate Capability
+
+Capability is the full index, stored as `index`. Each eligible tool receives one score per workload and environment. The three inputs are on the same 0–100 scale.
+
+**Capability = 0.40 × Functionality + 0.30 × Speed + 0.30 × Efficiency**
+
+For example, scores of 90, 80 and 70 contribute 36, 24 and 21 points. The resulting Capability score is 81 out of 100. This example is fictional. Version 0.4 calls the former 40% input Functionality to distinguish it from the total. The weights are unchanged. No component is counted twice.
+
 ## Interpret the figures
 
-- Capability contributes 40%, speed 30% and efficiency 30%. For capability, take the percentage of checks passing within each of three groups and average those percentages equally. The groups cover quality, reliability and either usability or compatibility. Every required check remains a separate eligibility gate.
+- Functionality contributes 40%, speed 30% and efficiency 30%. For functionality, take the percentage of checks passing within each of three groups and average those percentages equally. The groups cover quality, reliability and either usability or compatibility. Every required check remains a separate eligibility gate.
 - Convert numerical measurements with `clamp(100 × (value − worst) / (best − worst), 0, 100)`. This also handles higher-is-better throughput. Average the two values within each numerical dimension. Use the same anchors for every entrant. Never rescale relative to the fastest or drop a missing dimension.
 - Combine the three dimensions in each block, then take the arithmetic mean across blocks. Show equal weights as a sensitivity check. Show raw block medians independently. Changing the order of aggregation can change the result. If rank changes with weights report the trade-off.
 - Compare eligible entrants by signed per-block differences. Resample complete paired differences with replacement 2,000 times using the frozen seed. Report the 2.5th and 97.5th nearest-rank percentiles of the mean. An interval inside ±2 points is practically tied, one wholly beyond either margin is directional, and overlap is unresolved. These exploratory ranges assume independent blocks, are unstable at small n and have no correction for many comparisons. Rerun on held-out data before drawing conclusions.

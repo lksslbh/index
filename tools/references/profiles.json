@@ -1,7 +1,7 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "weights": {
-    "capability": 40,
+    "functionality": 40,
     "speed": 30,
     "efficiency": 30
   },
