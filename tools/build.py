@@ -18,15 +18,21 @@ def check(ok, reason):
 
 
 # Optional evidence supplements the published index without changing its weights.
-REVIEW = {"naming", "structure", "duplication", "interfaces", "validation",
-          "errors", "cleanup", "dependencies", "tests", "reproduction"}
+TASKS = ("extend", "repair", "upgrade", "refactor")
+GATES = {"acceptance", "regressions", "detects_fault", "rebuild"}
 
 
 def check_supplements(entry):
-    if "review" in entry:
-        review = entry["review"]
-        check(isinstance(review, dict) and set(review) == REVIEW and
-              all(type(v) is int and 0 <= v <= 2 for v in review.values()), "invalid code review")
+    if "maintenance" in entry:
+        records = entry["maintenance"]
+        expected = {f"{task}-{i}" for task in TASKS for i in range(1, 7)}
+        check(isinstance(records, dict) and set(records) == expected, "incomplete maintenance suite")
+        for case, row in records.items():
+            check(isinstance(row, dict) and set(row) == GATES | {"evidence"} and
+                  all(type(row[k]) is bool for k in GATES), "invalid maintenance gates")
+            check(isinstance(row["evidence"], str) and
+                  re.fullmatch(r"[a-zA-Z0-9_-]{1,100}", row["evidence"]), "invalid evidence anchor")
+        check(len({r["evidence"] for r in records.values()}) == len(records), "duplicate evidence anchor")
     if "memory" in entry:
         memory = entry["memory"]
         check(isinstance(memory, dict) and set(memory) == {"median_rss_mib", "peak_rss_mib"} and
@@ -44,6 +50,7 @@ def snapshot():
     profiles = rules["profiles"]
     by_id = {}
     icons = []
+    colors = {}
     for entry in roster["tools"]:
         key = entry["id"]
         check(key not in by_id and re.fullmatch("[a-z0-9-]+", key), key)
@@ -53,6 +60,10 @@ def snapshot():
         check(re.fullmatch("[a-z0-9]+", entry["icon"]), key)
         if (ROOT / "docs/assets" / (entry["icon"] + ".svg")).is_file():
             icons.append(entry["icon"])
+            svg = (ROOT / "docs/assets" / (entry["icon"] + ".svg")).read_text(encoding="utf-8")
+            fills = re.findall(r'fill="(#[0-9a-fA-F]{6})"', svg)
+            if fills:
+                colors[entry["icon"]] = max(fills, key=fills.count).lower()
         by_id[key] = entry
     check(all(any(k in e["tabs"] for e in by_id.values()) for k in profiles), "empty sheet")
     results = load("data/results.json")
@@ -70,7 +81,7 @@ def snapshot():
         metrics = {m["name"] for group in profiles[track]["metrics"].values() for m in group}
         for key, entry in cohort["entries"].items():
             check(key in by_id and track in by_id[key]["tabs"], key)
-            check(set(entry) - {"review", "memory"} == {"version", "metrics", "axes", "failed", "index"}, "unexpected fields")
+            check(set(entry) - {"maintenance", "memory"} == {"version", "metrics", "axes", "failed", "index"}, "unexpected fields")
             check(entry["version"].strip() and set(entry["metrics"]) == metrics, key)
             check_supplements(entry)
             check(set(entry["axes"]) == set(rules["weights"]), key)
@@ -84,7 +95,7 @@ def snapshot():
                 score = sum(entry["axes"][k]*w for k, w in rules["weights"].items())/100
                 check(type(entry["index"]) in (float, int) and 0 <= entry["index"] <= 100 and
                       abs(entry["index"]-score) < .0051, "inconsistent index")
-    return dict(**roster, **rules, catalog=catalog, results=results, icons=sorted(set(icons)))
+    return dict(**roster, **rules, catalog=catalog, results=results, icons=sorted(set(icons)), colors=colors)
 
 
 if __name__ == "__main__":
