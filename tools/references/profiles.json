@@ -1,11 +1,9 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "weights": {
-    "quality": 30,
-    "reliability": 20,
-    "experience": 20,
-    "efficiency": 15,
-    "speed": 15
+    "capability": 40,
+    "speed": 30,
+    "efficiency": 30
   },
   "profiles": {
     "web": {
