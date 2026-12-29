@@ -29,6 +29,19 @@ class Directory(unittest.TestCase):
             self.assertEqual(result["speed"], 100)
             self.assertEqual(result["efficiency"], 0)
 
+    def test_review_and_memory(self):
+        review = dict.fromkeys(build.REVIEW, 2)
+        entry = {"metrics": {"peak_rss_mib": 12}, "review": review,
+                 "memory": {"median_rss_mib": 9, "peak_rss_mib": 12}}
+        build.check_supplements(entry)
+        build.check_supplements({"metrics": {}})
+        for field, bad in [("review", {}), ("review", dict(review, tests=True)),
+                           ("review", dict(review, tests=3)),
+                           ("memory", {"median_rss_mib": 13, "peak_rss_mib": 12}),
+                           ("memory", {"median_rss_mib": 5, "peak_rss_mib": 9})]:
+            with self.assertRaises(ValueError):
+                build.check_supplements({**entry, field: bad})
+
     def test_sources(self):
         for t in build.snapshot()["tools"]:
             self.assertTrue(t["repo"] and t["tabs"])
