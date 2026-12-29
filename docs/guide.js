@@ -284,14 +284,19 @@ tip.hidden=true;
 document.body.append(tip);
 const hideResult=()=>{tip.hidden=true};
 function hint(target){
-  const item=target.closest('[data-result]');
+  const item=target.closest('[data-result],[data-hint]');
   if(!item||dialog.open)return hideResult();
-  const e=db.tools.find(t=>t.id===item.dataset.result);
-  const label=item.dataset.field;
-  tip.innerHTML='<strong>'+esc(e.name)+'</strong> '+'<p>'+esc(resultSummary(e,label))+'</p>'+
-    (item.dataset.second?'<p>'+esc(resultSummary(e,item.dataset.second))+'</p>':'');
+  if(item.dataset.hint){
+    tip.innerHTML='<strong>'+esc(item.dataset.hint)+'</strong>'+
+      (item.dataset.explain?'<p>'+esc(item.dataset.explain)+'</p>':'');
+  }else{
+    const e=db.tools.find(t=>t.id===item.dataset.result);
+    const label=item.dataset.field;
+    tip.innerHTML='<strong>'+esc(e.name)+'</strong><p>'+esc(resultSummary(e,label))+'</p>'+
+      (item.dataset.second?'<p>'+esc(resultSummary(e,item.dataset.second))+'</p>':'');
+  }
   tip.hidden=false;
-  const r=item.getBoundingClientRect();
+  const r=(item.querySelector(':scope > i')||item).getBoundingClientRect();
   tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,r.left+r.width/2-tip.offsetWidth/2))+'px';
   tip.style.top=(r.top>tip.offsetHeight+14?r.top-tip.offsetHeight-8:Math.min(r.bottom+8,innerHeight-tip.offsetHeight-6))+'px';
 }

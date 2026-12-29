@@ -6,7 +6,7 @@ A searchable directory of web frameworks, build tools, servers, JavaScript engin
 
 ## Read a comparison
 
-Start with the [web sheet](https://lksslbh.github.io/index/) or [all 48 projects](https://lksslbh.github.io/index/?sheet=all). Each workload has its own protocol. Until a matched study is reviewed, the headline panels explain the categories and fixed reference values. There are no placeholder rankings. A blank result means no eligible measurement has been published.
+Start with the [web sheet](https://lksslbh.github.io/index/) or [all 48 projects](https://lksslbh.github.io/index/?sheet=all). Each workload has its own protocol. Until a matched study is reviewed, the three bar charts show the Index weights, timing references and memory references. Reviewed results switch those same panels to framework rankings automatically. There are no placeholder rankings. A blank result means no eligible measurement has been published.
 
 - **Index** combines the hardware categories for one workload. **Speed** covers all of its scored timings and throughput. **Memory** covers median and peak active memory, plus idle memory where applicable.
 - **100 is a reference point.** Each favourable doubling of an adjusted measurement adds 25 points to its score. Scores can rise above 100. The scale has a floor at zero. Only a failure of a required correctness check can disqualify an otherwise complete result. The references and weights in protocol 0.6.0 are provisional.

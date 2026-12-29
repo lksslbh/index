@@ -36,6 +36,10 @@ const {pathToFileURL}=require('node:url');
   assert.equal(homeStories.length,2);
   await p.click('#theme');
   assert.equal(await p.getAttribute('html','data-theme'),'dark');
+  assert.ok(await p.locator('#project-links img').evaluateAll(icons=>icons.every(el=>{
+   const s=getComputedStyle(el);
+   return s.filter.includes('drop-shadow') && s.backgroundColor==='rgba(0, 0, 0, 0)';
+  })));
   await p.click('#news-link');
   assert.equal(await txt('h1'),'News');
   assert.equal(await p.getAttribute('#news-link','aria-current'),'page');
@@ -124,7 +128,19 @@ const {pathToFileURL}=require('node:url');
    if(empty){
     await noMeasurements();
     assert.equal(await count('.composition'),3);
-    assert.match(await txt('#subtitle'),/100 matches the reference.*Higher scores are possible/);
+    assert.equal(await count('.ring'),0);
+    const expected=await p.evaluate(()=>Object.keys(weights()).length+memoryKeys().length+speedKeys().filter(k=>k!=='valid_rps').length);
+    assert.equal(await count('.reference-bar'),expected);
+    assert.equal(await count('.rate-link'),key==='server'?1:0);
+    assert.ok(await p.locator('.reference-bar i').evaluateAll(bars=>bars.every(el=>{
+     const r=el.getBoundingClientRect();
+     return r.height>0 && r.width>10 && r.height<=el.parentElement.clientHeight+1;
+    })));
+    assert.ok(await p.locator('#project-links img').evaluateAll(logos=>logos.every(el=>{
+     const s=getComputedStyle(el);
+     return s.backgroundColor==='rgba(0, 0, 0, 0)'&&parseFloat(s.width)>=30&&s.padding==='0px';
+    })));
+    assert.match(await txt('#subtitle'),/Bars show weights and reference values.*exceed 100/);
     const links=await p.locator('.key a').evaluateAll(items=>items.map(x=>!!document.querySelector(x.hash)));
     assert.ok(links.length>6&&links.every(Boolean));
     assert.equal(await p.locator('.weights .key b').evaluateAll(xs=>xs.reduce((s,x)=>s+parseInt(x.textContent),0)),100);
@@ -152,6 +168,10 @@ const {pathToFileURL}=require('node:url');
   }
   await go('');
   if(empty){
+   await p.locator('#project-links a').first().hover();
+   assert.equal(await txt('#result-tip strong'),await p.locator('#project-links a').first().getAttribute('aria-label'));
+   await p.locator('.key a[href="#chart-output"]').focus();
+   assert.match(await txt('#result-tip'),/Output size.*15%/);
    await p.click('.key a[href="#chart-output"]');
    await p.click('#chart-production_kib');
    assert.match(p.url(),/page=metrics/);
