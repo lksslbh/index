@@ -28,7 +28,13 @@ for (const key of ['web','server','tooling','engine','runtime','native']){
    assert.equal(vals.length,await count('#rows tr'));
    assert.ok(vals.every((v,i)=>!i||(summary.includes('Lower')?v>=vals[i-1]:v<=vals[i-1])));
  }
- await p.locator('.metric-row').first().click();assert.match(await txt('#body'),/Capability/);await p.click('#close');
+ const target=await p.locator('.metric-row').first().getAttribute('href');
+ await p.locator('.metric-row').first().click();
+ assert.equal(new URL(p.url()).search,target);
+ assert.ok(await p.isVisible('#profile'));
+ assert.equal(await count('.measurement'),4);
+ await p.goBack();
+ await p.click('[data-sheet='+key+']'); // file: URLs cannot persist the sheet
  assert.equal(await count('.chart .sample-tag'),3);
  const rows=await p.locator('#rows tr').evaluateAll(rs=>rs.map(r=>[r.dataset.id,Number(r.querySelector('.total-score').textContent),...[...r.querySelectorAll('.cell-score')].map(v=>Number(v.textContent))]));
  for(const [id,score,c,s,e] of rows)assert.equal(score,(4*c+3*s+3*e)/10,id);
@@ -39,13 +45,13 @@ for (const key of ['web','server','tooling','engine','runtime','native']){
    for(const [id,v] of list)assert.equal(rows.find(r=>r[0]===id)[i===0?1:i+2],v);
  }
  await p.click('[data-zoom=capability]');
- assert.equal(await count('.ranklist button'),rows.length);await p.locator('.ranklist button').first().click();
- assert.match(await txt('#body'),/Fictional values/);await p.click('#close');
+ assert.equal(await count('.ranklist a'),rows.length);await p.locator('.ranklist a').first().click();
+ assert.match(await txt('.profile-status'),/Fictional scores/);await p.goBack();
  console.log(key,rows.length,'matched table, charts, expanded view and details');
 }
 await p.click('[data-sheet=web]');
 await p.locator('.bar-item').first().hover();assert.ok(await p.isVisible('#tooltip'));
-await p.locator('.bar-item').first().focus();await p.keyboard.press('Enter');assert.ok(await p.isVisible('dialog'));await p.keyboard.press('Escape');
+await p.locator('.bar-item').first().focus();await p.keyboard.press('Enter');await p.waitForSelector('#profile');await p.goBack();
 await p.click('#view-table');
 assert.ok(await p.isVisible('#table-panel'));
 await p.keyboard.press('ArrowLeft');assert.ok(await p.isVisible('#details-panel'));
@@ -78,6 +84,50 @@ for(const width of [1280,1024,768,390,320]){
    }
  }
 }
+// Follow actual directory links, including every multi-workload project.
+await p.goto(url+'?sheet=all');
+const tools=await p.locator('.detail').evaluateAll(links=>links.map(a=>[a.href,a.querySelector("span").textContent]));
+assert.equal(tools.length,48);
+let profiles=0;
+for(const [link,name] of tools){
+ await p.goto(link);
+ const tracks=await p.locator('.workloads a').evaluateAll(links=>links.map(a=>a.href));
+ for(const track of tracks){
+  await p.goto(track);
+  assert.equal(await txt('h1'),name);
+  const n=await count('.standings-list a');
+  assert.ok(n>1);
+  assert.equal(await count('.point'),n);
+  assert.equal(await count('.spread'),4);
+  assert.equal(await count('.point.target'),1);
+  assert.equal(await txt('.standings-list [aria-current] span'),name);
+  assert.equal(await txt('.standings-list [aria-current] b:last-child'),await txt('.score-strip strong:first-of-type >> nth=0'));
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'profile overflow '+track);
+  profiles++;
+ }
+}
+console.log(profiles,'workload profiles across',tools.length,'tools verified at 320px');
+await p.setViewportSize({width:1320,height:870});
+await p.goto(url+'?tool=krate');
+await p.selectOption('#pair','1');
+assert.equal(await txt('.y-axis'),'Capability →');
+await p.selectOption('#rank-by','speed');
+assert.equal(await txt('.standings-list [aria-current] b:last-child'),await p.locator('.score-strip strong').nth(2).innerText());
+await p.click('#method');assert.match(await txt('#body'),/Capability/);await p.click('#close');
+await p.click('#preview-profile');
+await p.waitForURL(/demo=0/);
+assert.equal(await count('.point,.score-strip,.spread,.measurement'),0);
+await p.click('.workloads a:nth-child(2)');
+assert.match(p.url(),/sheet=tooling&demo=0/);
+await p.click('#preview-profile');await p.waitForSelector('.point');
+await p.selectOption('#jump',{label:'Next.js'});
+await p.waitForURL(/tool=next-js&sheet=tooling/);
+await p.click('.standings-list a:not([aria-current])');
+assert.notEqual(await txt('h1'),'Next.js');
+await p.goto(url+'?tool=opon&sheet=all');
+assert.ok(await p.isVisible('.point.target'));
+await p.goto(url+'?tool=unknown');
+assert.ok(await p.isVisible('#charts'));
 assert.deepEqual(errors,[]);console.log('Search, sort, filter, keyboard, comparison, CSV, toggle, mobile charts and layout checks passed')
 }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})
