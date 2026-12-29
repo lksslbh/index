@@ -29,7 +29,7 @@ const short = n => new Intl.NumberFormat('en',{notation:'compact',maximumFractio
 const nice = k => k.replaceAll('_',' ').replace(/^./,c=>c.toUpperCase());
 const date = new Date(db.snapshot+'T00:00:00Z').toLocaleDateString('en-GB',{dateStyle:'medium',timeZone:'UTC'});
 const repoLink = e => '<a class="source" href="https://github.com/'+e.repo+'">'+esc(e.repo)+' '+icon('external')+'</a>';
-const logo = e => db.icons.includes(e.icon) ? '<img width="23" height="23" alt="" src="assets/'+e.icon+'.svg">' : '<b class="letter '+e.icon+'">'+esc(e.name[0])+'</b>';
+const logo = e => db.icons.includes(e.icon) ? '<img width="23" height="23" alt="" src="assets/'+e.icon+'.svg">' : '<b aria-hidden="true" class="letter '+e.icon+'">'+esc(e.name[0])+'</b>';
 // Illustrative UI fixtures only. Never add these to the published cohorts.
 const PREVIEW_ENABLED = true;
 let showPreview = PREVIEW_ENABLED && params.get('demo') !== '0';
@@ -101,8 +101,8 @@ function chart(k,i){
   const bars=leaders.map(e=>{
     const val=axisValue(e,k);
     const label=e.name+' · '+nice(k)+' '+scoreLabel(val)+' out of 100'+(isPreview()?' · Sample data':'');
-    return '<button class="bar-item" data-project="'+e.id+'" data-axis="'+k+'" aria-label="'+esc(label)+'" style="--value:'+val+'%;--project:'+paint(e)+'">'+
-      '<span class="stick"><strong>'+scoreLabel(val)+'</strong></span><span class="bar-caption">'+logo(e)+'<span>'+barName(e)+'</span></span></button>';
+    return '<a href="'+profileURL(e)+'" class="bar-item" data-project="'+e.id+'" data-axis="'+k+'" aria-label="'+esc(label)+'" style="--value:'+val+'%;--project:'+paint(e)+'">'+
+      '<span class="stick"><strong>'+scoreLabel(val)+'</strong></span><span class="bar-caption">'+logo(e)+'<span>'+barName(e)+'</span></span></a>';
   }).join('');
   const grid=[100,75,50,25,0].map(n=>'<div class="rule" style="bottom:'+n+'%"><span>'+n+'</span></div>').join('');
   return '<section class="chart" aria-label="'+nice(k)+' index">'+
@@ -147,11 +147,12 @@ function fullChart(k){
   modal(nice(k)+' Index','<p>'+esc(titles[sheet])+' · '+esc(note)+'</p>'+
     '<div class="ranklist">'+list.map(e=>{
       const v=axisValue(e,k);
-      return '<button data-inspect="'+e.id+'">'+logo(e)+'<span>'+esc(e.name)+'</span><span class="rail"><i style="width:'+v+'%;background:'+paint(e)+'"></i></span><b>'+scoreLabel(v)+'</b></button>';
+      return '<a href="'+profileURL(e)+'" data-inspect="'+e.id+'">'+logo(e)+'<span>'+esc(e.name)+'</span><span class="rail"><i style="width:'+v+'%;background:'+paint(e)+'"></i></span><b>'+scoreLabel(v)+'</b></a>';
     }).join('')+'</div><h3>What this index covers</h3><p>'+measures.map(nice).join(' · ')+'</p>'+
     '<p>'+(k==='capability'?'This is the full aggregate score.':db.weights[k]+'% of Capability.')+' Higher is better on a 0–100 scale.</p>');
 }
 function highlight(btn){
+  if(tool)return;
   const tooltip=$('tooltip');
   for(const panel of $('charts').children){
     const bars=[...panel.querySelectorAll('.bar-item')];
@@ -167,13 +168,6 @@ function highlight(btn){
   tooltip.style.left=Math.max(8,Math.min(innerWidth-tooltip.offsetWidth-8,box.x+box.width/2-tooltip.offsetWidth/2))+'px';
   tooltip.style.top=Math.max(6,box.top-tooltip.offsetHeight-26)+'px';
 }
-function previewDetails(e){
-  const r=entry(e);
-  return '<h3>'+esc(titles[sheet])+' · Sample data</h3><p>Fictional values for the design preview. No benchmarks have been run for this example.</p>'+
-    breakdown(axes.map(k=>[nice(k)+' · '+scoreLabel(r.axes[k])+' × '+db.weights[k]+'%',(r.axes[k]*db.weights[k]/100).toFixed(1)+' pts']).concat([['Capability',r.index.toFixed(1)+' / 100']]))+
-    breakdown(Object.entries(r.metrics).map(([k,v])=>[metricNames[k][0],fmtMetric(k,v)+' '+metricNames[k][1]]));
-}
-
 const metricNames = {
   loaded_js_kib:['JavaScript delivered','KiB'], total_transfer_kib:['Total transfer','KiB'],
   cold_lcp_ms:['Largest contentful paint','ms'], interaction_p95_ms:['Interaction latency · p95','ms'],
@@ -190,8 +184,8 @@ function detailCard(title,summary,rows,more=''){
     '<div class="metric-list">'+rows.join('')+'</div></section>';
 }
 function metricRow(e,bars,value,description){
-  return '<button class="metric-row" data-inspect="'+e.id+'" aria-label="'+esc(e.name+' · '+description)+'">'+
-    '<span class="metric-name">'+logo(e)+esc(e.name)+'</span><span class="track">'+bars+'</span><b>'+value+'</b></button>';
+  return '<a href="'+profileURL(e)+'" class="metric-row" data-inspect="'+e.id+'" aria-label="'+esc(e.name+' · '+description)+'">'+
+    '<span class="metric-name">'+logo(e)+esc(e.name)+'</span><span class="track">'+bars+'</span><b>'+value+'</b></a>';
 }
 function metricBar(color,width){
   return '<i style="background:'+color+';width:'+Math.min(100,Math.max(0,width))+'%"></i>';
@@ -225,7 +219,7 @@ function detailedCharts(){
     const rows=sorted.map(e=>metricRow(e,metricBar(paint(e),100*value(e)/scale),fmtMetric(m.name,value(e)),name+' '+fmtMetric(m.name,value(e))+' '+unit));
     cards.push(detailCard(name,unit+' · '+(higher?'Higher':'Lower')+' is better · '+(isPreview()?'illustrative values':'median across blocks'),rows));
   }
-  return cards.join('');
+  return peerCharts(entries)+cards.join('');
 }
 let preferredView=params.get('view')==='table'?'table':'charts';
 function renderView(){
@@ -242,7 +236,7 @@ function renderView(){
   $('view-charts').setAttribute('aria-selected',String(!table));
   $('view-table').tabIndex=table?0:-1;
   $('view-charts').tabIndex=table?-1:0;
-  $('legend').innerHTML=available?sampleTag()+(table?'Capability is the overall score':'Select a tool for its score breakdown'):'';
+  $('legend').innerHTML=available?sampleTag()+(table?'Capability is the overall score':'Select a tool to open its profile'):'';
   $('compare').hidden=!table||!chosen.size;
 }
 function pickView(view){
@@ -257,11 +251,6 @@ $('views').onkeydown=e=>{
   const view=e.key==='Home'?'charts':e.key==='End'?'table':preferredView==='charts'?'table':'charts';
   pickView(view);$('view-'+view).focus();
 };
-$('details-panel').onclick=e=>{
-  const id=e.target.closest('[data-inspect]')?.dataset.inspect;
-  if(id)detail(id);
-};
-
 const raw = (e,k) => {
   if(k==='category') return sheets[sheet==='all'?e.tabs[0]:sheet];
   if(k==='owner') return e.repo.split('/')[0];
@@ -273,7 +262,7 @@ const raw = (e,k) => {
 };
 function display(e,k){
   const v=raw(e,k);
-  if(k==='name') return '<button class="detail" data-open="'+e.id+'">'+logo(e)+'<span>'+esc(v)+'</span></button>';
+  if(k==='name') return '<a href="'+profileURL(e)+'" class="detail" data-open="'+e.id+'">'+logo(e)+'<span>'+esc(v)+'</span></a>';
   if(k==='repo') return repoLink(e);
   if(k==='language' && v) return '<span class="language"><i style="background:'+(colors[v]||'#878c9a')+'"></i>'+esc(v)+'</span>';
   if(k==='category') return '<span class="tag">'+esc(v)+'</span>';
@@ -363,7 +352,7 @@ function render(){
   $('heads').innerHTML='<tr><th class="select"><span class="sr">Compare</span></th>'+columns.map(k=>
     '<th scope="col" aria-sort="'+(sort===k?(desc?'descending':'ascending'):'none')+'"><button data-sort="'+k+'">'+esc(options[k])+(k==='index'?sampleTag():'')+icon(k===sort?(desc?'desc':'asc'):'sort')+'</button></th>').join('')+'<th></th></tr>';
   $('rows').innerHTML=visible.map(e=>'<tr data-id="'+e.id+'"><td class="select"><input type="checkbox" value="'+e.id+'" aria-label="Compare '+esc(e.name)+'"></td>'+
-    columns.map(k=>'<td>'+display(e,k)+'</td>').join('')+'<td><button class="expand" data-open="'+e.id+'" aria-label="View '+esc(e.name)+'">'+icon('right')+'</button></td></tr>').join('');
+    columns.map(k=>'<td>'+display(e,k)+'</td>').join('')+'<td><a href="'+profileURL(e)+'" class="expand" data-open="'+e.id+'" aria-label="View '+esc(e.name)+'">'+icon('right')+'</a></td></tr>').join('');
   $('empty').hidden=visible.length>0;
   $('counter').textContent=visible.length+' of '+members(sheet).length+' tools';
   renderCharts();updateSelection();updateURL();
@@ -384,22 +373,6 @@ function modal(title,html){
 }
 function breakdown(items){
   return '<dl>'+items.map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>';
-}
-function detail(id){
-  const e=db.tools.find(t=>t.id===id);
-  const relevant=sheet==='all'?e.tabs:[sheet];
-  let html='<div class="ident">'+logo(e)+repoLink(e)+'</div>'+breakdown([['Stack',esc(e.stack)],['Repository language',display(e,'language')],['GitHub license ID',display(e,'license')],['Repository created',e.created],['Stars',e.stars.toLocaleString('en')]]);
-  for(const key of relevant){
-    const p=db.profiles[key],c=db.results.find(v=>v.track===key),r=c?.entries[e.id];
-    if(isPreview()) html+=previewDetails(e);
-    html+='<h3>'+esc(p.title)+'</h3>';
-    if(!r&&!isPreview()) html+='<p>No results published for this entry. Eligibility still needs verification.</p>';
-    if(r) html+='<p>'+esc(c.environment)+' · '+esc(r.version)+' · <a href="'+esc(c.evidence)+'">Evidence</a></p>'+
-      breakdown([['Capability',r.failed.length?'Ineligible · '+esc(r.failed.join(', ')):r.index.toFixed(2)],...Object.entries({...r.axes,...r.metrics}).map(([k,v])=>[nice(k),esc(+v.toFixed(3))])]);
-    html+='<p>'+esc(p.protocol)+'</p><button class="text" data-link="'+key+'">Open '+sheets[key]+' sheet '+icon('arrow')+'</button>';
-  }
-  html+='<p class="note">GitHub metadata describes the linked repository as of '+date+'. A component may share its repository with other projects. Language and license detection apply to the repository as a whole.</p>';
-  modal(e.name,html);
 }
 function method(){
   const keys=sheet==='all'?Object.keys(db.profiles):[sheet];
@@ -424,7 +397,7 @@ function dictionary(){
 function compare(){
   const group=[...chosen].map(id=>db.tools.find(e=>e.id===id));
   const keys=Object.keys(options).slice(1);
-  modal('Compare tools','<p>'+esc(sheets[sheet])+' · '+(isPreview()?'Sample data · All scores are fictional.':cohort?esc(cohort.environment):'Project details only. No scores are available in this view.')+'</p><div class="matrix"><table><thead><tr><th>Field</th>'+group.map(e=>'<th>'+esc(e.name)+'</th>').join('')+'</tr></thead><tbody>'+keys.map(k=>'<tr><th>'+esc(options[k])+'</th>'+group.map(e=>'<td>'+display(e,k)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>');
+  modal('Compare tools','<p>'+esc(sheets[sheet])+' · '+(isPreview()?'Sample data · All scores are fictional.':cohort?esc(cohort.environment):'Project details only. No scores are available in this view.')+'</p><div class="matrix"><table><thead><tr><th>Field</th>'+group.map(e=>'<th><a href="'+profileURL(e)+'">'+esc(e.name)+'</a></th>').join('')+'</tr></thead><tbody>'+keys.map(k=>'<tr><th>'+esc(options[k])+'</th>'+group.map(e=>'<td>'+display(e,k)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>');
 }
 function download(){
   const csv=rows=>rows.map(values=>values.map(v=>{
@@ -439,9 +412,7 @@ function download(){
 }
 $('sheets').onclick=e=>{const btn=e.target.closest('[data-sheet]');if(btn){setSheet(btn.dataset.sheet);$('sheets').querySelector('[aria-current]').focus({preventScroll:true})}};
 $('heads').onclick=e=>{const k=e.target.closest('[data-sort]')?.dataset.sort;if(k){desc=k===sort?!desc:(['stars','created','index'].includes(k)||k.startsWith('axis:'));sort=k;render();$('heads').querySelector('[data-sort="'+k+'"]').focus({preventScroll:true})}};
-$('rows').onclick=e=>{const id=e.target.closest('[data-open]')?.dataset.open;if(id) detail(id)};
 $('rows').onchange=e=>{const t=e.target;if(t.checked) chosen.add(t.value);else chosen.delete(t.value);updateSelection()};
-$('body').onclick=e=>{const id=e.target.closest('[data-inspect]')?.dataset.inspect;if(id){detail(id);return}const k=e.target.closest('[data-link]')?.dataset.link;if(k){dialog.close();setSheet(k)}};
 $('method').onclick=method;
 $('sample-switch').onchange=()=>{
   const q=$('q').value, lang=$('filter').value, selected=new Set(chosen);
@@ -453,7 +424,6 @@ $('charts').onclick=e=>{
   if(!btn) return;
   highlight(null);
   if(btn.dataset.zoom) fullChart(btn.dataset.zoom);
-  if(btn.dataset.project) detail(btn.dataset.project);
 };
 $('charts').onpointerover=e=>{if(e.pointerType!=='touch')highlight(e.target.closest('.bar-item'))};
 $('charts').onpointerleave=()=>highlight(null);
@@ -481,12 +451,14 @@ $('pick').onchange=e=>{
   else columns=columns.filter(v=>v!==k);
   render();
 };
-document.addEventListener('click',e=>{if(!e.target.closest('.columns'))picker(false)});
+document.addEventListener('click',e=>{if(!tool&&!e.target.closest('.columns'))picker(false)});
 document.addEventListener('keydown',e=>{
-  if(dialog.open)return;
+  if(dialog.open||tool)return;
   if(e.key==='Escape') picker(false);
   if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!['INPUT','SELECT'].includes(e.target.tagName)){e.preventDefault();pickView('table');$('q').focus()}
 });
 
-setSheet(sheet,true);
-if(location.hash==='#analysis')$('analysis').scrollIntoView();
+function startDirectory(){
+  setSheet(sheet,true);
+  if(location.hash==='#analysis')$('analysis').scrollIntoView();
+}
