@@ -1251,3 +1251,28 @@ a.platform-row:hover{background:var(--subtle)}
 
 .sheets button:disabled{cursor:default;color:var(--muted)}
 .krate-cover{background:linear-gradient(115deg,#ae450a,#f97813)}
+
+/* Show every tested version without stretching the neighbouring stories. */
+.updates{grid-template-rows:auto;grid-auto-rows:1fr}
+.updates a{padding:7px 0;min-height:38px}
+.updates a span{grid-template-columns:1fr auto}
+.updates a small{grid-column:2;text-align:right;font-variant-numeric:tabular-nums}
+.updates a .brand-mark{width:21px;height:21px}
+.cover>svg{width:30px;height:30px;flex:none}
+.peer-delta{margin:0;border-bottom:none;padding:14px 0}
+.peer-delta summary{font-size:14px}
+.peer-delta dl{margin-bottom:12px}
+#design dd{overflow-wrap:anywhere}
+.chart .bar-caption span{font-size:10px;line-height:1.22;text-align:center}
+@container (max-width:395px){
+ .chart .stick strong{font-size:11px;padding:0}
+ .chart .bar-caption span{font-size:9.5px;letter-spacing:-.15px}
+}
+@container (max-width:320px){
+ .chart .stick strong{font-size:10px;letter-spacing:-.25px}
+ .chart .bar-caption .brand-mark{width:21px;height:21px}
+ .chart .bar-caption span{font-size:9px;letter-spacing:-.25px}
+}
+@container (max-width:265px){
+ .chart .stick strong{font-size:9px}
+}

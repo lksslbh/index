@@ -60,14 +60,24 @@ function profileContext(e){
 }
 function pairDetails(e){
   if(!eligible(e))return '';
-  const sign=e.id==='krate'?1:-1;
-  const other=db.tools.find(t=>t!==e);
-  return '<details class="protocol"><summary>Paired comparisons · '+(axes().length+1)+'</summary>'+
-    '<p>'+esc(e.name)+' minus '+esc(other.name)+' in points across the same ten blocks. An interval crossing zero leaves the direction uncertain.</p>'+
-    '<dl class="extra-readings paired">'+['index',...axes()].map(k=>{
-      const d=cohort.summary[k],lo=sign===1?d.low:-d.high,hi=sign===1?d.high:-d.low;
-      return '<div><dt>'+esc(metricLabel(k))+'</dt><dd><b>'+signed(d.delta*sign)+' pts</b><small>95% interval '+signed(lo)+' to '+signed(hi)+'</small></dd></div>';
-    }).join('')+'</dl></details>';
+  const peers=rankAxis('index').filter(t=>t.id!==e.id);
+  if(!peers.length)return '';
+  return '<details class="protocol"><summary>Paired comparisons · '+peers.length+'</summary>'+
+    '<p>Each row shows '+esc(e.name)+' minus the named framework across '+cohort.study_size+
+    ' matched blocks. Expand a row for category scores and 95% intervals. '+
+    '<a class="text" href="?page=methodology#scoring">How to read the results '+icon('arrow')+'</a></p>'+
+    peers.map(other=>{
+      const pair=cohort.pairs.find(p=>(p.a===e.id&&p.b===other.id)||(p.b===e.id&&p.a===other.id));
+      const d=difference(e,other),first=pair.a===e.id;
+      const categories=axes().map(k=>{
+        const c=pair.categories[k];
+        const [delta,lo,hi]=first?[c.delta,c.low,c.high]:[-c.delta,-c.high,-c.low];
+        return '<div><dt>'+esc(metricLabel(k))+'</dt><dd><b>'+signed(delta)+' pts</b><small>95% interval '+signed(lo)+' to '+signed(hi)+'</small></dd></div>';
+      }).join('');
+      return '<details class="protocol peer-delta"><summary>'+esc(other.name)+' · '+signed(d.delta)+' pts · '+d.verdict+'</summary>'+
+        '<dl class="extra-readings paired"><div><dt>Index</dt><dd><b>'+signed(d.delta)+' pts</b><small>95% interval '+intervalText(d)+'</small></dd></div>'+
+        categories+'</dl><a class="text" href="'+profileURL(other)+'">View '+esc(other.name)+' profile '+icon('arrow')+'</a></details>';
+    }).join('')+'</details>';
 }
 function evidenceDetails(r){
   if(!r||!cohort.evidence)return '';

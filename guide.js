@@ -8,7 +8,6 @@ const decisionNotes={
  native:'Will the application launch quickly, type smoothly and coexist with other apps? Inspect startup and key-to-paint time together with idle memory and installation size.'
 };
 const explain={
-  power:'Inconclusive. Background activity varied too much to attribute the difference to either framework.',
   index:'The weighted mean of hardware scores within one workload. A result at the reference earns 100 points. There is no upper limit.',
   ...Object.fromEntries(Object.entries(db.axes).map(([k,v])=>[k,v[1]])),
   ...Object.fromEntries(Object.entries(db.labels).map(([k,v])=>[k,v[2]]))
@@ -32,27 +31,28 @@ function protocol(key){
   return guideSection(key,titles[key],'<p class="decision">'+decisionNotes[key]+'</p><h3>Run the workload</h3><p>'+esc(p.protocol)+'</p>'+
     '<h3>Full Index weights</h3><p>The seven weights sum to 100% before rounding.</p><p>'+
     Object.entries(p.weights).map(([k,w])=>scoreNames[k]+' '+percent(w)).join(' · ')+'</p><div class="measure-grid">'+measures+
-    '</div><a class="text" href="?sheet='+key+'">Explore '+titles[key].toLowerCase()+' '+icon('arrow')+'</a>');
+    '</div><h3>Checks in the protocol</h3>'+checks+'<a class="text" href="?sheet='+key+'">Explore '+titles[key].toLowerCase()+' '+icon('arrow')+'</a>');
 }
 function methodology(){
-  const setup=guideSection('design','Design a fair comparison',`
-    <p>Krate 0.6.0 and Next.js 16.5.3 with React 19.3.1 served the same 100-product catalogue. Both used production static exports on the same Apple M5 Pro, plugged in and running macOS 27.2.1. Next.js used App Router. Krate used its static compiler.</p>
-    <p>Automated checks covered all 100 product pages, a fresh deep link, filters, cart totals, keyboard operation and a 320 px layout. The initial screenshots matched.</p>
-    <p>Both ran in headless Chromium 161.0.8219.4 at 1366 × 768. Ten paired blocks balanced which framework ran first. Each framework had five fresh sessions per block.</p>`);
+  const run=db.study;
+  const setup=guideSection('design','Test setup',`
+    <p>Each framework served the same 100-product catalogue as a production static export. We ran all builds on one plugged-in ${esc(run.hardware)} with ${esc(run.os)}. We used ${esc(run.browser)} at ${run.viewport.join(' × ')} with a device pixel ratio of 1.</p>
+    <p>Each of the ${run.blocks} blocks included all ${db.tools.length} frameworks. Every framework ran once in each position. Each turn used five fresh browser sessions. We reran Krate and Next.js with the other entries and kept the earlier comparison separate.</p>
+    <details><summary>Tested builds and toolchains</summary><dl>${db.tools.map(e=>'<div><dt>'+esc(e.name)+' '+esc(run.versions[e.id])+'</dt><dd>'+esc(run.configurations[e.id].architecture)+'<br>'+esc(run.configurations[e.id].toolchain)+'</dd></div>').join('')}</dl></details>
+    <p>Automated checks covered every product page, a fresh deep link, filters, cart totals, keyboard operation and a 320 px layout. The catalogue and populated cart screenshots matched across builds. We did not verify scroll and selection restoration, cache refresh or 200% zoom. Those supporting checks carry no points.</p>`);
   const scoring=guideSection('scoring','Scores and uncertainty',`
     <p>100 points matches the reference for a measurement. Lower costs give higher scores. Adding another framework leaves the reference unchanged.</p>
     <div class="equation">Points = max(0, 100 + 25 × log₂(reference ÷ reading))</div>
     <p>We add one to both values for JavaScript size, transfer and slowdown. Each category averages the scores of its measurements within a block, then averages across blocks. Raw results show the median across blocks.</p>
-    <h3>Index calculation</h3><p>Protocol ${esc(db.version)} removes energy and preserves the relative weights of the remaining categories. We applied this formula to the original Mac measurements after collection. The power estimates carry no points.</p>
+    <h3>Index calculation</h3><p>Protocol ${esc(db.version)} uses seven categories and excludes energy. The scoring rules and build hashes were fixed before the run.</p>
     <div class="equation">Block Index = sum of category scores × their respective shares</div>
-    <p>We average the ten block scores for each framework. The displayed weights are rounded. The <a class="text" href="study.json">study file</a> contains the full weights, measurements and block scores.</p>
-    <h3>Paired comparisons</h3><p>We resampled the paired differences 2,000 times using seed 421. The 50th and 1,950th sorted means give a descriptive 95% interval. The table compares each Index with the highest mean Index. An interval wholly inside ±2 points indicates a practical tie. An interval wholly beyond either margin favours one framework. The remaining results are unresolved. Profiles include intervals for every category.</p>`);
+    <p>We average the ${run.blocks} block scores for each framework. The displayed weights are rounded. The <a class="text" href="study.json">study file</a> contains the full weights, measurements and block scores.</p>
+    <h3>Paired comparisons</h3><p>We resampled the paired differences 2,000 times using seed ${run.seed}. The 50th and 1,950th sorted means give a descriptive 95% interval. The table compares each Index with the highest mean Index. An interval wholly inside ±2 points indicates a practical tie. An interval wholly beyond either margin favours one framework. The remaining results are unresolved. Profiles include intervals for every category. The intervals describe this run only. They do not account for multiple comparisons or variation between machines.</p>`);
   const capture=guideSection('capture','Measurement boundaries',`
     <h3>Responsiveness and rendering</h3><p>Each session included one fresh load, six clicks and a repeat visit. Interaction p95 covers 30 clicks per block through two animation frames after the expected change. The final session measured 660 scrolling frame intervals. These are browser timing proxies.</p>
     <h3 id="memory">Memory and CPU</h3><p>We sampled browser process memory every 10 ms. Shared pages can count more than once. CPU time sums user and system time across the browser process tree, excluding the scroll trace.</p>
     <h3>Transfer and output</h3><p>Local HTTP was uncompressed. Script sizes use gzip level 9. Output includes static route data and build metadata and excludes source maps.</p>
-    ${db.power ? `<h3 id="power">Power estimate</h3><p><b>Inconclusive.</b> CPU and GPU power averaged ${db.power.context_watts.before.toFixed(1)} W in a six-second window before the workload and ${db.power.context_watts.after.toFixed(1)} W in a six-second window afterwards. We cannot attribute differences to the frameworks.</p>
-    <p>${esc(db.power.method)}</p><dl>${db.tools.map(t=>{const w=db.power.watts[t.id];return '<div><dt>'+esc(t.name)+'</dt><dd>'+median(w).toFixed(1)+' W · Range '+Math.min(...w).toFixed(1)+'–'+Math.max(...w).toFixed(1)+' W</dd></div>'}).join('')}</dl>` : ''}`);
+`);
   const disclosure=guideSection('evidence','Evidence and limitations',`
     <p>Lukas maintains Web Analysis and contributes to Krate. This study has not been independently reviewed. It describes one Mac, browser and application. Background activity on a personal machine can affect the readings.</p>
     <a class="text" href="study.json">Study data</a> · <a class="text" href="measurements.csv" download>Download CSV</a> · <a class="text" href="?page=metrics">Metric definitions</a>`);
@@ -65,7 +65,7 @@ function renderGuide(){
   document.title=title+' | Web Analysis';
   $(method?'method':'dictionary').setAttribute('aria-current','page');
   main.innerHTML='<div class="guide-title"><h1>'+title+'</h1><p>'+
-    (method?'How we tested the two static catalogues and scored seven categories.':'Search hardware measurements by name, unit or definition. Scored inputs contribute to a category. Diagnostics help explain a result and carry no points.')+'</p></div>'+
+    (method?'How we tested the same catalogue across frameworks and calculated each Index.':'Search hardware measurements by name, unit or definition. Scored inputs contribute to a category. Diagnostics help explain a result and carry no points.')+'</p></div>'+
     (method?'<div class="reading" id="reading">'+methodology()+'</div>':
     '<div class="finder"><label class="search">'+icon('search')+'<input id="lookup" type="search" aria-label="Search metrics" placeholder="Search metrics, units or definitions"></label><select id="kind" aria-label="Measurement type"><option value="all">All measurements</option><option value="scored">Scored inputs</option><option value="diagnostics">Diagnostics</option></select><select id="scope" aria-label="Workload">'+Object.entries({all:'All workloads',web:titles.web}).map(([k,v])=>'<option value="'+k+'">'+(k==='all'?'All workloads':v)+'</option>').join('')+'</select><span id="total" role="status"></span></div><div id="reading" class="reading"></div>');
   main.append(footer);

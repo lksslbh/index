@@ -125,7 +125,7 @@ function renderHistory(){
     return;
   }
   if(!metrics.includes(trendKey))trendKey='index';
-  const group=rankAxis('index').filter(e=>(!chosen.size||chosen.has(e.id))&&historyRows(e).length>=2).slice(0,6);
+  const group=rankAxis('index').filter(e=>(!chosen.size||chosen.has(e.id))&&historyRows(e).length>=2);
   panel.innerHTML='<div class="trend-head"><h3>Performance history</h3><select id="trend-metric" aria-label="History metric">'+
     metrics.map(k=>'<option value="'+k+'" '+(trendKey===k?'selected':'')+'>'+metricLabel(k)+' ('+unit(k)+')</option>').join('')+
     '</select><button class="control" id="trend-tools">Choose products</button></div><div id="trend-content"></div>';
@@ -195,7 +195,7 @@ function exportChart(k){
   const max=scaleMax(k,group.map(e=>axisValue(e,k)));
   group.forEach((e,i)=>{
     const y=176+i*88,v=axisValue(e,k);
-    label(compact[e.id]||e.name,48,y+21,'600 25px');
+    label(e.name,48,y+21,'600 25px');
     ctx.fillStyle='#f0f2f4';ctx.fillRect(320,y-10,710,42);
     ctx.fillStyle=paint(e);ctx.fillRect(320,y-10,710*v/max,42);
     label(formatted(k,v),1050,y+20,'bold 26px');

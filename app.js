@@ -49,7 +49,7 @@ const colors = {'Rust':'#b65c39','TypeScript':'#3073b7','JavaScript':'#edcc29','
 const params = new URLSearchParams(location.search);
 if(params.has('study')&&!db.datasets.web.days.some(day=>day.plans.some(c=>c.plan===params.get('study'))))params.delete('study');
 if(!params.has('page')&&!params.has('tool')){
-  const anchor={'#scores':'#analysis','#metrics':'#chart-cold-page-load-lcp','#power':'#chart-power-estimate','#comparison':'#heading'}[location.hash];
+  const anchor={'#scores':'#analysis','#metrics':'#chart-cold-page-load-lcp','#comparison':'#heading'}[location.hash];
   if(anchor)location.hash=anchor;
   if(location.hash==='#methodology')location.replace('?page=methodology');
 }
@@ -69,10 +69,7 @@ function markStyle(id){
   return 'class="brand-mark" data-tone="'+tone+'" style="--brand-color:'+color+'"';
 }
 const logo = e => db.icons.includes(e.icon) ? '<img '+markStyle(e.icon)+' width="26" height="26" alt="" src="assets/'+e.icon+'.svg">' : '<b aria-hidden="true" class="letter '+e.icon+'">'+esc(e.name[0])+'</b>';
-for(const mark of document.querySelectorAll('.updates img')){
-  const name=mark.getAttribute('src').split('/').pop().split('.')[0];
-  mark.outerHTML='<img '+markStyle(name)+' alt="" src="assets/'+name+'.svg">';
-}
+for(const button of sheetButtons)button.querySelector('span').textContent=members(button.dataset.sheet).length;
 const weights=()=>db.profiles[sheet].weights;
 const axes=()=>Object.keys(weights());
 const titles = {web:'Web frameworks',tooling:'Build tools',server:'HTTP servers',engine:'JavaScript engines',runtime:'JavaScript runtimes',native:'Desktop frameworks',all:'All frameworks & tools'};
@@ -117,7 +114,7 @@ function barStyle(e,width,position){
   const dark=isDarkMark(color);
   return 'data-shade="'+(dark?'dark':'color')+'" data-motif="'+motif+'" data-ink="'+(ink==='#fff'?'light':'dark')+'" style="'+(width==null?'':'width:'+width+'%;')+(position==null?'':'--value:'+position+'%;--color:'+color+';')+'--project:'+color+';--ink-pattern:'+ink+'"';
 }
-function barName(e){return esc(e.name)}
+function barName(e){return esc(e.name).replace('SvelteKit','Svelte<wbr>Kit').replace('Vite + React','Vite +<wbr> React')}
 const entry=e=>cohort?.entries[e.id];
 const rankAxis = k => members(sheet).filter(e=>eligible(e)&&axisValue(e,k)!=null)
   .sort((a,b)=>(higher(k)?1:-1)*(axisValue(b,k)-axisValue(a,k)) || a.name.localeCompare(b.name));
@@ -207,10 +204,10 @@ function planCards(){
   }).join('');
 }
 const products=()=>sheet==='all'?members('all'):rankAxis('index');
-const defaultGroup=()=>products().slice(0,6);
+const defaultGroup=()=>products();
 const activeGroup=()=>chosen.size?[...chosen]:defaultGroup().map(e=>e.id);
 const chartList=k=>rankAxis(k);
-const plotted=k=>chosen.size?chartList(k).filter(e=>chosen.has(e.id)):chartList(k).slice(0,6);
+const plotted=k=>chosen.size?chartList(k).filter(e=>chosen.has(e.id)):chartList(k);
 function chart(k,i){
   const sorted=chartList(k);
   const leaders=plotted(k);
@@ -267,7 +264,7 @@ function renderCharts(){
 $('choose-products').onclick=()=>{
   const selected=new Set(activeGroup());
   const pool=products().sort((a,b)=>a.name.localeCompare(b.name));
-  modal('Choose products','<p>Choose both frameworks for the charts and side-by-side comparison.</p>'+
+  modal('Choose products','<p>Choose at least two frameworks to compare on the charts and in the table.</p>'+
     '<div class="product-options">'+pool.map(e=>'<label><input type="checkbox" value="'+e.id+'" '+
      (selected.has(e.id)?'checked':'')+'>'+logo(e)+esc(e.name)+'</label>').join('')+'</div>'+
     '<div class="selection-actions"><button id="restore-group">Reset</button><button id="clear-group">Clear</button>'+
@@ -276,8 +273,7 @@ $('choose-products').onclick=()=>{
   const values=()=>boxes.filter(b=>b.checked).map(b=>b.value);
   function refresh(){
     const count=values().length;
-    for(const box of boxes)box.disabled=!box.checked&&count>=6;
-    $('product-count').textContent=count+' of 2';
+    $('product-count').textContent=count+' of '+boxes.length;
     $('apply-group').disabled=count<2;
   }
   boxes.forEach(box=>box.onchange=refresh);
@@ -351,13 +347,6 @@ function detailedCharts(){
     const scale=scaleMax(k,sorted.map(t=>axisValue(t,k)));
     const rows=sorted.map(e=>metricRow(e,k,toolBar(e,100*axisValue(e,k)/scale),formatted(k,axisValue(e,k)),metricLabel(k)+' '+withUnit(k,axisValue(e,k))));
     cards.push(detailCard(k,metricLabel(k),unit(k)+' · '+direction(k)+' · '+(scoreNames[k]?'mean score':cohort?.cells?rawNote(cohort):'median across blocks'),rows));
-  }
-  if(db.power){
-  const powerRows=members(sheet).map(e=>{
-    const w=db.power.watts[e.id];
-    return '<a class="metric-row" href="'+profileURL(e)+'"><span class="metric-name">'+logo(e)+esc(e.name)+'</span><span>'+Math.min(...w).toFixed(1)+'–'+Math.max(...w).toFixed(1)+' W</span><b>'+median(w).toFixed(1)+' W</b></a>';
-  });
-  cards.splice(axes().length+1,0,detailCard('power','Power estimate','System CPU + GPU · Range and median · Unscored',powerRows,'<a class="text" href="?page=methodology#power">Power measurement '+icon('arrow')+'</a>'));
   }
   return limits()+peerCharts(entries)+cards.join('');
 }
@@ -448,7 +437,7 @@ function setSheet(key,first=false,id=first?params.get('study'):null){
   if(first){
     const valid=new Set(members(sheet).map(e=>e.id));
     const ids=(params.get('compare')||params.get('products')||'').split(',').filter(id=>valid.has(id));
-    if(ids.length<=6)chosen=new Set(ids);
+    chosen=new Set(ids);
   }
   columns=initial();
   options={name:primary[sheet],category:'Category',stack:'Stack',language:'Repo language',license:'License',created:'Created',repo:'Repository',owner:'Owner'};
@@ -483,7 +472,7 @@ function setSheet(key,first=false,id=first?params.get('study'):null){
     engine:'Compare first results, sustained execution and memory use.',
     runtime:'Compare startup times, job latency and memory use.',
     native:'Compare launch times, rendering and input latency on desktop.'};
-  $('subtitle').textContent=key==='all'?'Browse '+db.tools.length+' tools in this study. Select both to compare.':
+  $('subtitle').textContent=key==='all'?'Browse '+db.tools.length+' tools in this study. Select two or more to compare.':
     cohort?intro[key]:id?'This study is unavailable for rankings. Showing reference values.':'Bars show weights and reference values. Scores can exceed 100.';
   $('browse-projects').innerHTML=icon('table')+(cohort?'Leaderboard':'Browse '+members(sheet).length+' tools');
   renderHomeStories();
@@ -550,11 +539,11 @@ function render(){
 }
 function updateSelection(){
   for(const input of $('rows').querySelectorAll('input')){
-    input.checked=chosen.has(input.value);input.disabled=!input.checked&&chosen.size>=6;
+    input.checked=chosen.has(input.value);
     input.closest('tr').classList.toggle('checked',input.checked);
   }
   $('compare').hidden=!chosen.size||$('table-panel').hidden;
-  $('selected').textContent=chosen.size+' of 2 selected';
+  $('selected').textContent=chosen.size+' of '+members(sheet).length+' selected';
   $('show').disabled=chosen.size<2;
 }
 const dialog=document.querySelector('dialog');

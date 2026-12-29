@@ -1,7 +1,29 @@
 'use strict';
 
 // The first two framework stories also appear beside the homepage changelog.
-const posts=[{"slug":"krate-static-export","category":"Framework news","date":"2026-12-29","title":"Krate transferred 75 KiB on the first visit","summary":"The smaller export cut the initial download. Both catalogues reached the same median cold paint time.","cover":"krate","label":"Krate 0.6.0","image":"krate","sections":[["The initial load","The browser transferred 75.4 KiB for Krate and 478.6 KiB for Next.js. Both reached largest contentful paint in 20 ms on the local server."],["Repeat visits","Median repeat load time was 396.8 ms for Krate and 599.7 ms for Next.js. These results cover the static catalogue on this Mac."]],"href":"?view=table#analysis","action":"Compare measurements"},{"slug":"nextjs-interactions","category":"Framework news","date":"2026-12-29","title":"Next.js recorded shorter interaction times","summary":"The slowest clicks favoured Next.js in the catalogue test. The overall speed difference remains uncertain.","cover":"next","label":"Next.js 16.5.3","image":"nextdotjs","sections":[["Six clicks per visit","The automated journey filtered products and updated a cart. The median block p95 was 98.9 ms for Next.js and 107.3 ms for Krate."],["Reading the speed score","Speed also includes cold paint and repeat visits. The paired interval for the difference in Speed crossed zero, leaving the order unresolved."]],"href":"?tool=next-js","action":"View Next.js profile"},{
+const posts=[{
+    slug:'catalogue-comparison',category:'Framework news',date:db.study.date,
+    title:'Five more frameworks join the catalogue test',
+    summary:'Astro, Nuxt, React Router, SvelteKit and Vite + React ran alongside Krate and Next.js on one Mac.',
+    cover:'krate',label:'Web frameworks',symbol:'code',decoration:'mesh',
+    sections:[
+      ['One catalogue, seven builds','Each static export served the same 100 products. Automated checks compared the catalogue and cart screenshots, opened every product page and checked the checkout total after changes.'],
+      ['A fresh comparison','We repeated the measurements for Krate and Next.js in the same seven rounds as the new entries. Each implementation ran once in every position. The leaderboard uses only the results from those rounds.'],
+      ['What the numbers describe','These results cover the selected production builds on a local connection in Chromium. Other rendering modes, networks, browsers and devices can change the order.']
+    ],
+    href:'?view=table#analysis',action:'Compare measurements'
+  },{
+    slug:'paired-comparisons',category:'Framework news',date:db.study.date,
+    title:'How close are two frameworks?',
+    summary:'Each profile now shows Index and category differences against all six peers, with an interval for each difference.',
+    cover:'next',label:'Paired results',symbol:'info',decoration:'orbit',
+    sections:[
+      ['Compare runs from the same round','For each pair, we subtract one score from the other in each round. The interval estimates how much the average difference varies when we resample those rounds.'],
+      ['Read the margin','A difference entirely within two Index points counts as a practical tie. If the interval overlaps a two-point boundary, the result is unresolved. The leaderboard still sorts by the mean.'],
+      ['Look beyond the Index','For a memory-constrained project, expand the paired comparison in a profile and check Memory. In the detailed charts, look at both typical and peak browser memory.']
+    ],
+    href:'?page=methodology#scoring',action:'Read the scoring method'
+  },{
     slug:'project-requirements', category:'Guides', date:'2026-12-29',
     title:'How to shortlist frameworks before you know your limits',
     summary:'Start with a project preset, then identify the constraint that rules a tool in or out.',
@@ -23,7 +45,11 @@ function cover(post){
   return '<div class="cover '+post.cover+'-cover" aria-hidden="true">'+mark+'<b>'+esc(post.label)+'</b>'+
     (post.decoration?'<span class="'+post.decoration+'"></span>':'')+'</div>';
 }
-const webUpdates=document.querySelector('.updates').outerHTML;
+const versionsPanel=document.querySelector('.updates');
+versionsPanel.insertAdjacentHTML('beforeend',db.tools.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(e=>
+  '<a href="?tool='+e.id+'">'+logo(e)+'<span><b>'+esc(e.name)+'</b><small>'+esc(db.study.versions[e.id])+'</small></span>'+icon('right')+'</a>'
+).join(''));
+const webUpdates=versionsPanel.outerHTML;
 function renderHomeStories(){
   if(sheet==='all')return;
   const grid=document.querySelector('.news-grid');
@@ -54,7 +80,7 @@ function renderNews(){
       '</div><a class="text" href="?page=news">All news '+icon('arrow')+'</a></article>';
   }else{
     const categories=['All posts',...new Set(posts.map(p=>p.category))];
-    main.innerHTML='<div class="guide-title"><h1>News</h1><p>Framework releases, migration notes and guides to choosing your stack.</p></div>'+
+    main.innerHTML='<div class="guide-title"><h1>News</h1><p>Benchmark results and guides to choosing a web framework.</p></div>'+
       '<div class="journal-layout"><section aria-label="Latest posts"><div class="post-filter" role="group" aria-label="Filter posts">'+
       categories.map((c,i)=>'<button aria-pressed="'+(i===0)+'">'+esc(c)+'</button>').join('')+
       '</div><div id="feed">'+posts.map(newsRow).join('')+'</div></section></div>';

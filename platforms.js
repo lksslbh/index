@@ -54,7 +54,7 @@ function showCoverage(){
       (issues.length?'<p>'+issues.join('<br>')+'</p>':'')+'</li>';
   }).join('');
   modal('Coverage & weights','<p>'+esc(studyLabel(cohort))+' · '+esc(cohort.policy.replaceAll('-',' '))+'</p>'+
-    '<p>Both frameworks ran on the same Mac. Each Index covers this configuration only. Protocol 0.7.0 weights the seven categories shown in the breakdown. Energy is excluded. '+rawNote(cohort)+'</p>'+
+    '<p>All '+Object.keys(cohort.entries).length+' frameworks ran on the same Mac. Each Index covers this configuration only. Protocol '+esc(cohort.version)+' weights the seven categories shown in the breakdown. Energy is excluded. '+rawNote(cohort)+'</p>'+
     '<ul class="coverage-list">'+rows+'</ul><a class="text" href="?page=methodology#scoring">Scoring methodology '+icon('arrow')+'</a>');
 }
 
@@ -65,7 +65,7 @@ function platformBreakdown(e){
   if(!cohort?.scope)return '';
   const list=campaign().filter(c=>c.scope.browser===cohort.scope.browser&&!c.scope.device);
   const rows=list.sort((a,b)=>a.scope.platform.localeCompare(b.scope.platform));
-  const engine='Chromium 161';
+  const engine='Chromium '+cohort.browsers.Chromium.split('.')[0];
   const values=rows.map(c=>c.entries[e.id].index).filter(v=>v!=null);
   const max=Math.max(...values,1);
   return '<section class="platform-card"><h2>Performance by platform</h2><p>'+[studyDate(cohort),engine].filter(Boolean).map(esc).join(' · ')+
