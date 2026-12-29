@@ -14,7 +14,7 @@ The temporary sample view generates illustrative values in the browser for sheet
 
 The three news cards in `docs/index.html` are curated, dated links to official announcements. Refresh the links and dates when selecting new releases. They are independent of the sample results.
 
-Use `/` to search. Choose a sheet to see its workload or select two to four tools for side-by-side inspection. Column headings change the order. CSV exports the filtered view. Search and sorting are reflected in the hosted URL.
+Open [Methodology](https://lksslbh.github.io/index/?page=methodology) for test instructions and [Metrics](https://lksslbh.github.io/index/?page=metrics) for the searchable catalogue. The header links to the [benchmarking-tools branch](https://github.com/lksslbh/index/tree/benchmarking-tools/tools). Refresh this branch from reviewed main commits when updating the tools. Use `/` to search. Choose a sheet to see its workload or select two to four tools for side-by-side inspection. Column headings change the order. CSV exports the filtered view. Search and sorting are reflected in the hosted URL.
 
 ## Data and scope
 
@@ -24,23 +24,12 @@ Use `/` to search. Choose a sheet to see its workload or select two to four tool
 
 ## Additional developer metrics
 
-The underlying scoring keys stay stable for reproducibility. The site displays `functionality` as Test pass rate, `efficiency` as a workload-specific resource score and `index` as Overall score. New fields are optional per reviewed entry in `data/results.json`. Missing values stay blank. Neither a source review nor extra memory readings change the index. The existing peak and idle measurements still count where the workload specifies them.
+The underlying scoring keys stay stable for reproducibility. The site displays `functionality` as Test pass rate, `efficiency` as a workload-specific resource score and `index` as Overall score. New fields are optional per reviewed entry in `data/results.json`. Missing values stay blank. Neither the maintenance exercise nor extra memory readings change the index. The existing peak and idle measurements still count where the workload specifies them.
 
-- **Code quality** evaluates the implementation submitted for this workload, excluding generated code, vendors and the framework repository. Freeze an identical checklist across entrants. Two independent reviewers record evidence by file and line, then reconcile differences before publication. Use `review` with all ten keys below. Give each item 0 for absent or failing, 1 for partial coverage with a documented gap, or 2 for consistent coverage. Multiply the sum by five for a score out of 100. Without comparable code, complete review and linked evidence, leave it unscored.
+- **Code quality** reports the percentage of 24 maintenance tasks completed safely on the submitted implementation. This experimental proxy measures change safety under a fixed budget. It makes no claim about the entire framework source. See [the protocol](https://lksslbh.github.io/index/?page=methodology#maintenance) for task definitions, controls and exclusions. Keep the optional `maintenance` object absent until all tasks have evidence. The former subjective marks are incompatible.
 - **Memory** uses `memory` with `median_rss_mib` and `peak_rss_mib`. Sample summed resident memory of the same process tree every 10 ms during the defined active workload. Include the browser tree in an isolated web run, the build tree for a cold build, the server and sidecars during replay, the host for engine batches, the runtime during jobs and the desktop app during interaction. Use the same platform, boundaries and sampling method for every entrant. Report the median of per-block medians and the median of per-block maxima. Preserve traces, cadence and shared-page accounting in the linked evidence. Samples can miss short peaks. When the profile already includes peak RSS, use the identical peak. Idle memory is a separate measurement.
 
-| Review key | What reviewers verify |
-| --- | --- |
-| naming | Names communicate purpose and units |
-| structure | Modules separate responsibilities |
-| duplication | Shared behaviour has one implementation |
-| interfaces | Inputs and outputs have explicit contracts |
-| validation | Invalid inputs are handled at boundaries |
-| errors | Failures are propagated and actionable |
-| cleanup | Resources and subscriptions are released |
-| dependencies | Imports are necessary and versions reproducible |
-| tests | Success and failure paths have regression tests |
-| reproduction | A clean checkout builds with documented commands |
+The maintenance keys are `extend-1` through `extend-6`, then the same six suffixes for `repair`, `upgrade` and `refactor`. Each stores four booleans named `acceptance`, `regressions`, `detects_fault` and `rebuild`, plus a unique `evidence` fragment ID in the cohort record. True means the gate passed. The site counts a task only if all four are true. Never score partial or unverified records. The builder checks the structure. Independent reviewers check the linked artifacts.
 
 ## Maintain the site
 
