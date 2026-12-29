@@ -113,7 +113,10 @@ const decisionNotes={
  native:'Will the application launch quickly, type smoothly and coexist with other apps? Inspect startup and key-to-paint time together with idle memory and installation size.'
 };
 const explain={
- capability:'Combines test results, speed and resource use for one workload. A high total can hide a missed latency or memory target. Check those limits separately.',
+ speed:'All timing and throughput measurements for this workload are converted to points and averaged. Faster responses and higher verified throughput earn more points.',
+ memory:'The mean of the normalized median and peak resident memory readings, plus idle memory where measured. A higher score means less memory used.',
+ resources:'The normalized cost of the remaining workload inputs, such as transfer size, CPU time or installed size. Memory is scored separately.',
+ index:'Combines test pass rate, maintenance, Speed, Memory and any other scored resource measurements for one workload. A high total can hide a missed latency or memory target. Check those limits separately.',
  functionality:'Each check group counts equally. A score below 100 means some behaviours failed in at least one run. Required failures exclude a tool from rankings.',
  quality:'Share of 24 maintenance changes that pass all four checks. Open a tool to see failed changes. This measures the submitted implementation under a fixed change budget.',
  median_rss_mib:'Typical resident memory during active work. Compare this with peak memory to see how much extra headroom a busy process may need.',
@@ -147,7 +150,6 @@ const variants={
   upgrade:['Renamed API','Changed return type','New configuration schema','Replaced import path','Changed default','Deprecated feature removal'],
   refactor:['Extract validation','Consolidate duplicate logic','Isolate I/O','Separate configuration','Replace shared mutable state','Split a coupled module']
 };
-const maintenanceInfo='<p>Code quality measures change safety. Each of 24 maintenance tasks must pass four checks. The percentage of successful tasks is reported separately from the overall score.</p><a class="text" href="?page=methodology#maintenance">How changes are evaluated '+icon('arrow')+'</a>';
 function guideSection(id,title,body){
   return '<section class="chapter" id="'+id+'"><h2>'+esc(title)+'</h2>'+body+'</section>';
 }
@@ -162,7 +164,7 @@ function protocol(key){
     return '<div><strong>'+name+'</strong><p>'+explain[m.name]+'</p><small>'+m.best+' '+u+' scores 100 · '+m.worst+' '+u+' scores 0</small></div>';
   }).join('');
   return guideSection(key,titles[key],'<p class="decision">'+decisionNotes[key]+'</p><h3>Run the workload</h3><p>'+esc(p.protocol)+'</p><h3>Verify the result</h3>'+checks+
-    '<h3>Measure and score</h3><div class="measure-grid">'+measures+'</div><a class="text" href="?sheet='+key+'">Explore '+titles[key].toLowerCase()+' '+icon('arrow')+'</a>');
+    '<h3>Measure and score</h3><p>'+Object.entries(p.weights).map(([k,w])=>scoreNames[k]+' '+w+'%').join(' · ')+'</p><div class="measure-grid">'+measures+'</div><a class="text" href="?sheet='+key+'">Explore '+titles[key].toLowerCase()+' '+icon('arrow')+'</a>');
 }
 function methodology(){
   const setup=guideSection('design','Design a fair comparison',`
@@ -184,17 +186,21 @@ function methodology(){
     <p>Balance implementer experience and randomize task order. Keep human and agent studies separate. For agents, pin the model, reasoning setting, tools, context and retry budget. Reset the checkout and context before each task. Keep elapsed time, the diff and test logs. An independent reviewer verifies each case against the frozen contract and records a public evidence reference.</p>
     <p>Count a change only if it meets the deadline and passes all four gates. Run the hidden acceptance tests, rerun the original suite, introduce the specified fault and confirm the new test detects it, then remove the fault and rebuild and retest from a clean checkout. A timeout fails acceptance. Missing evidence leaves the score unpublished.</p>
     <div class="equation">Code quality = successful changes ÷ 24 × 100%</div>
-    <p>For example, 18 successful changes out of 24 give 75%. Report each family and its failures. One case moves this small sample by about 4.2 percentage points. Avoid interpreting small gaps as meaningful differences. These results stay separate from the overall score.</p>`);
+    <p>For example, 18 successful changes out of 24 give 75%. Report each family and its failures. One case moves this small sample by about 4.2 percentage points. Avoid interpreting small gaps as meaningful differences. This contributes 20% of the Index.</p>`);
   const memory=guideSection('memory','Memory sampling',`
     <p>Sample summed process-tree resident memory every 10 ms during active work. Measure an isolated browser for web, the build process and children for tooling, the server and sidecars during replay, the engine host during batches, the runtime during jobs and the desktop app during interaction.</p>
     <p>Keep the platform, shared-page accounting and observation window identical. Record the median and maximum of each block, then report the median across blocks for each statistic. Peak means sampled peak and may miss short spikes. Measure idle usage separately after the specified pause. One MiB equals 1,048,576 bytes. Process totals can count shared pages twice.</p>`);
   const scoring=guideSection('scoring','Scores and uncertainty',`
     <p>One failed required check in any block makes a tool ineligible. Missing results stay empty. Keep crashes and timeouts in the report. When infrastructure fails, document it and rerun the whole block under the original retry policy.</p>
     <div class="equation">${formula}</div>
-    <p>The test pass rate averages the three nonmandatory check groups equally. For speed and resource use, convert each reading to a score using the fixed anchors shown under its workload. Average the pair in each category.</p>
+    <p>The three headline scores always run from 0 to 100, with higher values preferred. The Index includes every scored input in the selected workload. Repository statistics and optional catalogue fields are context only.</p>
     <div class="equation">Points = 100 × (reading − worst) ÷ (best − worst)</div>
-    <p>Clamp the result to 0–100. Combine scores within each block and average the block totals. Raw charts show medians independently. An example with 90 for tests, 80 for speed and 70 for resource use yields 81 overall. Repository popularity and the maintenance exercise have no weight.</p>
-    <p>Compare paired block differences, resampling complete pairs 2,000 times with the frozen seed. Report the 2.5th and 97.5th percentiles. An interval entirely inside ±2 points is a practical tie. An interval entirely beyond either margin indicates a direction. Otherwise the comparison is unresolved. Small samples and multiple comparisons limit inference. Check equal weights and repeat on held-out cases.</p>`);
+    <p>Use the fixed anchors shown above for each reading and clamp points to 0–100. This puts milliseconds, requests per second and MiB on a comparable scale. Normalize before averaging.</p>
+    <ul><li><b>Speed</b> averages every speed reading in the workload equally, including verified throughput on servers.</li>
+    <li><b>Memory</b> averages active median and peak RSS plus idle RSS for desktop and JS engines. Lower memory use earns more points.</li>
+    <li><b>Index</b> weights tests at 20%, successful maintenance tasks at 20%, Speed at 30% and Memory at 15%. The remaining 15% averages the other resource measurements. JavaScript engines have no other resource group, so Memory gets the full 30%.</li></ul>
+    <p>For example, a web implementation with 90 for tests, 75 for maintenance, 80 for Speed, 70 for Memory and 60 for transfer size scores 76.5. Average the three test groups equally. Hold maintenance fixed across blocks, combine the components per block and average the block scores. Raw charts report medians separately. Missing inputs cannot earn a complete score.</p>
+    <p>The intervals capture block variation only, with the maintenance suite held fixed. Compare paired block differences, resampling complete pairs 2,000 times with the frozen seed. Report the 2.5th and 97.5th percentiles. An interval entirely inside ±2 points is a practical tie. An interval entirely beyond either margin indicates a direction. Otherwise the comparison is unresolved. Small samples and multiple comparisons limit inference. Check equal weights and repeat on held-out cases.</p>`);
   const disclosure=guideSection('evidence','Evidence and limitations',`
     <p>Lukas, a Krate contributor, maintains this personal index. Krate is one of the candidates. Publish the exact version, environment, protocol digest, evidence, exclusions and reviewer for each study. The offline tools prepare schedules and score observations. Separate adapters must collect the measurements.</p>
     <p>Use measured latency and memory to screen a stack against a requirement. Before adoption, verify deployment support, hiring, migration effort, maintenance history, licence obligations and total operating cost with your team. The score does not estimate those costs.</p>
@@ -208,7 +214,7 @@ function renderGuide(){
   document.title=title+' | Web Analysis';
   $(method?'method':'dictionary').setAttribute('aria-current','page');
   main.innerHTML='<div class="guide-title"><a class="text" href="./">Web Analysis</a> / '+title+'<h1>'+title+'</h1><p>'+
-    (method?'How we compare six workloads, check correctness and interpret the results.':'Search the measurement catalogue by unit, name or definition. Only the checks and readings specified in a workload contribute to its overall score.')+'</p></div>'+
+    (method?'How we compare six workloads, check correctness and interpret the results.':'Search the measurement catalogue by unit, name or definition. Only the checks and readings specified in a workload contribute to its Index.')+'</p></div>'+
     (method?'<div class="reading" id="reading">'+methodology()+'</div>':
     '<div class="finder"><label class="search">'+icon('search')+'<input id="lookup" type="search" aria-label="Search metrics" placeholder="Search metrics, units or definitions"></label><select id="scope" aria-label="Workload">'+Object.entries({all:'All workloads',...titles}).map(([k,v])=>'<option value="'+k+'">'+(k==='all'?'All workloads':v)+'</option>').join('')+'</select><span id="total" role="status"></span></div><div id="reading" class="reading"></div>');
   main.append(footer);
@@ -226,7 +232,7 @@ function renderGuide(){
         return rows.length?guideSection('group-'+i,category,'<dl>'+rows.map(([name,[u,def]])=>'<div><dt>'+esc(nice(name))+' <small>'+esc(u)+'</small></dt><dd>'+esc(def)+'</dd></div>').join('')+'</dl>'):'';
       }).join('');
       $('total').textContent=count+' catalogue fields';
-      const keys=scope==='all'?Object.keys(explain):['capability','functionality','quality',...new Set(['median_rss_mib','peak_rss_mib',...Object.values(db.profiles[scope].metrics).flat().map(m=>m.name)])];
+      const keys=scope==='all'?Object.keys(explain):['index',...Object.keys(db.profiles[scope].weights),...Object.values(db.profiles[scope].metrics).flat().map(m=>m.name)];
       const shown=keys.filter(k=>q.split(/\s+/).every(term=>[metricLabel(k),k,unit(k),explain[k]].join(' ').toLowerCase().includes(term)));
       const featured=shown.length?guideSection('chart-metrics','Chart metrics','<dl>'+shown.map(k=>'<div><dt>'+metricLabel(k)+' <small>'+unit(k)+'</small></dt><dd>'+explain[k]+' <b>'+direction(k)+'.</b></dd></div>').join('')+'</dl>'):'';
       $('reading').innerHTML=featured+metrics||'<p>No metrics match. Try another term or workload.</p>';
@@ -290,7 +296,7 @@ function limits(){
 }
 function matchTools(){
   const constraints=[['time-limit',speedKeys()[0]],['ram-limit','peak_rss_mib'],['pass-limit','functionality']];
-  const group=rankAxis('capability');
+  const group=rankAxis('index');
   const active=constraints.filter(([id])=>$(id).value!=='');
   if(constraints.some(([id])=>!$(id).validity.valid)){
     $('matches').textContent='Use nonnegative values and a pass rate no greater than 100%.';

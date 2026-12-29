@@ -325,7 +325,7 @@ meter::-webkit-meter-optimum-value{background:#ef7f2f}
 .profile-status .toggle{position:static}
 .profile-status a{color:var(--accent)}
 .score-strip,.peer-card{border:1px solid var(--border);border-radius:12px;box-shadow:0 2px 5px #15243705;font-variant-numeric:tabular-nums}
-.score-strip{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:18px;overflow:hidden}
+.score-strip{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:18px;overflow:hidden}
 .score-strip>div{padding:18px 24px;border-left:1px solid var(--line)}
 .score-strip>div:first-child{background:#fff8f1;border:0}
 .score-strip h3{font-size:15px;font-weight:580;gap:8px}
@@ -394,9 +394,7 @@ meter::-webkit-meter-optimum-value{background:#ef7f2f}
  .peer-card{padding:18px}
 }
 @media(max-width:740px){
- .score-strip{grid-template-columns:repeat(2,1fr)}
- .score-strip>div:nth-child(3){border-left:0}
- .score-strip>div:nth-child(n+3){border-top:1px solid var(--line)}
+ .score-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
  .profile-nav select{max-width:46%}
  .profile-status,.repo-facts small,.score-strip p,.measurement>div:last-child,.spread,.metadata{font-size:12px}
  .repo-facts strong{font-size:13px}
@@ -428,9 +426,6 @@ meter::-webkit-meter-optimum-value{background:#ef7f2f}
 }
 
 /* Metric names, units and independently scaled plots. */
-.chart-choice{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:7px;color:var(--gray);font-size:12px}
-.chart-choice select{min-width:0;padding:5px 6px;border-radius:6px;border:1px solid var(--border);background:white;color:#343943;font-weight:550;text-overflow:ellipsis}
-.chart-choice span{white-space:nowrap}
 .plot{margin-left:33px}
 .stick strong{font-variant-numeric:tabular-nums;font-size:11px}
 #tooltip div{gap:12px}
@@ -445,7 +440,7 @@ meter::-webkit-meter-optimum-value{background:#ef7f2f}
 .standings-list a{grid-template-columns:20px 20px minmax(100px,34%) 1fr 58px}
 .standings-list a>b:last-child{font-size:12px}
 .protocol .sample-tag{vertical-align:middle}
-@container(max-width:380px){.stick strong{font-size:10px;padding:0}.chart-choice{font-size:11px}}
+@container(max-width:380px){.stick strong{font-size:10px;padding:0}}
 @media(max-width:740px){
  .scatter{margin-left:55px}
  .y-axis{left:-48px}
@@ -479,9 +474,9 @@ html,body *{scrollbar-width:thin;scrollbar-color:var(--scroll) transparent}
 .point-tip{display:none!important}
 html .chart,html .peer-card,.metric-card,.budget,.score-strip,.story,.updates,.chapter .measure-grid>div{background:var(--surface)}
 .stick,.track i,.rail i,.strip a{box-shadow:inset 0 0 0 1px #929aa43d}
-[data-theme=dark] :is(.search,.search input,.field,.control,#pick,td,.stick strong,.peer-card select,.chart-choice select,.profile-nav select,dialog){background:var(--surface);color:var(--ink)}
+[data-theme=dark] :is(.search,.search input,.field,.control,#pick,td,.stick strong,.peer-card select,.profile-nav select,dialog){background:var(--surface);color:var(--ink)}
 [data-theme=dark] :is(.sample-tag,.score-strip>div:first-child,.sheets button[aria-current] span,tr.checked td){background:var(--soft);color:var(--accent)}
-[data-theme=dark] :is(.source,.toggle,.sheets button:not([aria-current]),.sheets span,.bar-caption,.chart p,footer,.chart-choice,.dot-key,#legend,#views button,#switcher button,.parts,.spread,.measurement>div:last-child,.score-strip span,.scatter,.ticks,#tooltip div,.tag,#body p,.chart-choice select,.standing-list small,.updates time,.copy small){color:var(--gray)}
+[data-theme=dark] :is(.source,.toggle,.sheets button:not([aria-current]),.sheets span,.bar-caption,.chart p,footer,.dot-key,#legend,#views button,#switcher button,.parts,.spread,.measurement>div:last-child,.score-strip span,.scatter,.ticks,#tooltip div,.tag,#body p,.standing-list small,.updates time,.copy small){color:var(--gray)}
 [data-theme=dark] :is(.sheets span,#views,#switcher,thead th,.tag,.track,.rail,.strip,.difference,.matrix th){background:var(--subtle);color:var(--dim)}
 [data-theme=dark] :is(.detail,.total-score,.spread strong,.spread b,.measurement strong,.dot-key strong,th button,.ranklist a){color:var(--ink)}
 [data-theme=dark] :is(#views,#switcher) button:is([aria-pressed=true],[aria-selected=true]){background:var(--surface);color:var(--accent)}
@@ -592,3 +587,29 @@ html .chart,html .peer-card,.metric-card,.budget,.score-strip,.story,.updates,.c
 @media(min-width:941px){#order{max-width:225px}}
 [data-theme=dark] .stick{background:color-mix(in srgb,var(--project),white 12%);filter:none}
 #result-tip p+ p{border-top:1px solid var(--line);padding-top:7px}
+
+
+/* The same tool keeps its brand and texture across all three headline charts. */
+.chart-note{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:25px}
+.chart-note span{font-size:11px;white-space:nowrap;font-variant-numeric:tabular-nums}
+[data-motif]{position:relative;background-color:var(--project);--tint:color-mix(in srgb,var(--ink-pattern) 29%,transparent)}
+.rail>[data-motif]{width:var(--value)}
+[data-motif]::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+[data-motif=diagonal]::before{background:repeating-linear-gradient(135deg,transparent 0 5px,var(--tint) 5px 7px)}
+[data-motif=reverse]::before{background:repeating-linear-gradient(45deg,transparent 0 4px,var(--tint) 4px 6px)}
+[data-motif=dots]::before{background:radial-gradient(circle,var(--tint) 1.4px,transparent 1.6px) 0 0/7px 7px}
+[data-motif=horizontal]::before{background:repeating-linear-gradient(transparent 0 4px,var(--tint) 4px 6px)}
+[data-motif=vertical]::before{background:repeating-linear-gradient(90deg,transparent 0 4px,var(--tint) 4px 6px)}
+[data-motif=mesh]::before{background:repeating-linear-gradient(90deg,transparent 0 5px,var(--tint) 5px 6px),repeating-linear-gradient(transparent 0 5px,var(--tint) 5px 6px)}
+[data-motif=cross]::before{background:repeating-linear-gradient(45deg,transparent 0 6px,var(--tint) 6px 7px),repeating-linear-gradient(-45deg,transparent 0 6px,var(--tint) 6px 7px)}
+html body #charts .stick .bar-mark{position:absolute;left:17%;bottom:7px;width:66%;height:auto;max-height:70%;object-fit:contain;pointer-events:none;border-radius:0;padding:0;background:none;opacity:.24;filter:brightness(0)}
+html body #charts .stick[data-ink=light] .bar-mark{filter:brightness(0) invert(1)}
+html body #charts .stick:not([data-motif=logo]) .bar-mark{opacity:.37}
+@media(max-width:740px){
+ .score-strip h3{font-size:13px;gap:4px}
+ .score-strip p b{font-weight:600}
+ .score-strip strong{font-size:22px}
+ .score-strip span{font-size:10px}
+ .score-strip>div{padding:12px 7px}
+}
+@media(max-width:390px){.score-strip h3 svg,.score-strip>div>span{display:none}}

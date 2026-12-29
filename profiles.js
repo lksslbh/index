@@ -2,7 +2,7 @@
 
 // Real links work on GitHub Pages, in a new tab and in a local file preview.
 const tool=db.tools.find(e=>e.id===params.get('tool'));
-const summaryKeys=()=>['capability',hasValues('quality')?'quality':'functionality',speedKeys()[0],memoryKeys().find(hasValues)||speedKeys()[1]];
+const summaryKeys=()=>headline;
 function profileURL(e,key=sheet,preview=showPreview){
   const query=new URLSearchParams({tool:e.id});
   const track=e.tabs.includes(key)?key:e.tabs[0];
@@ -27,7 +27,7 @@ function rank(values,v,higher=true){
 function scoreStrip(e,group){
   return '<div class="score-strip">'+summaryKeys().map((k,i)=>{
     const value=axisValue(e,k),values=group.map(t=>axisValue(t,k)).filter(n=>n!=null);
-    return '<div tabindex="0"'+resultAttrs(e,k)+'><h3>'+icon(['capability','code','speed','memory'][i])+metricLabel(k)+'</h3>'+
+    return '<div tabindex="0"'+resultAttrs(e,k)+'><h3>'+icon(k)+metricLabel(k)+'</h3>'+
       '<strong>'+formatted(k,value)+'</strong><span> '+unit(k)+'</span>'+
       '<p>'+(value==null?'Unreported':'Rank <b>'+rank(values,value,higher(k))+'</b> of '+values.length)+' · Median '+formatted(k,median(values))+'</p></div>';
   }).join('')+'</div>';
@@ -58,7 +58,7 @@ function projectSummary(e){
     '<nav class="workloads" aria-label="Workloads">'+e.tabs.map(k=>'<a href="'+profileURL(e,k)+'" '+(sheet===k?'aria-current="page"':'')+'>'+titles[k]+'</a>').join('')+'</nav>';
 }
 function profileResults(e){
-  const r=entry(e),group=rankAxis('capability');
+  const r=entry(e),group=rankAxis('index');
   const demo=PREVIEW_ENABLED&&!cohort?'<label class="toggle"><input id="preview-profile" role="switch" type="checkbox" '+(isPreview()?'checked':'')+'>Sample data</label>':'';
   const status=isPreview()?'Fictional scores and measurements. No benchmarks or maintenance tests run.':
     cohort?esc(cohort.environment)+(r?' · '+esc(r.version):'')+' · <a href="'+esc(cohort.evidence)+'">Evidence '+icon('external')+'</a>':'No measured results yet.';
@@ -67,7 +67,7 @@ function profileResults(e){
   if(r.failed.length)return html+'<p class="no-score">Ineligible · '+esc(r.failed.join(', '))+'</p>'+
     breakdown(Object.entries({...r.axes,...r.metrics}).map(([k,v])=>[metricLabel(k),withUnit(k,v)]));
   return html+scoreStrip(e,group)+'<div class="profile-analysis"><div class="profile-grid">'+peerCharts(group,e)+
-    measurements(group,e)+standings(e,'capability')+'</div></div>';
+    measurements(group,e)+standings(e,'index')+'</div></div>';
 }
 function renderProfile(e){
   if(!e.tabs.includes(sheet))sheet=e.tabs[0];
@@ -88,7 +88,7 @@ function renderProfile(e){
 // Keep the units of each observation. Never treat a missing measurement as zero.
 function pairs(){
   const [cold,warm]=speedKeys();
-  return [[cold,'peak_rss_mib'],[cold,warm],['median_rss_mib','peak_rss_mib'],[warm,'quality'],[cold,'capability']]
+  return [[cold,'peak_rss_mib'],[cold,warm],['median_rss_mib','peak_rss_mib'],[warm,'quality'],[cold,'index'],['speed','memory']]
     .filter(pair=>pair.every(k=>members(sheet).filter(t=>entry(t)?.index!=null).every(t=>axisValue(t,k)!=null)));
 }
 function scatter(group,focus,pairIndex){
@@ -154,7 +154,7 @@ function measurements(group,e){
 }
 function standings(e,k){
   const sorted=rankAxis(k),values=sorted.map(t=>axisValue(t,k)),max=scaleMax(k,values);
-  const options=['capability','quality','functionality',...metricKeys()].filter(key=>axisValue(e,key)!=null);
+  const options=[...headline,'quality','functionality',...metricKeys()].filter(key=>axisValue(e,key)!=null);
   return '<section class="peer-card" id="standings"><div class="peer-head"><h3>Rankings</h3>'+sampleTag()+'</div>'+
     '<select id="rank-by" aria-label="Rank tools by">'+options.map(key=>'<option value="'+key+'" '+(k===key?'selected':'')+'>'+metricLabel(key)+' ('+unit(key)+')</option>').join('')+'</select>'+
     '<span class="rank-order">'+direction(k)+'</span>'+
@@ -167,7 +167,7 @@ function revealActive(){
   if(active)active.parentElement.scrollTop=active.offsetTop-active.parentElement.clientHeight/2+active.offsetHeight/2;
 }
 document.addEventListener('change',event=>{
-  if(event.target.id==='pair')$('scatter-area').innerHTML=scatter(rankAxis('capability'),tool,Number(event.target.value));
+  if(event.target.id==='pair')$('scatter-area').innerHTML=scatter(rankAxis('index'),tool,Number(event.target.value));
   if(event.target.id==='rank-by'){
     $('standings').outerHTML=standings(tool,event.target.value);
     $('standings').querySelector('.peer-head').insertAdjacentHTML('afterend','<p class="caption">Identical readings share a rank. Only eligible tools with results are listed.</p>');
