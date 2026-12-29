@@ -17,6 +17,26 @@ def check(ok, reason):
         raise ValueError(reason)
 
 
+# Optional evidence supplements the published index without changing its weights.
+REVIEW = {"naming", "structure", "duplication", "interfaces", "validation",
+          "errors", "cleanup", "dependencies", "tests", "reproduction"}
+
+
+def check_supplements(entry):
+    if "review" in entry:
+        review = entry["review"]
+        check(isinstance(review, dict) and set(review) == REVIEW and
+              all(type(v) is int and 0 <= v <= 2 for v in review.values()), "invalid code review")
+    if "memory" in entry:
+        memory = entry["memory"]
+        check(isinstance(memory, dict) and set(memory) == {"median_rss_mib", "peak_rss_mib"} and
+              all(type(v) in (float, int) and math.isfinite(v) and v >= 0 for v in memory.values()),
+              "invalid memory summary")
+        peak = memory["peak_rss_mib"]
+        check(memory["median_rss_mib"] <= peak == entry["metrics"].get("peak_rss_mib", peak),
+              "inconsistent memory summary")
+
+
 def snapshot():
     roster = load("data/roster.json")
     rules = load("tools/references/profiles.json")
@@ -50,8 +70,9 @@ def snapshot():
         metrics = {m["name"] for group in profiles[track]["metrics"].values() for m in group}
         for key, entry in cohort["entries"].items():
             check(key in by_id and track in by_id[key]["tabs"], key)
-            check(set(entry) == {"version", "metrics", "axes", "failed", "index"}, "unexpected fields")
+            check(set(entry) - {"review", "memory"} == {"version", "metrics", "axes", "failed", "index"}, "unexpected fields")
             check(entry["version"].strip() and set(entry["metrics"]) == metrics, key)
+            check_supplements(entry)
             check(set(entry["axes"]) == set(rules["weights"]), key)
             for x in [*entry["axes"].values(), *entry["metrics"].values()]:
                 check(type(x) in (int, float) and math.isfinite(x) and x >= 0, "invalid value")
