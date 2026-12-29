@@ -1,0 +1,739 @@
+{
+  "study": "Mac web category comparison",
+  "hardware": "Apple M5 Pro",
+  "os": "macOS 27.2.1",
+  "browser": "Chromium 161.0.8219.4 headless",
+  "versions": {
+    "krate": "0.6.0",
+    "next-js": "16.5.3",
+    "react": "19.3.1"
+  },
+  "version": "0.6.0 category-only",
+  "date": "2026-12-29",
+  "blocks": 10,
+  "seed": 421,
+  "plan_digest": "0b61ad745d5b4cc45114537c7e53f4fe28a981a67635317d7b47d0245e1ee374",
+  "artifacts": {
+    "krate": "c72b34ff8408177da71ddaefa49fd5dc8ad2f2cc8c9986538a7f4858afdd909a",
+    "next-js": "341bcfde219d7917e369245392c300fa35ba5584b92f95315b640e256093c81c"
+  },
+  "source_digest": "fade177a5219f9ddc8f974f84974440ea11a3f4ffcf2a7dbba1d5a2ff4814d21",
+  "actions": [
+    {
+      "click": "#trail",
+      "after": "#group:text-is(\"Trail\")"
+    },
+    {
+      "click": "#add1",
+      "after": "#count:text-is(\"1\")"
+    },
+    {
+      "click": "#add3",
+      "after": "#count:text-is(\"2\")"
+    },
+    {
+      "click": "#basket",
+      "after": "#total:text-is(\"Total \u00a344\")"
+    },
+    {
+      "click": "#plus1",
+      "after": "#total:text-is(\"Total \u00a365\")"
+    },
+    {
+      "click": "#remove3",
+      "after": "#total:text-is(\"Total \u00a342\")"
+    }
+  ],
+  "viewport": [
+    1366,
+    768
+  ],
+  "definitions": {
+    "cold_lcp_ms": {
+      "name": "cold_lcp_ms",
+      "reference": 1000,
+      "source": "cold_ms",
+      "stat": "median",
+      "count": 5,
+      "offset": 0
+    },
+    "interaction_p95_ms": {
+      "name": "interaction_p95_ms",
+      "reference": 100,
+      "source": "warm_ms",
+      "stat": "p95",
+      "count": 30,
+      "offset": 0
+    },
+    "repeat_load_ms": {
+      "name": "repeat_load_ms",
+      "reference": 400,
+      "source": "repeat_ms",
+      "stat": "median",
+      "count": 5,
+      "offset": 0
+    },
+    "median_rss_mib": {
+      "name": "median_rss_mib",
+      "reference": 256,
+      "source": "rss_mib",
+      "stat": "median",
+      "count": "2+",
+      "offset": 0
+    },
+    "peak_rss_mib": {
+      "name": "peak_rss_mib",
+      "reference": 384,
+      "source": "rss_mib",
+      "stat": "max",
+      "count": "2+",
+      "offset": 0
+    },
+    "cpu_ms_per_visit": {
+      "name": "cpu_ms_per_visit",
+      "reference": 750,
+      "source": "cpu_ms",
+      "stat": "per_unit",
+      "count": 1,
+      "offset": 0
+    },
+    "production_kib": {
+      "name": "production_kib",
+      "reference": 1500,
+      "source": "release_bytes",
+      "stat": "kib",
+      "count": 1,
+      "offset": 0
+    },
+    "loaded_js_kib": {
+      "name": "loaded_js_kib",
+      "reference": 80,
+      "source": "js_bytes",
+      "stat": "kib",
+      "count": 5,
+      "offset": 1
+    },
+    "frame_p95_ms": {
+      "name": "frame_p95_ms",
+      "reference": 16.666666666666668,
+      "source": "frames_ms",
+      "stat": "p95",
+      "count": 660,
+      "offset": 0
+    },
+    "total_transfer_kib": {
+      "name": "total_transfer_kib",
+      "reference": 250,
+      "source": "traffic_bytes",
+      "stat": "kib",
+      "count": 5,
+      "offset": 1
+    },
+    "slowdown_pct": {
+      "name": "slowdown_pct",
+      "reference": 5,
+      "source": "warm_ms",
+      "stat": "slowdown",
+      "count": 30,
+      "offset": 1
+    }
+  },
+  "summary": {
+    "speed": {
+      "krate": 146.69426671646661,
+      "next_js": 144.8916072467934,
+      "delta": 1.8026594696732077,
+      "low": -2.775578195174353,
+      "high": 5.00258069443141
+    },
+    "memory": {
+      "krate": 99.07510527047646,
+      "next_js": 97.26449502458573,
+      "delta": 1.81061024589073,
+      "low": 1.7875125559442069,
+      "high": 1.8317263312598897
+    },
+    "cpu": {
+      "krate": 150.26048627025253,
+      "next_js": 142.69406624160555,
+      "delta": 7.566420028646971,
+      "low": 5.649250334789909,
+      "high": 9.568891164494545
+    },
+    "output": {
+      "krate": 164.80188869777857,
+      "next_js": 85.64108046743246,
+      "delta": 79.1608082303461,
+      "low": 79.1608082303461,
+      "high": 79.1608082303461
+    },
+    "graphics": {
+      "krate": 99.84180598362447,
+      "next_js": 99.88487163514748,
+      "delta": -0.0430656515230126,
+      "low": -0.1291969545687522,
+      "high": 0.04306565152282218
+    },
+    "io": {
+      "krate": 142.87876397610978,
+      "next_js": 76.64436573572502,
+      "delta": 66.23439824038476,
+      "low": 66.23439824038476,
+      "high": 66.23439824038476
+    },
+    "stability": {
+      "krate": 149.45732042110834,
+      "next_js": 132.62109234019906,
+      "delta": 16.836228080909276,
+      "low": -5.966154305722196,
+      "high": 45.21148681231047
+    }
+  },
+  "measurements": [
+    {
+      "block": 1,
+      "tool": "krate",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 99.10000002384186,
+        "repeat_load_ms": 229.89999997615814,
+        "median_rss_mib": 317.828125,
+        "peak_rss_mib": 324.703125,
+        "cpu_ms_per_visit": 165.4373472,
+        "production_kib": 168.0625,
+        "loaded_js_kib": 18.884765625,
+        "frame_p95_ms": 16.799999999999272,
+        "total_transfer_kib": 75.447265625,
+        "slowdown_pct": 66.02822565454234
+      },
+      "axes": {
+        "speed": 153.79910634163963,
+        "memory": 99.1235256942958,
+        "cpu": 154.51514095945967,
+        "output": 164.80188869777857,
+        "graphics": 99.71260902905581,
+        "io": 142.87876397610978,
+        "stability": 12.956641548823228
+      }
+    },
+    {
+      "block": 1,
+      "tool": "next-js",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 98.60000002384186,
+        "repeat_load_ms": 271.7000000476837,
+        "median_rss_mib": 333.0625,
+        "peak_rss_mib": 343.265625,
+        "cpu_ms_per_visit": 214.25737279999998,
+        "production_kib": 1977.2373046875,
+        "loaded_js_kib": 135.2431640625,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 478.626953125,
+        "slowdown_pct": 18.126272711665493
+      },
+      "axes": {
+        "speed": 151.85151726580807,
+        "memory": 97.27664752172069,
+        "cpu": 145.1886436476979,
+        "output": 85.64108046743246,
+        "graphics": 99.9279372866704,
+        "io": 76.64436573572502,
+        "stability": 58.18696635435137
+      }
+    },
+    {
+      "block": 2,
+      "tool": "next-js",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 98.79999995231628,
+        "repeat_load_ms": 607.1000000238419,
+        "median_rss_mib": 333.015625,
+        "peak_rss_mib": 343.265625,
+        "cpu_ms_per_visit": 222.8609426,
+        "production_kib": 1977.2373046875,
+        "loaded_js_kib": 135.2431640625,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 478.626953125,
+        "slowdown_pct": 0.0
+      },
+      "axes": {
+        "speed": 142.16115891919247,
+        "memory": 97.27918574988098,
+        "cpu": 143.76866989413816,
+        "output": 85.64108046743246,
+        "graphics": 99.9279372866704,
+        "io": 76.64436573572502,
+        "stability": 164.6240625180289
+      }
+    },
+    {
+      "block": 2,
+      "tool": "krate",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 99.10000002384186,
+        "repeat_load_ms": 375.10000002384186,
+        "median_rss_mib": 318.265625,
+        "peak_rss_mib": 324.96875,
+        "cpu_ms_per_visit": 170.56311620000002,
+        "production_kib": 168.0625,
+        "loaded_js_kib": 18.884765625,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 75.447265625,
+        "slowdown_pct": 0.0
+      },
+      "axes": {
+        "speed": 147.91353303176794,
+        "memory": 99.0839723317014,
+        "cpu": 153.41462235048084,
+        "output": 164.80188869777857,
+        "graphics": 99.9279372866704,
+        "io": 142.87876397610978,
+        "stability": 164.6240625180289
+      }
+    },
+    {
+      "block": 3,
+      "tool": "krate",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 99.19999992847443,
+        "repeat_load_ms": 373.8000000715256,
+        "median_rss_mib": 317.96875,
+        "peak_rss_mib": 325.359375,
+        "cpu_ms_per_visit": 174.066617,
+        "production_kib": 168.0625,
+        "loaded_js_kib": 18.884765625,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 75.447265625,
+        "slowdown_pct": 0.0
+      },
+      "axes": {
+        "speed": 147.94314663109188,
+        "memory": 99.07913765423979,
+        "cpu": 152.68127625812542,
+        "output": 164.80188869777857,
+        "graphics": 99.9279372866704,
+        "io": 142.87876397610978,
+        "stability": 164.6240625180289
+      }
+    },
+    {
+      "block": 3,
+      "tool": "next-js",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 98.79999995231628,
+        "repeat_load_ms": 367.5,
+        "median_rss_mib": 332.671875,
+        "peak_rss_mib": 343.015625,
+        "cpu_ms_per_visit": 211.05766320000004,
+        "production_kib": 1977.2373046875,
+        "loaded_js_kib": 135.2431640625,
+        "frame_p95_ms": 16.799999999999272,
+        "total_transfer_kib": 478.626953125,
+        "slowdown_pct": 1.0646387651392697
+      },
+      "axes": {
+        "speed": 148.1960749466618,
+        "memory": 97.31094904854976,
+        "cpu": 145.73133457953253,
+        "output": 85.64108046743246,
+        "graphics": 99.71260902905581,
+        "io": 76.64436573572502,
+        "stability": 138.47682787195424
+      }
+    },
+    {
+      "block": 4,
+      "tool": "next-js",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 98.89999997615814,
+        "repeat_load_ms": 592.2999999523163,
+        "median_rss_mib": 332.96875,
+        "peak_rss_mib": 343.4375,
+        "cpu_ms_per_visit": 222.4384728,
+        "production_kib": 1977.2373046875,
+        "loaded_js_kib": 135.2431640625,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 478.626953125,
+        "slowdown_pct": 1.2239902082569198
+      },
+      "axes": {
+        "speed": 142.44571398340605,
+        "memory": 97.27269702768122,
+        "cpu": 143.8371064614426,
+        "output": 85.64108046743246,
+        "graphics": 99.9279372866704,
+        "io": 76.64436573572502,
+        "stability": 135.79530161292192
+      }
+    },
+    {
+      "block": 4,
+      "tool": "krate",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 98.60000002384186,
+        "repeat_load_ms": 373.2999999523163,
+        "median_rss_mib": 318.234375,
+        "peak_rss_mib": 325.21875,
+        "cpu_ms_per_visit": 183.3949182,
+        "production_kib": 168.0625,
+        "loaded_js_kib": 18.884765625,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 75.447265625,
+        "slowdown_pct": 0.0
+      },
+      "axes": {
+        "speed": 148.03217607711127,
+        "memory": 99.07187505005517,
+        "cpu": 150.79842331563933,
+        "output": 164.80188869777857,
+        "graphics": 99.9279372866704,
+        "io": 142.87876397610978,
+        "stability": 164.6240625180289
+      }
+    },
+    {
+      "block": 5,
+      "tool": "krate",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 115.29999995231628,
+        "repeat_load_ms": 412,
+        "median_rss_mib": 317.96875,
+        "peak_rss_mib": 325.078125,
+        "cpu_ms_per_visit": 184.74874360000004,
+        "production_kib": 168.0625,
+        "loaded_js_kib": 18.884765625,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 75.447265625,
+        "slowdown_pct": 0.0
+      },
+      "axes": {
+        "speed": 144.96516116644324,
+        "memory": 99.09473323435081,
+        "cpu": 150.5331510594405,
+        "output": 164.80188869777857,
+        "graphics": 99.9279372866704,
+        "io": 142.87876397610978,
+        "stability": 164.6240625180289
+      }
+    },
+    {
+      "block": 5,
+      "tool": "next-js",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 115.39999997615814,
+        "repeat_load_ms": 691,
+        "median_rss_mib": 333.25,
+        "peak_rss_mib": 343.53125,
+        "cpu_ms_per_visit": 225.0041658,
+        "production_kib": 1977.2373046875,
+        "loaded_js_kib": 135.2431640625,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 478.626953125,
+        "slowdown_pct": 0.0
+      },
+      "axes": {
+        "speed": 138.7377271289655,
+        "memory": 97.25254879043885,
+        "cpu": 143.4234720848923,
+        "output": 85.64108046743246,
+        "graphics": 99.9279372866704,
+        "io": 76.64436573572502,
+        "stability": 164.6240625180289
+      }
+    },
+    {
+      "block": 6,
+      "tool": "next-js",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 115.79999995231628,
+        "repeat_load_ms": 702.6000000238419,
+        "median_rss_mib": 333.109375,
+        "peak_rss_mib": 343.46875,
+        "cpu_ms_per_visit": 247.10409179999996,
+        "production_kib": 1977.2373046875,
+        "loaded_js_kib": 135.2431640625,
+        "frame_p95_ms": 16.799999999999272,
+        "total_transfer_kib": 478.626953125,
+        "slowdown_pct": 0.0
+      },
+      "axes": {
+        "speed": 138.49597800360334,
+        "memory": 97.2634414998239,
+        "cpu": 140.044292378433,
+        "output": 85.64108046743246,
+        "graphics": 99.71260902905581,
+        "io": 76.64436573572502,
+        "stability": 164.6240625180289
+      }
+    },
+    {
+      "block": 6,
+      "tool": "krate",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 116.39999997615814,
+        "repeat_load_ms": 424.5,
+        "median_rss_mib": 318.125,
+        "peak_rss_mib": 325.15625,
+        "cpu_ms_per_visit": 180.60606060000003,
+        "production_kib": 168.0625,
+        "loaded_js_kib": 18.884765625,
+        "frame_p95_ms": 16.799999999999727,
+        "total_transfer_kib": 75.447265625,
+        "slowdown_pct": 0.0
+      },
+      "axes": {
+        "speed": 144.4916714837143,
+        "memory": 99.08154018919254,
+        "cpu": 151.35110723601463,
+        "output": 164.80188869777857,
+        "graphics": 99.71260902905486,
+        "io": 142.87876397610978,
+        "stability": 164.6240625180289
+      }
+    },
+    {
+      "block": 7,
+      "tool": "krate",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 115.19999992847443,
+        "repeat_load_ms": 421.5,
+        "median_rss_mib": 318.375,
+        "peak_rss_mib": 325.09375,
+        "cpu_ms_per_visit": 191.1746526,
+        "production_kib": 168.0625,
+        "loaded_js_kib": 18.884765625,
+        "frame_p95_ms": 16.799999999999272,
+        "total_transfer_kib": 75.447265625,
+        "slowdown_pct": 0.0
+      },
+      "axes": {
+        "speed": 144.70152368935737,
+        "memory": 99.07084058139937,
+        "cpu": 149.29998357927084,
+        "output": 164.80188869777857,
+        "graphics": 99.71260902905581,
+        "io": 142.87876397610978,
+        "stability": 164.6240625180289
+      }
+    },
+    {
+      "block": 7,
+      "tool": "next-js",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 98.80000007152557,
+        "repeat_load_ms": 408.89999997615814,
+        "median_rss_mib": 333.109375,
+        "peak_rss_mib": 344.296875,
+        "cpu_ms_per_visit": 217.68442679999998,
+        "production_kib": 1977.2373046875,
+        "loaded_js_kib": 135.2431640625,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 478.626953125,
+        "slowdown_pct": 33.60000018310547
+      },
+      "axes": {
+        "speed": 146.91270982522954,
+        "memory": 97.2200134639972,
+        "cpu": 144.61630987914455,
+        "output": 85.64108046743246,
+        "graphics": 99.9279372866704,
+        "io": 76.64436573572502,
+        "stability": 36.80655900842393
+      }
+    },
+    {
+      "block": 8,
+      "tool": "next-js",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 97.40000009536743,
+        "repeat_load_ms": 138.10000002384186,
+        "median_rss_mib": 332.4375,
+        "peak_rss_mib": 343.234375,
+        "cpu_ms_per_visit": 214.27954999999997,
+        "production_kib": 1977.2373046875,
+        "loaded_js_kib": 135.2431640625,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 478.626953125,
+        "slowdown_pct": 0.0
+      },
+      "axes": {
+        "speed": 160.13457659247373,
+        "memory": 97.31216178775051,
+        "cpu": 145.1849106045472,
+        "output": 85.64108046743246,
+        "graphics": 99.9279372866704,
+        "io": 76.64436573572502,
+        "stability": 164.6240625180289
+      }
+    },
+    {
+      "block": 8,
+      "tool": "krate",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 115.19999992847443,
+        "repeat_load_ms": 414.89999997615814,
+        "median_rss_mib": 318.5625,
+        "peak_rss_mib": 325.34375,
+        "cpu_ms_per_visit": 195.49481339999997,
+        "production_kib": 168.0625,
+        "loaded_js_kib": 18.884765625,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 75.447265625,
+        "slowdown_pct": 0.0
+      },
+      "axes": {
+        "speed": 144.89126513969651,
+        "memory": 99.04636042331445,
+        "cpu": 148.49400657930883,
+        "output": 164.80188869777857,
+        "graphics": 99.9279372866704,
+        "io": 142.87876397610978,
+        "stability": 164.6240625180289
+      }
+    },
+    {
+      "block": 9,
+      "tool": "krate",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 115.40000009536743,
+        "repeat_load_ms": 419.89999997615814,
+        "median_rss_mib": 318.40625,
+        "peak_rss_mib": 325.25,
+        "cpu_ms_per_visit": 189.5308102,
+        "production_kib": 168.0625,
+        "loaded_js_kib": 18.884765625,
+        "frame_p95_ms": 16.799999999999272,
+        "total_transfer_kib": 75.447265625,
+        "slowdown_pct": 0.0
+      },
+      "axes": {
+        "speed": 144.7263931375672,
+        "memory": 99.06040511739161,
+        "cpu": 149.61145507744482,
+        "output": 164.80188869777857,
+        "graphics": 99.71260902905581,
+        "io": 142.87876397610978,
+        "stability": 164.6240625180289
+      }
+    },
+    {
+      "block": 9,
+      "tool": "next-js",
+      "metrics": {
+        "cold_lcp_ms": 24,
+        "interaction_p95_ms": 112.89999997615814,
+        "repeat_load_ms": 619.8999999761581,
+        "median_rss_mib": 333.28125,
+        "peak_rss_mib": 344.171875,
+        "cpu_ms_per_visit": 273.400821,
+        "production_kib": 1977.2373046875,
+        "loaded_js_kib": 135.2431640625,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 478.626953125,
+        "slowdown_pct": 1.3488657565727147
+      },
+      "axes": {
+        "speed": 138.11450661838956,
+        "memory": 97.2172594690087,
+        "cpu": 136.3968255091109,
+        "output": 85.64108046743246,
+        "graphics": 99.9279372866704,
+        "io": 76.64436573572502,
+        "stability": 133.82495596419457
+      }
+    },
+    {
+      "block": 10,
+      "tool": "next-js",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 99.10000002384186,
+        "repeat_load_ms": 620.2999999523163,
+        "median_rss_mib": 332.890625,
+        "peak_rss_mib": 344.140625,
+        "cpu_ms_per_visit": 256.1389582,
+        "production_kib": 1977.2373046875,
+        "loaded_js_kib": 135.2431640625,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 478.626953125,
+        "slowdown_pct": 0.0
+      },
+      "axes": {
+        "speed": 141.86610918420394,
+        "memory": 97.24004588700546,
+        "cpu": 138.74909737711653,
+        "output": 85.64108046743246,
+        "graphics": 99.9279372866704,
+        "io": 76.64436573572502,
+        "stability": 164.6240625180289
+      }
+    },
+    {
+      "block": 10,
+      "tool": "krate",
+      "metrics": {
+        "cold_lcp_ms": 24,
+        "interaction_p95_ms": 99.39999997615814,
+        "repeat_load_ms": 381.60000002384186,
+        "median_rss_mib": 318.484375,
+        "peak_rss_mib": 325.5625,
+        "cpu_ms_per_visit": 234.6747698,
+        "production_kib": 168.0625,
+        "loaded_js_kib": 18.884765625,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 75.447265625,
+        "slowdown_pct": 0.0
+      },
+      "axes": {
+        "speed": 145.47869046627676,
+        "memory": 99.03866242882364,
+        "cpu": 141.90569628734048,
+        "output": 164.80188869777857,
+        "graphics": 99.9279372866704,
+        "io": 142.87876397610978,
+        "stability": 164.6240625180289
+      }
+    }
+  ],
+  "power": {
+    "watts": {
+      "krate": [
+        38.317289068825914,
+        36.6657445683288,
+        23.365389015179396,
+        28.109367249422117,
+        38.13332905824296,
+        34.839391948837566
+      ],
+      "next-js": [
+        37.00452618747922,
+        35.54073251627887,
+        15.012553641417922,
+        14.532890541675448,
+        41.84509771704486,
+        27.390190636754177
+      ]
+    },
+    "method": "Median of six 10-second windows per framework, with three warm catalogue journeys per window. macOS powermetrics recorded 650 samples at a median interval of 284 ms. We aligned the sample timestamps with the test clock. Each window averages the combined CPU and GPU estimates for complete samples, weighted by duration. The ranges show the lowest and highest window averages. Background activity affects these estimates. They cover the whole Mac\u2019s CPU and GPU and carry no score.",
+    "context_watts": {
+      "before": 38.511979579680435,
+      "after": 12.236942586507544
+    }
+  }
+}
