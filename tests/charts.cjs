@@ -21,8 +21,10 @@ const {pathToFileURL}=require('node:url');
   };
   const limits=()=>p.locator('.criteria input').evaluateAll(inputs=>inputs.map(i=>i.value));
   const noMeasurements=async()=>{
-   assert.equal(await count('.bar-item,.total-score,.metric-row,.point,.measurement,.spread,.sample-tag,#sample-switch,#preview-profile'),0);
-   assert.doesNotMatch(await txt('main'),/fictional|sample data|simulated (results|scores)|out of 100|0–100/i);
+   assert.equal(await count('.total-score,.metric-row,.point,.measurement,.spread,.sample-tag,#sample-switch,#preview-profile'),0);
+   assert.ok(await p.evaluate(()=>!db.results.length&&db.tools.every(e=>entry(e)==null)));
+   assert.doesNotMatch(await txt('main'),/out of 100|0–100/i);
+   assert.doesNotMatch(await txt('#analysis,#profile'),/fictional|preview only/i);
   };
   await go('');
   const sheets=await p.evaluate(()=>Object.keys(window.KRATE_INDEX.profiles));
@@ -101,7 +103,28 @@ const {pathToFileURL}=require('node:url');
   await p.click('#theme');
   await p.setViewportSize({width:1440,height:970});
   await go('?demo=1');
-  if(empty)await noMeasurements();
+  if(empty){
+   await noMeasurements();
+   await p.click('#choose-products');
+   assert.equal(await count('.product-options :checked'),6);
+   await p.click('#clear-group');
+   assert.ok(await p.locator('#apply-group').isDisabled());
+   for(const id of ['krate','next-js','astro'])await p.check('.product-options [value="'+id+'"]');
+   await p.click('#apply-group');
+   assert.equal(await count('.bar-item'),9);
+   await p.locator('.bar-item[data-project=krate]').first().hover();
+   assert.equal(await count('.bar-item.dim'),6);
+   assert.match(await txt('#tooltip'),/Fictional preview/);
+   await p.click('[data-zoom=speed]');
+   assert.equal(await count('.ranklist a'),14);
+   assert.match(await txt('#body'),/Fictional scores/);
+   await p.click('#close');
+   await go('?products=krate,astro');
+   assert.equal(await count('.bar-item'),6);
+   await go('?demo=0');
+   assert.equal(await count('.composition'),3);
+   await go('');
+  }
   assert.equal(await p.getAttribute('html','data-theme'),'light');
   assert.equal(await count('#rows tr'),14);
   await p.click('[data-preset=balanced]');
@@ -127,6 +150,16 @@ const {pathToFileURL}=require('node:url');
    assert.equal(await count('[data-sort=stars],#order option[value="-stars"],#pick input[value=stars]'),0);
    if(empty){
     await noMeasurements();
+    assert.equal(await count('.preview-badge'),3);
+    const ids=await p.locator('.chart').evaluateAll(charts=>charts.map(c=>Array.from(c.querySelectorAll('.bar-item'),b=>b.dataset.project).sort()));
+    assert.deepEqual(ids[0],ids[1]);assert.deepEqual(ids[1],ids[2]);
+    assert.ok(await p.locator('.chart').evaluateAll(charts=>charts.every(c=>{
+      const dark=[...c.querySelectorAll('.stick[data-shade=dark]')].map(bar=>bar.dataset.motif);
+      return new Set(dark).size===dark.length;
+    })));
+    assert.equal(ids[0].length,Math.min(6,await count('#rows tr')));
+    assert.match(await txt('#subtitle'),/fictional/);
+    await p.click('#show-references');
     assert.equal(await count('.composition'),3);
     assert.equal(await count('.ring'),0);
     const expected=await p.evaluate(()=>Object.keys(weights()).length+memoryKeys().length+speedKeys().filter(k=>k!=='valid_rps').length);
@@ -145,6 +178,7 @@ const {pathToFileURL}=require('node:url');
     assert.ok(links.length>6&&links.every(Boolean));
     assert.equal(await p.locator('.weights .key b').evaluateAll(xs=>xs.reduce((s,x)=>s+parseInt(x.textContent),0)),100);
     assert.doesNotMatch(await txt('main'),/GitHub stars|developer experience|operating costs/);
+    await p.click('#show-references');
    }
    // Check the dynamic plot ceiling and visual identities independently of benchmark values.
    assert.ok(await p.evaluate(()=>scaleMax('index',[125,249])>=249&&scaleMax('speed',[0])>=100));
@@ -170,6 +204,7 @@ const {pathToFileURL}=require('node:url');
   if(empty){
    await p.locator('#project-links a').first().hover();
    assert.equal(await txt('#result-tip strong'),await p.locator('#project-links a').first().getAttribute('aria-label'));
+   await p.click('#show-references');
    await p.locator('.key a[href="#chart-output"]').focus();
    assert.match(await txt('#result-tip'),/Output size.*15%/);
    await p.click('.key a[href="#chart-output"]');
@@ -211,7 +246,7 @@ const {pathToFileURL}=require('node:url');
     return Math.min(nav.left-name.right,innerWidth-nav.right);
    });
    assert.ok(gap>=-1,'header overlap '+width);
-   assert.ok(await p.locator('.composition').evaluateAll(cards=>cards.every(c=>c.scrollWidth<=c.clientWidth+1)),'panel overflow '+width);
+   assert.ok(await p.locator('.chart').evaluateAll(cards=>cards.every(c=>c.scrollWidth<=c.clientWidth+1)),'panel overflow '+width);
    if(width<981){
     for(const i of [1,2,0]){
      await p.locator('#switcher button').nth(i).click();
