@@ -5,20 +5,22 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Explore sample charts for frameworks, JavaScript engines, runtimes and desktop toolkits. Compare project details and inspect reproducible benchmark protocols.">
   <title>Web Analysis — Frameworks and developer tools</title>
-  <link rel="icon" href="assets/index.svg?v=6">
-  <link rel="stylesheet" href="style.css?v=6">
-  <script defer src="snapshot.js?v=6"></script>
-  <script defer src="app.js?v=6"></script>
-  <script defer src="profiles.js?v=6"></script>
+  <link rel="icon" href="assets/index.svg?v=7">
+  <script src="theme.js?v=7"></script>
+  <link rel="stylesheet" href="style.css?v=7">
+  <script defer src="snapshot.js?v=7"></script>
+  <script defer src="app.js?v=7"></script>
+  <script defer src="guide.js?v=7"></script>
+  <script defer src="profiles.js?v=7"></script>
 </head>
 <body>
 <header><div class="wrap head">
-  <a class="brand" href="./"><img src="assets/index.svg?v=6" alt="" width="33" height="33">Web <span>Analysis</span></a>
+  <a class="brand" href="./"><img src="assets/index.svg?v=7" alt="" width="33" height="33">Web <span>Analysis</span></a>
   <nav aria-label="Resources">
-    <button id="method">Methodology</button>
-    <button id="dictionary">Metrics</button>
-    <a class="tools" aria-label="Benchmark tools" href="https://github.com/lksslbh/index/tree/main/tools"><i data-icon="code"></i> Benchmark tools</a>
-    <a class="git" href="https://github.com/lksslbh/index" aria-label="GitHub repository"><i data-icon="github"></i></a>
+    <a id="method" href="?page=methodology">Methodology</a>
+    <a id="dictionary" href="?page=metrics">Metrics</a>
+    <a class="tools" aria-label="Benchmark tools on GitHub" href="https://github.com/lksslbh/index/tree/benchmarking-tools/tools"><i data-icon="github"></i><span>Benchmark tools</span></a>
+    <button id="theme" aria-label="Change theme"></button>
   </nav>
 </div></header>
 <main class="wrap">
@@ -58,12 +60,12 @@
     </div>
   </section>
   <section id="analysis" aria-labelledby="detail-heading">
-    <div id="context"><h2 id="detail-heading">Detailed analysis</h2><span id="legend"></span><button id="workload">View protocol <i data-icon="arrow"></i></button></div>
+    <div id="context"><h2 id="detail-heading">Detailed analysis</h2><span id="legend"></span><a id="workload">View protocol <i data-icon="arrow"></i></a></div>
     <div id="views" role="tablist" aria-label="Analysis view">
       <button type="button" id="view-charts" role="tab" aria-controls="details-panel" aria-selected="true"><i data-icon="bars"></i>Charts</button>
       <button type="button" id="view-table" role="tab" aria-controls="table-panel" aria-selected="false"><i data-icon="table"></i>Table</button>
     </div>
-    <div id="details-panel" role="tabpanel" aria-labelledby="view-charts"></div>
+    <div id="details-panel" role="tabpanel" aria-labelledby="view-charts"><div class="chart-grid"></div></div>
     <div id="table-panel" role="tabpanel" aria-labelledby="view-table" hidden>
   <section class="bar" aria-label="Table controls">
     <label class="search"><i data-icon="search"></i><input id="q" type="search" autocomplete="off" placeholder="Search tools or repositories" aria-label="Search tools or repositories"><kbd>/</kbd></label>

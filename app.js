@@ -52,15 +52,29 @@ const axisIcons = {
 };
 Object.assign(glyphs,axisIcons,{enlarge:'M14 4h6v6m0-6-7 7m-3 9H4v-6m0 6 7-7',info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v5M12 8v.1'});
 const palette = ['#386ed4','#f58138','#845dc8','#1eaaa2','#d65472','#5689ad','#deaa28','#5b9b4f','#5583ef','#b666a2','#488179','#50629d','#ca6e4d','#785799','#1696c5','#3e7d5d','#97576c','#68768a','#a18b4d'];
-const brandColors = {
-  krate:'#f77b29','next-js':'#333942',astro:'#8261d4',nuxt:'#13ad79',sveltekit:'#f3532c',remix:'#596d8c',
-  'react-router':'#df5367',solidstart:'#397bc5','vite-react':'#659bf2',angular:'#cb4382','qwik-city':'#20a6bd',
-  'tanstack-start':'#ddb12c',gatsby:'#9f62b5',fresh:'#83ad46',opon:'#8861d4',v8:'#397ae2',javascriptcore:'#11a5b1',
-  spidermonkey:'#ea6644',quickjs:'#536882','quickjs-ng':'#dfad23',hermes:'#3c90c8',boa:'#d15f97',jerryscript:'#25966a',
-  'node-js':'#519841',bun:'#e09047',deno:'#354152','krate-native-cpu':'#f77b29','krate-native-gpui':'#3677ca',
-  'krate-webview':'#b76b4f',electron:'#28a6ae',tauri:'#d8aa25',flutter:'#4999dd',qt:'#65af46'
-};
-const paint = e => brandColors[e.id] || palette[db.tools.indexOf(e)%palette.length];
+// Reserve distinct icon colours first. For near collisions choose the most distant free swatch.
+const colorMaps=new Map();
+function paint(e){
+  if(!colorMaps.has(sheet)){
+    const used=new Map(),pending=[];
+    const rgb=h=>h.slice(1).match(/../g).map(s=>parseInt(s,16));
+    const separation=hex=>Math.min(Infinity,...[...used.values()].map(color=>{
+      const other=rgb(color);
+      return Math.hypot(...rgb(hex).map((v,i)=>v-other[i]));
+    }));
+    for(const t of members(sheet)){
+      const hex=db.colors[t.icon];
+      if(hex&&separation(hex)>=56)used.set(t.id,hex);
+      else pending.push(t);
+    }
+    for(const t of pending){
+      const choices=palette.concat(['#927963','#827da9','#49afcc','#e18ac5','#859632','#1a6772','#d03565','#7148bc']);
+      used.set(t.id,choices.sort((a,b)=>separation(b)-separation(a))[0]);
+    }
+    colorMaps.set(sheet,used);
+  }
+  return colorMaps.get(sheet).get(e.id);
+}
 const compact = { 'krate-native-cpu':'Krate CPU','krate-native-gpui':'Krate GPUI','krate-webview':'Krate WebView',
   'react-native-windows':'RN Windows',javascriptcore:'JSC',spidermonkey:'SpiderMonkey','tanstack-start':'TanStack Start',
   'go-net-http':'Go HTTP','react-router':'React Router' };
@@ -86,10 +100,19 @@ function sample(e){
       });
     }
     // Supplementary examples stay independent of the weighted test scores.
-    const review=Object.fromEntries(Object.keys(reviewFields).map(field=>[field,Math.min(2,seed(field+key)%4)]));
+    const maintenance={};
+    const chance=55+seed('maintenance/'+key)%42;
+    for(const family of Object.keys(tasks)){
+      for(let i=1;i<=6;i++){
+        const id=family+'-'+i;
+        const result=Object.fromEntries(gates.map(g=>[g,true]));
+        if(seed(id+key)%100>=chance)result[gates[seed(key+id)%gates.length]]=false;
+        maintenance[id]=result;
+      }
+    }
     const peak=metrics.peak_rss_mib??(180+seed(key+'peak')%540);
     const memory={peak_rss_mib:peak,median_rss_mib:peak*(45+seed(key+'median')%46)/100};
-    sampleRows.set(key,{axes:example,index:total,failed:[],metrics,review,memory});
+    sampleRows.set(key,{axes:example,index:total,failed:[],metrics,maintenance,memory});
   }
   return sampleRows.get(key);
 }
@@ -98,11 +121,14 @@ const scoreLabel = v => Number.isInteger(v) ? String(v) : v.toFixed(1);
 const rankAxis = k => members(sheet).filter(e=>entry(e)?.index!=null&&axisValue(e,k)!=null)
   .sort((a,b)=>(higher(k)?1:-1)*(axisValue(b,k)-axisValue(a,k)) || a.name.localeCompare(b.name));
 const sampleTag = () => isPreview()?'<span class="sample-tag">Sample</span>':'';
-const reviewFields={naming:'Naming and units',structure:'Module structure',duplication:'Avoiding duplication',interfaces:'Interface contracts',validation:'Input validation',errors:'Error handling',cleanup:'Resource cleanup',dependencies:'Dependencies',tests:'Regression tests',reproduction:'Build reproducibility'};
+const tasks={extend:'Add a feature',repair:'Fix a defect',upgrade:'Upgrade a dependency',refactor:'Refactor a module'};
+const gates=['acceptance','regressions','detects_fault','rebuild'];
+const passed=row=>gates.every(g=>row[g]===true);
+const passedCount=r=>Object.values(r.maintenance).filter(passed).length;
 const scoreNames={capability:'Overall score',functionality:'Test pass rate',speed:'Speed score',efficiency:'Resource score',quality:'Code quality'};
 const formula='Overall score = 40% test pass rate + 30% speed score + 30% resource score';
 const metricLabel=k=>scoreNames[k]||metricNames[k][0];
-const unit=k=>k==='functionality'?'%':scoreNames[k]?'/ 100':metricNames[k][1];
+const unit=k=>k==='functionality'||k==='quality'?'%':scoreNames[k]?'/ 100':metricNames[k][1];
 const higher=k=>!!scoreNames[k]||k==='valid_rps';
 const direction=k=>higher(k)?'Higher is better':'Lower is better';
 const speedKeys=()=>db.profiles[sheet].metrics.speed.map(m=>m.name);
@@ -111,7 +137,7 @@ const metricKeys=()=>[...new Set([...speedKeys(),...memoryKeys(),...db.profiles[
 function axisValue(e,k){
   const r=entry(e);
   if(!r)return null;
-  if(k==='quality')return r.review?Object.values(r.review).reduce((sum,n)=>sum+n,0)*5:null;
+  if(k==='quality')return r.maintenance?100*passedCount(r)/24:null;
   if(k==='capability')return r.index;
   return r.axes[k]??r.metrics[k]??r.memory?.[k]??null;
 }
@@ -190,10 +216,10 @@ function fullChart(k){
     '<div class="ranklist">'+list.map(e=>{
       const v=axisValue(e,k);
       return '<a href="'+profileURL(e)+'" data-inspect="'+e.id+'">'+logo(e)+'<span>'+esc(e.name)+'</span><span class="rail"><i style="width:'+100*v/max+'%;background:'+paint(e)+'"></i></span><b>'+formatted(k,v)+'</b></a>';
-    }).join('')+'</div>'+(k==='quality'?reviewInfo:k==='capability'?'<p>'+formula+'</p>':'')+(!list.length?'<p>No published values.</p>':''));
+    }).join('')+'</div>'+(k==='quality'?maintenanceInfo:k==='capability'?'<p>'+formula+'</p>':'')+(!list.length?'<p>No published values.</p>':''));
 }
 function highlight(btn){
-  if(tool)return;
+  if(tool||isGuide)return;
   const tooltip=$('tooltip');
   for(const panel of $('charts').children){
     const bars=[...panel.querySelectorAll('.bar-item')];
@@ -204,6 +230,7 @@ function highlight(btn){
   const e=db.tools.find(t=>t.id===btn.dataset.project);
   tooltip.innerHTML='<strong>'+esc(e.name)+'</strong>'+sampleTag()+
     headline.map(k=>'<div class="'+(btn.dataset.axis===k?'emphasis':'')+'"><span>'+metricLabel(k)+'</span><b>'+withUnit(k,axisValue(e,k))+'</b></div>').join('');
+  tooltip.innerHTML+='<p>'+esc(resultSummary(e,btn.dataset.axis))+'</p>';
   tooltip.hidden=false;
   const box=btn.querySelector('.stick').getBoundingClientRect();
   tooltip.style.left=Math.max(8,Math.min(innerWidth-tooltip.offsetWidth-8,box.x+box.width/2-tooltip.offsetWidth/2))+'px';
@@ -220,12 +247,12 @@ const metricNames = {
   idle_tree_mib:['Idle process tree','MiB'], installed_mib:['Installed size','MiB'], input_p95_ms:['Key to paint · p95','ms']
 };
 const fmtMetric=(name,v)=>v.toLocaleString('en',{maximumFractionDigits:name==='cpu_ms_per_response'?3:1});
-function detailCard(title,summary,rows,more=''){
-  return '<section class="metric-card"><div class="metric-head"><h3>'+esc(title)+'</h3>'+sampleTag()+'</div><p>'+esc(summary)+'</p>'+more+
+function detailCard(k,title,summary,rows,more=''){
+  return '<section class="metric-card"><div class="metric-head"><h3>'+esc(title)+'</h3>'+sampleTag()+'</div><p>'+esc(summary)+'</p><p class="caption">'+esc(explain[k])+'</p>'+more+
     '<div class="metric-list">'+rows.join('')+'</div></section>';
 }
-function metricRow(e,bars,value,description){
-  return '<a href="'+profileURL(e)+'" class="metric-row" data-inspect="'+e.id+'" aria-label="'+esc(e.name+' · '+description)+'">'+
+function metricRow(e,k,bars,value,description){
+  return '<a href="'+profileURL(e)+'" class="metric-row"'+resultAttrs(e,k)+' data-inspect="'+e.id+'" aria-label="'+esc(e.name+' · '+description)+'">'+
     '<span class="metric-name">'+logo(e)+esc(e.name)+'</span><span class="track">'+bars+'</span><b>'+value+'</b></a>';
 }
 function metricBar(color,width){
@@ -240,24 +267,24 @@ function detailedCharts(){
   const scores=entries.map(e=>{
     const r=entry(e);
     const bars=axes.map((k,i)=>metricBar(pieces[i],r.axes[k]*db.weights[k]/100)).join('');
-    return metricRow(e,bars,scoreLabel(r.index),'Overall score '+scoreLabel(r.index)+' out of 100');
+    return metricRow(e,'capability',bars,scoreLabel(r.index),'Overall score '+scoreLabel(r.index)+' out of 100');
   });
   const functionality=rankAxis('functionality').map(e=>{
     const v=entry(e).axes.functionality;
-    return metricRow(e,metricBar(paint(e),v),scoreLabel(v),'Test pass rate '+scoreLabel(v)+' out of 100');
+    return metricRow(e,'functionality',metricBar(paint(e),v),scoreLabel(v),'Test pass rate '+scoreLabel(v)+' out of 100');
   });
   const cards=[
-    detailCard('Overall score breakdown','Weighted contribution to the final score · out of 100',scores,key),
-    detailCard('Test pass rate',summaries[sheet][0]+' · % · Higher is better',functionality)
+    detailCard('capability','Overall score breakdown','Weighted contribution to the final score · out of 100',scores,key),
+    detailCard('functionality','Test pass rate',summaries[sheet][0]+' · % · Higher is better',functionality)
   ];
   for(const k of ['quality',...metricKeys()]){
     const sorted=rankAxis(k);
     if(!sorted.length)continue;
     const scale=scaleMax(k,sorted.map(t=>axisValue(t,k)));
-    const rows=sorted.map(e=>metricRow(e,metricBar(paint(e),100*axisValue(e,k)/scale),formatted(k,axisValue(e,k)),metricLabel(k)+' '+withUnit(k,axisValue(e,k))));
-    cards.push(detailCard(metricLabel(k),unit(k)+' · '+direction(k)+' · '+(isPreview()?'illustrative values':k==='quality'?'source review':'median across blocks'),rows));
+    const rows=sorted.map(e=>metricRow(e,k,metricBar(paint(e),100*axisValue(e,k)/scale),formatted(k,axisValue(e,k)),metricLabel(k)+' '+withUnit(k,axisValue(e,k))));
+    cards.push(detailCard(k,metricLabel(k),unit(k)+' · '+direction(k)+' · '+(isPreview()?'illustrative values':k==='quality'?'maintenance trials':'median across blocks'),rows));
   }
-  return peerCharts(entries)+cards.join('');
+  return limits()+peerCharts(entries)+cards.join('');
 }
 let preferredView=params.get('view')==='table'?'table':'charts';
 function renderView(){
@@ -269,7 +296,10 @@ function renderView(){
   $('views').hidden=!available;
   $('details-panel').hidden=table;
   $('table-panel').hidden=!table;
-  $('details-panel').innerHTML=table?'':detailedCharts();
+  const grid=$('details-panel').querySelector('.chart-grid');
+  grid.innerHTML=table?'':detailedCharts();
+  if(!table)improveCharts(grid);
+  else trackSection=()=>{};
   $('view-table').setAttribute('aria-selected',String(table));
   $('view-charts').setAttribute('aria-selected',String(!table));
   $('view-table').tabIndex=table?0:-1;
@@ -351,11 +381,11 @@ function setSheet(key,first=false){
   $('sample-control').hidden=!PREVIEW_ENABLED || !!cohort || key==='all';
   $('sample-switch').checked=showPreview;
   $('subtitle').textContent=key==='all'?'Browse '+db.tools.length+' tools across six workloads. Select up to four to compare.':
-    isPreview()?'Fictional scores and measurements. No benchmarks or code reviews run.':
+    isPreview()?'Fictional scores and measurements. No benchmarks or maintenance tests run.':
     cohort?cohort.environment:'No measured results yet. Browse repository details or explore the test protocol.';
   document.querySelector('.news').hidden=key==='all';
   $('legend').textContent='Project details';
-  $('workload').onclick=method;
+  $('workload').href=guideLink('methodology',key);
   document.querySelector('.tablebox').scrollTo(0,0);
   markChart(0);$('charts').scrollLeft=0;
   $('foot').textContent='GitHub metadata · '+date;
@@ -365,6 +395,7 @@ function updateURL(){
   const url=new URL(location.href);
   url.search='';
   if(preferredView==='table')url.searchParams.set('view','table');
+  if(url.hash.startsWith('#chart-')&&preferredView==='table')url.hash='analysis';
   if(sheet!=='web') url.searchParams.set('sheet',sheet);
   if(!showPreview) url.searchParams.set('demo','0');
   if($('q').value) url.searchParams.set('q',$('q').value);
@@ -392,7 +423,7 @@ function render(){
   $('heads').innerHTML='<tr><th class="select"><span class="sr">Compare</span></th>'+columns.map(k=>
     '<th scope="col" aria-sort="'+(sort===k?(desc?'descending':'ascending'):'none')+'"><button data-sort="'+k+'">'+esc(options[k])+(k==='index'?sampleTag():'')+icon(k===sort?(desc?'desc':'asc'):'sort')+'</button></th>').join('')+'<th></th></tr>';
   $('rows').innerHTML=visible.map(e=>'<tr data-id="'+e.id+'"><td class="select"><input type="checkbox" value="'+e.id+'" aria-label="Compare '+esc(e.name)+'"></td>'+
-    columns.map(k=>'<td>'+display(e,k)+'</td>').join('')+'<td><a href="'+profileURL(e)+'" class="expand" data-open="'+e.id+'" aria-label="View '+esc(e.name)+'">'+icon('right')+'</a></td></tr>').join('');
+    columns.map(k=>'<td'+(k==='index'||k.startsWith('metric:')||k.startsWith('axis:')?resultAttrs(e,k==='index'?'capability':k.split(':')[1]):'')+'>'+display(e,k)+'</td>').join('')+'<td><a href="'+profileURL(e)+'" class="expand" data-open="'+e.id+'" aria-label="View '+esc(e.name)+'">'+icon('right')+'</a></td></tr>').join('');
   $('empty').hidden=visible.length>0;
   $('counter').textContent=visible.length+' of '+members(sheet).length+' tools';
   renderCharts();updateSelection();updateURL();
@@ -414,27 +445,6 @@ function modal(title,html){
 function breakdown(items){
   return '<dl>'+items.map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>';
 }
-const reviewInfo='<h3>Code quality</h3><p>Review the submitted workload code across ten checks. Each earns 0 for failing, 1 for partial or 2 for complete. Multiply the sum by 5 for a score out of 100. This separate review does not affect the overall score.</p><p>'+Object.values(reviewFields).join(' · ')+'</p>';
-function method(){
-  const keys=sheet==='all'?Object.keys(db.profiles):[sheet];
-  modal('Methodology',(isPreview()?'<p><strong>Sample mode</strong> · All example scores are fictional and generated locally for the layout preview.</p>':'')+'<p>Each sheet defines a separate task. Tools are candidates until their implementation and test environment have been reviewed. A dash means no value is available.</p>'+
-    reviewInfo+'<h3>Speed and memory</h3><p>Select a workload phase to see its timing in milliseconds or server throughput in requests per second. P95 is the time at or below which 95% of observations finished. Memory shows resident memory in MiB. Median and peak summarize typical and maximum sampled usage during active work. Idle is measured separately. The group median compares tools.</p><h3>How the overall score is calculated</h3><p><strong>'+formula+'</strong></p><p>For example, 90 for tests, 80 for speed and 70 for resource use add up to 36 + 24 + 21 = 81 points out of 100.</p><h4>Weights · experimental '+db.version+'</h4><div class="weights">'+Object.entries(db.weights).map(([k,w])=>'<div><span>'+scoreNames[k]+'</span><meter max="40" value="'+w+'"></meter><b>'+w+'%</b></div>').join('')+'</div>'+
-    '<p>All required checks must pass. The test pass rate averages quality, reliability and usability or compatibility checks equally. Speed and resource scores each average two normalized measurements. Resource use can include data transfer, output size, CPU or memory depending on the workload. For each one, the worst anchor scores 0, the best scores 100 and values between them score proportionally. Scores stop at 0 and 100. The final score is averaged over matched blocks. Repository stars, age and language do not affect scores.</p>'+
-    '<p>Only compare results within the same workload, hardware, software and measurement conditions. Inspect paired differences and missing coverage before drawing conclusions.</p>'+
-    keys.map(k=>{const p=db.profiles[k];return '<details '+(keys.length===1?'open':'')+'><summary>'+esc(p.title)+'</summary><p>'+esc(p.protocol)+'</p><h4>Required checks</h4><p>'+p.required.map(x=>nice(x.replaceAll('-',' '))).join(' · ')+'</p><h4>Raw measurements</h4><p>'+Object.values(p.metrics).flat().map(m=>metricNames[m.name][0]+' ('+metricNames[m.name][1]+') · best '+m.best+', worst '+m.worst).join('<br>')+'</p></details>'}).join('')+
-    '<p>This personal index is maintained by Lukas (@lksslbh), a contributor to Krate. Krate is included in the comparisons. The weights and scoring anchors are provisional.</p><a class="text" href="https://github.com/lksslbh/index/blob/main/tools/references/methodology.md">Full methodology '+icon('external')+'</a>');
-}
-function dictionary(){
-  const fields=Object.entries(db.catalog).flatMap(([group,c])=>Object.entries(c.fields).map(([key,[unit,def]])=>({group,key:nice(key),unit,def,tracks:c.tracks})));
-  modal('Metric glossary','<p>Browse the measurement catalogue. Only the checks and metrics in a sheet’s protocol contribute to the index.</p><label class="search"><i>'+icon('search')+'</i><input id="lookup" type="search" aria-label="Search metrics" placeholder="Search names, groups or definitions"></label><label class="limit"><input id="limit" type="checkbox" '+(sheet==='all'?'disabled':'checked')+'> Only metrics for '+sheets[sheet]+'</label><p id="total"></p><div id="definitions"></div>');
-  function redraw(){
-    const query=$('lookup').value.toLowerCase().trim();
-    const found=fields.filter(f=>(!$('limit').checked||f.tracks.includes('*')||f.tracks.includes(sheet))&&[f.group,f.key,f.unit,f.def].join(' ').toLowerCase().includes(query));
-    $('total').textContent=found.length+' of '+fields.length+' fields';
-    $('definitions').innerHTML=found.map(f=>'<article><small>'+esc(f.group)+'</small><h4>'+esc(f.key)+' <em>'+esc(f.unit)+'</em></h4><p>'+esc(f.def)+'</p></article>').join('');
-  }
-  $('lookup').oninput=$('limit').onchange=redraw;redraw();$('lookup').focus();
-}
 function compare(){
   const group=[...chosen].map(id=>db.tools.find(e=>e.id===id));
   const keys=Object.keys(options).slice(1);
@@ -454,7 +464,7 @@ function download(){
 $('sheets').onclick=e=>{const btn=e.target.closest('[data-sheet]');if(btn){setSheet(btn.dataset.sheet);$('sheets').querySelector('[aria-current]').focus({preventScroll:true})}};
 $('heads').onclick=e=>{const k=e.target.closest('[data-sort]')?.dataset.sort;if(k){desc=k===sort?!desc:(['stars','created','index'].includes(k)||k.startsWith('axis:')||(k.startsWith('metric:')&&higher(k.slice(7))));sort=k;render();$('heads').querySelector('[data-sort="'+k+'"]').focus({preventScroll:true})}};
 $('rows').onchange=e=>{const t=e.target;if(t.checked) chosen.add(t.value);else chosen.delete(t.value);updateSelection()};
-$('method').onclick=method;
+
 $('sample-switch').onchange=()=>{
   const q=$('q').value, lang=$('filter').value, selected=new Set(chosen);
   showPreview=$('sample-switch').checked;setSheet(sheet);
@@ -472,7 +482,7 @@ $('charts').onfocusin=e=>highlight(e.target.closest('.bar-item'));
 $('charts').onfocusout=()=>highlight(null);
 window.addEventListener('scroll',()=>highlight(null),{passive:true});
 window.addEventListener('resize',()=>highlight(null));
-$('dictionary').onclick=dictionary;
+
 $('close').onclick=()=>dialog.close();
 dialog.onclose=()=>{if(!dialog.open) $('body').replaceChildren()};
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
@@ -492,14 +502,14 @@ $('pick').onchange=e=>{
   else columns=columns.filter(v=>v!==k);
   render();
 };
-document.addEventListener('click',e=>{if(!tool&&!e.target.closest('.columns'))picker(false)});
+document.addEventListener('click',e=>{if(!tool&&!isGuide&&!e.target.closest('.columns'))picker(false)});
 document.addEventListener('keydown',e=>{
-  if(dialog.open||tool)return;
+  if(dialog.open||tool||isGuide)return;
   if(e.key==='Escape') picker(false);
   if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!['INPUT','SELECT'].includes(e.target.tagName)){e.preventDefault();pickView('table');$('q').focus()}
 });
 
 function startDirectory(){
   setSheet(sheet,true);
-  if(location.hash==='#analysis')$('analysis').scrollIntoView();
+  if(location.hash)$(location.hash.slice(1))?.scrollIntoView();
 }

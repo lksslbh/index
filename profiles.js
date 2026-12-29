@@ -27,17 +27,25 @@ function rank(values,v,higher=true){
 function scoreStrip(e,group){
   return '<div class="score-strip">'+summaryKeys().map((k,i)=>{
     const value=axisValue(e,k),values=group.map(t=>axisValue(t,k)).filter(n=>n!=null);
-    return '<div><h3>'+icon(['capability','code','speed','memory'][i])+metricLabel(k)+'</h3>'+
+    return '<div tabindex="0"'+resultAttrs(e,k)+'><h3>'+icon(['capability','code','speed','memory'][i])+metricLabel(k)+'</h3>'+
       '<strong>'+formatted(k,value)+'</strong><span> '+unit(k)+'</span>'+
       '<p>'+(value==null?'Unreported':'Rank <b>'+rank(values,value,higher(k))+'</b> of '+values.length)+' · Median '+formatted(k,median(values))+'</p></div>';
   }).join('')+'</div>';
 }
 function codeReview(e){
   const r=entry(e);
-  if(!r?.review||r.failed.length)return '';
-  return '<details class="protocol"><summary>Code quality · '+axisValue(e,'quality')+' / 100 '+sampleTag()+'</summary>'+
-    '<p>Each check on the workload implementation earns 0, 1 or 2 points. The sum multiplied by 5 gives the code quality score. '+(isPreview()?'These marks are fictional. No source review has been performed.':'See the linked evidence for review notes.')+'</p>'+
-    breakdown(Object.entries(reviewFields).map(([key,label])=>[label,r.review[key]+' / 2']))+'</details>';
+  if(!r?.maintenance||r.failed.length)return '';
+  const rows=Object.entries(r.maintenance);
+  const detail=Object.entries(tasks).map(([key,title])=>{
+    const cases=rows.filter(([id])=>id.startsWith(key+'-')).sort(([a],[b])=>a.localeCompare(b));
+    return '<section><h4>'+title+' · '+cases.filter(([,v])=>passed(v)).length+' of 6</h4>'+cases.map(([id,v])=>{
+      const reason=gates.filter(g=>!v[g]).map(g=>({acceptance:'task incomplete',regressions:'regression',detects_fault:'missed defect',rebuild:'rebuild failed'})[g]).join(', ');
+      const tag=reason?'Failed · '+reason:'Passed';
+      return '<div>'+variants[key][Number(id.split('-')[1])-1]+'<span>'+(isPreview()?tag:'<a href="'+esc(cohort.evidence)+'#'+esc(v.evidence)+'">'+tag+icon('external')+'</a>')+'</span></div>';
+    }).join('')+'</section>';
+  }).join('');
+  return '<details class="protocol"><summary>Code quality · '+passedCount(r)+' of 24 maintenance tasks passed '+sampleTag()+'</summary>'+
+    '<p>Each change must meet its acceptance criteria, keep existing tests green, catch a seeded fault and rebuild cleanly. '+(isPreview()?'These outcomes are simulated.':'Follow any result to the evidence.')+'</p><div class="task-list">'+detail+'</div><a class="text" href="?page=methodology#maintenance">Read the maintenance protocol '+icon('arrow')+'</a></details>';
 }
 function projectSummary(e){
   const facts=[['Stack',esc(e.stack)],['Repo language',display(e,'language')],['License',display(e,'license')],['Created',e.created],['GitHub stars',display(e,'stars')]];
@@ -52,14 +60,14 @@ function projectSummary(e){
 function profileResults(e){
   const r=entry(e),group=rankAxis('capability');
   const demo=PREVIEW_ENABLED&&!cohort?'<label class="toggle"><input id="preview-profile" role="switch" type="checkbox" '+(isPreview()?'checked':'')+'>Sample data</label>':'';
-  const status=isPreview()?'Fictional scores and measurements. No benchmarks or code reviews run.':
+  const status=isPreview()?'Fictional scores and measurements. No benchmarks or maintenance tests run.':
     cohort?esc(cohort.environment)+(r?' · '+esc(r.version):'')+' · <a href="'+esc(cohort.evidence)+'">Evidence '+icon('external')+'</a>':'No measured results yet.';
   let html='<div class="profile-status"><span>'+status+'</span>'+demo+'</div>';
   if(!r)return html+'<p class="no-score">No results published for '+esc(e.name)+' in this workload.</p>';
   if(r.failed.length)return html+'<p class="no-score">Ineligible · '+esc(r.failed.join(', '))+'</p>'+
     breakdown(Object.entries({...r.axes,...r.metrics}).map(([k,v])=>[metricLabel(k),withUnit(k,v)]));
-  return html+scoreStrip(e,group)+'<div class="profile-grid">'+peerCharts(group,e)+
-    measurements(group,e)+standings(e,'capability')+'</div>';
+  return html+scoreStrip(e,group)+'<div class="profile-analysis"><div class="profile-grid">'+peerCharts(group,e)+
+    measurements(group,e)+standings(e,'capability')+'</div></div>';
 }
 function renderProfile(e){
   if(!e.tabs.includes(sheet))sheet=e.tabs[0];
@@ -69,11 +77,11 @@ function renderProfile(e){
   main.id='profile';
   main.innerHTML=projectSummary(e)+profileResults(e)+codeReview(e)+
     '<details class="protocol"><summary>Scoring and test protocol</summary><strong>'+formula+'</strong>'+
-    '<p>'+esc(db.profiles[sheet].protocol)+'</p><button class="text" id="rules">Full methodology '+icon('arrow')+'</button></details>'+
+    '<p>'+esc(db.profiles[sheet].protocol)+'</p><a class="text" href="?page=methodology#'+sheet+'">Full methodology '+icon('arrow')+'</a></details>'+
     '<p class="metadata">GitHub metadata as of '+date+'. Language, stars and license apply to the entire repository.</p>';
   main.append(footer);
   $('jump').onchange=event=>location.assign(event.target.value);
-  $('rules').onclick=method;
+  if(main.querySelector('.profile-grid'))improveCharts(main.querySelector('.profile-grid'));
   if($('preview-profile'))$('preview-profile').onchange=event=>location.assign(profileURL(e,sheet,event.target.checked).replaceAll('&amp;','&'));
 }
 
@@ -98,7 +106,7 @@ function scatter(group,focus,pairIndex){
   const points=group.map(t=>{
     const a=axisValue(t,x),b=axisValue(t,y),left=sx.pos(a);
     const info=esc(t.name)+' · '+metricLabel(x)+' '+withUnit(x,a)+' · '+metricLabel(y)+' '+withUnit(y,b);
-    return '<a class="point'+(t===focus?' target':'')+'" href="'+profileURL(t)+'" aria-label="'+info+
+    return '<a'+resultAttrs(t,x)+' data-second="'+y+'" class="point'+(t===focus?' target':'')+'" href="'+profileURL(t)+'" aria-label="'+info+
       '" style="left:'+left+'%;bottom:'+sy.pos(b)+'%;--color:'+paint(t)+'">'+logo(t)+
       '<span class="point-tip" style="--shift:'+(left>65?'-90%':left<35?'-10%':'-50%')+'">'+info+'</span></a>';
   }).join('');
@@ -116,7 +124,7 @@ function spread(group,focus){
       '<div class="strip">'+values.map((n,i)=>{
         const pct=100*n/max;
         const label=esc(rows[i].name)+' · '+withUnit(k,n);
-        return '<a href="'+profileURL(rows[i])+'" aria-label="'+metricLabel(k)+' · '+label+'" style="left:'+pct+'%;--color:'+paint(rows[i])+'"><span class="point-tip" style="--shift:'+(pct>65?'-90%':pct<35?'-10%':'-50%')+'">'+label+'</span></a>';
+        return '<a'+resultAttrs(rows[i],k)+' href="'+profileURL(rows[i])+'" aria-label="'+metricLabel(k)+' · '+label+'" style="left:'+pct+'%;--color:'+paint(rows[i])+'"><span class="point-tip" style="--shift:'+(pct>65?'-90%':pct<35?'-10%':'-50%')+'">'+label+'</span></a>';
       }).join('')+'<em style="left:'+100*mid/max+'%"></em>'+(v!=null?'<b style="left:'+100*v/max+'%"></b>':'')+'</div>'+
       '<div class="ticks"><span>0</span><span>'+withUnit(k,max)+'</span></div></div>';
   }).join('');
@@ -136,7 +144,7 @@ function measurements(group,e){
     if(v==null)return '';
     const values=group.map(t=>axisValue(t,k)).filter(n=>n!=null),mid=median(values);
     const position=n=>100*n/Math.max(.001,...values);
-    return '<div class="measurement"><div><strong>'+metricLabel(k)+'</strong><b>'+withUnit(k,v)+'</b></div>'+
+    return '<div class="measurement" tabindex="0"'+resultAttrs(e,k)+'><div><strong>'+metricLabel(k)+'</strong><b>'+withUnit(k,v)+'</b></div>'+
       '<div class="difference" aria-hidden="true"><i style="left:'+position(Math.min(v,mid))+'%;width:'+position(Math.abs(v-mid))+'%"></i>'+
       '<em style="left:'+position(mid)+'%"></em><b style="left:'+position(v)+'%"></b></div>'+
       '<div>Rank '+rank(values,v,higher(k))+' of '+values.length+' · '+direction(k)+'<span>Median '+withUnit(k,mid)+'</span></div></div>';
@@ -151,7 +159,7 @@ function standings(e,k){
     '<select id="rank-by" aria-label="Rank tools by">'+options.map(key=>'<option value="'+key+'" '+(k===key?'selected':'')+'>'+metricLabel(key)+' ('+unit(key)+')</option>').join('')+'</select>'+
     '<span class="rank-order">'+direction(k)+'</span>'+
     '<div class="standings-list" tabindex="0" role="region" aria-label="All '+metricLabel(k)+' rankings">'+
-    sorted.map((t,i)=>'<a href="'+profileURL(t)+'" '+(t===e?'aria-current="page"':'')+'><small>'+rank(values,values[i],higher(k))+'</small>'+logo(t)+
+    sorted.map((t,i)=>'<a'+resultAttrs(t,k)+' href="'+profileURL(t)+'" '+(t===e?'aria-current="page"':'')+'><small>'+rank(values,values[i],higher(k))+'</small>'+logo(t)+
       '<span>'+esc(t.name)+'</span><i style="--color:'+paint(t)+';--value:'+100*values[i]/max+'%"></i><b>'+formatted(k,values[i])+'</b></a>').join('')+'</div></section>';
 }
 function revealActive(){
@@ -162,11 +170,14 @@ document.addEventListener('change',event=>{
   if(event.target.id==='pair')$('scatter-area').innerHTML=scatter(rankAxis('capability'),tool,Number(event.target.value));
   if(event.target.id==='rank-by'){
     $('standings').outerHTML=standings(tool,event.target.value);
+    $('standings').querySelector('.peer-head').insertAdjacentHTML('afterend','<p class="caption">Identical readings share a rank. Only eligible tools with results are listed.</p>');
+    buildContents(document.querySelector('.profile-grid'),'section');
     $('rank-by').focus({preventScroll:true});
     revealActive();
   }
 });
-if(tool){
+if(isGuide)renderGuide();
+else if(tool){
   renderProfile(tool);
   revealActive();
 }else startDirectory();
