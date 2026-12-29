@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "weights": {
     "quality": 30,
     "reliability": 20,
@@ -387,67 +387,6 @@
             "name": "input_p95_ms",
             "best": 16,
             "worst": 150
-          }
-        ]
-      }
-    },
-    "agent": {
-      "title": "Agent-assisted development",
-      "candidates": [
-        "Krate",
-        "Next.js or other matched starter apps with the same agent",
-        "or comparable agents on one framework"
-      ],
-      "protocol": "Use an isolated project and one held-out, equally specified implementation task per block. Lock prompts, context, model, allowed tools and retry, time and spend budgets. Use identical independent behavioural graders. Require a usable artifact and retain all attempts. Record seconds to first verified build and to final submission, total billed cost in USD and total tool calls including failed attempts. Compare under one price schedule and one tool-count definition. If billing or boundaries differ, provide a raw report only. Assess task success and interventions across all attempts.",
-      "required": [
-        "builds",
-        "scope-respected",
-        "no-test-tampering",
-        "core-task-complete"
-      ],
-      "checks": {
-        "quality": [
-          "secondary-requirements",
-          "edge-cases",
-          "data-integrity",
-          "responsive"
-        ],
-        "reliability": [
-          "rebuilds",
-          "repeat-action",
-          "existing-tests",
-          "clean-install"
-        ],
-        "usability": [
-          "accessible",
-          "maintainable",
-          "idiomatic",
-          "unaided"
-        ]
-      },
-      "metrics": {
-        "efficiency": [
-          {
-            "name": "billed_usd",
-            "best": 0.01,
-            "worst": 5
-          },
-          {
-            "name": "tool_calls",
-            "best": 3,
-            "worst": 50
-          }
-        ],
-        "speed": [
-          {
-            "name": "first_build_s",
-            "best": 15,
-            "worst": 300
-          },
-          {
-            "name": "completion_s",
-            "best": 30,
-            "worst": 600
           }
         ]
       }
