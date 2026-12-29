@@ -1,4 +1,4 @@
-"""Offline Framework Comparison Index. Python 3.10 or later."""
+"""Offline Web Analysis. Python 3.10 or later."""
 import argparse
 import hashlib
 import html
@@ -214,10 +214,10 @@ def points(metric, x):
 
 
 def axes(p, row):
-    # Give each capability group equal influence regardless of its number of checks.
+    # Give each functionality group equal influence regardless of its number of checks.
     groups = [mean(row["checks"][test] for test in group)
               for group in p["checks"].values()]
-    scores = {"capability": 100 * mean(groups)}
+    scores = {"functionality": 100 * mean(groups)}
     for k, group in p["metrics"].items():
         scores[k] = mean(points(m, row["metrics"][m["name"]]) for m in group)
     return scores
@@ -314,14 +314,14 @@ def page(report):
     ids = list(results)
     label = "SYNTHETIC DEMO · No product measurements" if plan["synthetic"] else "PRIVATE · Review evidence before use"
     out = ['<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
-           f'<title>{label} · Framework Comparison Index</title><style>{STYLE}</style><main>',
+           f'<title>{label} · Web Analysis</title><style>{STYLE}</style><main>',
            f'<strong>{label}</strong><h1>{esc(p["title"])}</h1>',
-           f'<b>Framework Comparison Index · experimental {REG["version"]} · {mode} · {esc(plan["scope"]["os_arch"])}</b>',
+           f'<b>Web Analysis · experimental {REG["version"]} · {mode} · {esc(plan["scope"]["os_arch"])}</b>',
            f'<p>{esc(plan["scope"]["workload"])} · {esc(plan["scope"]["mode"])}</p>',
            '<p>Sort a column by selecting its heading. Scroll tables horizontally for more detail.</p>']
     if n:
         out.append("<p>Fixed provisional anchors. Core failures exclude an entrant. Equal weights show sensitivity. No cross-workload ranking.</p>")
-        headers = ["Entrant", "Index", "Equal weights"] + [f"{k.title()} {w}%" for k, w in REG["weights"].items()]
+        headers = ["Entrant", "Capability", "Equal weights"] + [f"{k.title()} {w}%" for k, w in REG["weights"].items()]
         rows = []
         for e in plan["entrants"]:
             i = e["id"]
