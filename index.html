@@ -5,18 +5,20 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Explore sample charts for frameworks, JavaScript engines, runtimes and desktop toolkits. Compare project details and inspect reproducible benchmark protocols.">
   <title>Web Analysis — Frameworks and developer tools</title>
-  <link rel="icon" href="assets/index.svg?v=8">
-  <script src="theme.js?v=8"></script>
-  <link rel="stylesheet" href="style.css?v=8">
-  <script defer src="snapshot.js?v=8"></script>
-  <script defer src="app.js?v=8"></script>
-  <script defer src="guide.js?v=8"></script>
-  <script defer src="profiles.js?v=8"></script>
+  <link rel="icon" href="assets/index.svg?v=9">
+  <script src="theme.js?v=9"></script>
+  <link rel="stylesheet" href="style.css?v=9">
+  <script defer src="snapshot.js?v=9"></script>
+  <script defer src="app.js?v=9"></script>
+  <script defer src="guide.js?v=9"></script>
+  <script defer src="news.js?v=9"></script>
+  <script defer src="profiles.js?v=9"></script>
 </head>
 <body>
 <header><div class="wrap head">
-  <a class="brand" href="./"><img src="assets/index.svg?v=8" alt="" width="33" height="33">Web <span>Analysis</span></a>
+  <a class="brand" href="./"><img src="assets/index.svg?v=9" alt="" width="33" height="33">Web <span>Analysis</span></a>
   <nav aria-label="Resources">
+    <a id="news-link" href="?page=news">News</a>
     <a id="method" href="?page=methodology">Methodology</a>
     <a id="dictionary" href="?page=metrics">Metrics</a>
     <a class="tools" aria-label="Benchmark tools on GitHub" href="https://github.com/lksslbh/index/tree/benchmarking-tools/tools"><i data-icon="github"></i><span>Benchmark tools</span></a>
@@ -33,24 +35,10 @@
   <div id="charts" role="region" aria-label="Index charts" hidden></div>
   <div id="tooltip" role="tooltip" hidden></div>
   <section class="news" aria-labelledby="news-heading">
-    <h2 id="news-heading">Framework news</h2>
+    <div class="news-heading"><h2 id="news-heading"><a href="?page=news">Framework news</a></h2>
+      <a class="text" href="?page=news">All news <i data-icon="arrow"></i></a>
+    </div>
     <div class="news-grid">
-      <a class="story" href="https://nextjs.org/blog/deprecating-webpack-support-as-nextjs-moves-to-turbopack">
-        <div class="cover next-cover" aria-hidden="true"><img src="assets/nextdotjs.svg" alt=""><b>Next.js</b><span class="mesh"></span></div>
-        <div class="copy"><small>Next.js <time datetime="2026-12-16">16 Dec 2026</time></small>
-          <h3>Next.js 17 will drop webpack</h3>
-          <p>Turbopack will become the only bundler. Teams on Next.js 16 get extended support through late 2028.</p>
-          <span>Read announcement <i data-icon="external"></i></span>
-        </div>
-      </a>
-      <a class="story" href="https://astro.build/blog/astro-750/">
-        <div class="cover astro-cover" aria-hidden="true"><img src="assets/astro.svg" alt=""><b>Astro 7.5</b><span class="orbit"></span></div>
-        <div class="copy"><small>Astro <time datetime="2026-12-10">10 Dec 2026</time></small>
-          <h3>Astro builds can move between machines</h3>
-          <p>Astro 7.5 makes build output portable and adds a Rust image service for processing assets.</p>
-          <span>Explore the release <i data-icon="external"></i></span>
-        </div>
-      </a>
       <section class="updates" aria-labelledby="changelog">
         <h3 id="changelog"><i data-icon="history"></i>Framework changelog</h3>
         <a href="https://astro.build/blog/astro-750/"><img src="assets/astro.svg" alt=""><span><b>Astro 7.5</b><time datetime="2026-12-10">10 Dec 2026</time><small>Custom routes for server islands</small></span><i data-icon="external"></i></a>

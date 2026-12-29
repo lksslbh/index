@@ -141,7 +141,7 @@ const explain={
  installed_mib:'Installed app files including private dependencies. Shared operating system runtimes are reported separately.',
  input_p95_ms:'Time from key input to a visible edit for the 95th percentile event. Slow values can make typing feel uneven.'
 };
-const currentPage=['methodology','metrics'].includes(params.get('page'))?params.get('page'):null;
+const currentPage=['methodology','metrics','news'].includes(params.get('page'))?params.get('page'):null;
 const guideLink=(page,anchor='')=>'?page='+page+(anchor?'#'+anchor:'');
 const isGuide=!!currentPage;
 const variants={
@@ -286,10 +286,69 @@ function buildContents(panel,selector){
   trackSection();
 }
 for(const event of ['scroll','resize','hashchange'])window.addEventListener(event,()=>trackSection(),{passive:true});
+// Illustrative budgets in ms and MiB. Keep these independent of scores and sample ranks.
+const budgets={
+  web:     {time:2500,fast:1800,ram:640,lean:384,label:'Fast page loads'},
+  tooling: {time:30000,fast:10000,ram:2048,lean:1024,label:'Fast builds'},
+  server:  {time:150,fast:75,ram:384,lean:160,label:'Fast responses'},
+  engine:  {time:125,fast:50,ram:160,lean:80,label:'Fast first result'},
+  runtime: {time:150,fast:100,ram:256,lean:128,label:'Fast startup'},
+  native:  {time:1000,fast:600,ram:512,lean:256,label:'Fast launch'}
+};
+const requirementState=new Map();
+const limitFields=['time-limit','ram-limit','pass-limit'];
+function projectPresets(){
+  const {time,fast,ram,lean,label}=budgets[sheet];
+  return {
+    balanced:{label:'Balanced',values:[time,ram,75],hint:'A starting point for projects with time, memory and test requirements.'},
+    fast:{label,values:[fast,'',''],hint:'Prioritise '+limitLabel()+'. Memory and test pass rate stay open.'},
+    lean:{label:'Low memory',values:['',lean,''],hint:'Limit peak memory for smaller devices or shared machines.'},
+    strict:{label:'Strict checks',values:['','',90],hint:'Require at least 90% across the three test groups. Check individual failures before deciding.'}
+  };
+}
+function bindLimits(panel){
+  const presets=projectPresets();
+  const inputs=limitFields.map($);
+  const buttons=panel.querySelectorAll('[data-preset]');
+  const customHint='Custom limits. Blank fields are unrestricted.';
+  function apply(key,values){
+    inputs.forEach((input,i)=>input.value=values[i]);
+    for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.preset===key));
+    $('preset-hint').textContent=presets[key]?.hint||'Pick a starting point or enter your own limits. Blank fields are unrestricted.';
+    matchTools();
+  }
+  function save(key){
+    requirementState.set(sheet,{key,values:inputs.map(input=>input.value)});
+  }
+  for(const b of buttons)b.onclick=()=>{
+    const key=b.dataset.preset;
+    apply(key,presets[key].values);
+    save(key);
+  };
+  $('reset-limits').onclick=()=>{
+    requirementState.delete(sheet);
+    apply(null,['','','']);
+  };
+  panel.querySelector('.criteria').oninput=()=>{
+    for(const b of buttons)b.setAttribute('aria-pressed','false');
+    $('preset-hint').textContent=customHint;
+    save(null);
+    matchTools();
+  };
+  const saved=requirementState.get(sheet);
+  apply(saved?.key,saved?.values||['','','']);
+  if(saved && !saved.key)$('preset-hint').textContent=customHint;
+}
+function limitLabel(){
+  const label=metricLabel(speedKeys()[0]);
+  return label[0].toLowerCase()+label.slice(1);
+}
 function limits(){
-  const k=speedKeys()[0];
   return '<section class="budget"><div class="peer-head"><h3>Project requirements</h3>'+sampleTag()+'</div><p>'+decisionNotes[sheet]+'</p>'+
-    '<div class="criteria"><label>Max '+metricLabel(k).toLowerCase()+' (ms)<input type="number" min="0" step="any" id="time-limit" placeholder="Any"></label>'+
+    '<div class="presets" role="group" aria-label="Project presets">'+Object.entries(projectPresets()).map(([key,item])=>
+      '<button type="button" data-preset="'+key+'" aria-pressed="false" aria-controls="matches">'+esc(item.label)+'</button>').join('')+
+    '</div><p id="preset-hint"></p>'+
+    '<div class="criteria"><label>Max '+limitLabel()+' (ms)<input type="number" min="0" step="any" id="time-limit" placeholder="Any"></label>'+
     '<label>Max peak memory (MiB)<input type="number" min="0" step="any" id="ram-limit" placeholder="Any"></label>'+
     '<label>Min tests passed (%)<input type="number" min="0" max="100" step="any" id="pass-limit" placeholder="Any"></label>'+
     '<button class="control" id="reset-limits">Reset</button></div><div role="status" id="matches"></div></section>';
@@ -303,7 +362,7 @@ function matchTools(){
     return;
   }
   if(!active.length){
-    $('matches').textContent='Set a limit to shortlist tools. Check hosting support, migration effort and ongoing costs separately.';
+    $('matches').textContent='Presets are editable examples. They only filter this list and leave scores unchanged.';
     return;
   }
   const matches=group.filter(e=>active.every(([id,k])=>{
@@ -319,11 +378,7 @@ function improveCharts(panel){
     const copy=['Each point represents one tool. Change the axes to explore trade-offs. Hover or focus a point for its values and rank.','Each row uses its own scale. The diamond marks the group median. A lower time or memory reading is better.','Compare this tool’s readings with the median. The line shows the gap, in the units of each measurement.','Choose a metric to sort eligible tools. Identical readings share a rank.'][i];
     if(copy)card.querySelector('.peer-head').insertAdjacentHTML('afterend','<p class="caption">'+copy+'</p>');
   });
-  if($('matches')){
-    $('reset-limits').onclick=()=>{for(const input of panel.querySelectorAll('.criteria input'))input.value='';matchTools()};
-    panel.querySelector('.criteria').oninput=matchTools;
-    matchTools();
-  }
+  if($('matches'))bindLimits(panel);
   buildContents(panel,'section');
 }
 function resultSummary(e,k){
