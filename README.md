@@ -12,7 +12,9 @@ Select a tool in a chart, table or comparison to open its shareable profile. For
 
 The temporary sample view generates illustrative values in the browser for sheets without a published cohort. These values are fictional. Hide them with the sample toggle or append `?demo=0` to the site URL. Set `PREVIEW_ENABLED` to false in `docs/app.js` to turn off the feature entirely. The site marks sample CSVs separately and never writes preview values into the result store.
 
-The three news cards in `docs/index.html` are curated, dated links to official announcements. Refresh the links and dates when selecting new releases. They are independent of the sample results.
+[Project requirements](https://lksslbh.github.io/index/#chart-project-requirements) offers four editable presets. Balanced sets all three limits. The speed and low memory presets isolate one measurement each. Strict checks requires a test pass rate of at least 90%. Each sheet remembers its own edits while switching views. These examples filter the shortlist only and never enter the scoring protocol.
+
+[News](https://lksslbh.github.io/index/?page=news) includes framework announcements and guides. Add posts in date order, newest first, to `docs/news.js`. Use a stable slug for each article link. The two newest framework stories appear on the homepage and link to local articles with official sources. The changelog in `docs/index.html` appears on both pages. Refresh its release links and dates when selecting new releases.
 
 Open [Methodology](https://lksslbh.github.io/index/?page=methodology) for test instructions and [Metrics](https://lksslbh.github.io/index/?page=metrics) for the searchable catalogue. The header links to the [benchmarking-tools branch](https://github.com/lksslbh/index/tree/benchmarking-tools/tools). Refresh this branch from reviewed main commits when updating the tools. Use `/` to search. Choose a sheet to see its workload or select two to four tools for side-by-side inspection. Column headings change the order. CSV exports the filtered view. Search and sorting are reflected in the hosted URL.
 

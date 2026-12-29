@@ -18,6 +18,40 @@ assert.equal(await count('header a[href*="github.com"]'),1);
 assert.match(await p.locator('.tools').getAttribute('href'),/tree\/benchmarking-tools\/tools$/);
 await p.click('#theme');
 assert.equal(await p.getAttribute('html','data-theme'),'dark');
+const homeStories=await p.locator('.story').evaluateAll(links=>links.map(a=>[a.href,a.querySelector('h3').textContent]));
+assert.equal(homeStories.length,2);
+assert.equal(await p.getAttribute('#news-heading a','href'),'?page=news');
+await p.click('#news-link');
+assert.equal(await txt('h1'),'News');
+assert.equal(await p.getAttribute('#news-link','aria-current'),'page');
+assert.equal(await count('.updates a'),3);
+const newsRows=await p.locator('.news-row').evaluateAll(links=>links.map(a=>[a.href,a.querySelector('h2').textContent]));
+assert.ok(newsRows.length>2);
+await p.getByRole('button',{name:'Framework news'}).click();
+assert.deepEqual(await p.locator('.news-row:visible h2').allTextContents().then(items=>items.slice(0,2)),homeStories.map(s=>s[1]));
+await p.getByRole('button',{name:'Guides'}).click();
+assert.ok(await count('.news-row:visible')>0);
+await p.getByRole('button',{name:'All posts'}).click();
+assert.equal(await count('.news-row:visible'),newsRows.length);
+await p.setViewportSize({width:320,height:760});
+const fits=()=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);
+assert.ok(await fits());
+for(const [link,title] of newsRows){
+ await p.goto(link);
+ assert.equal(await txt('article h1'),title);
+ assert.ok(await fits());
+ if(homeStories.some(([href])=>href===link))assert.match(await p.getAttribute('.article-links a','href'),/^https:/);
+}
+await p.click('#news-link');
+await p.locator('a[href*="post=project-requirements"]').click();
+await p.click('.article-links a');
+await p.waitForSelector('#chart-project-requirements');
+assert.ok(await fits());
+await p.setViewportSize({width:1440,height:970});
+await p.goto(url);
+await p.locator('.story').first().click();
+assert.equal(await txt('article h1'),homeStories[0][1]);
+assert.equal(await p.getAttribute('html','data-theme'),'dark');
 await p.click('#method');
 assert.match(await txt('#scoring'),/Index = 20% tests/);
 assert.equal(await count('.chapter:not(#maintenance) details dt'),90);
@@ -41,6 +75,18 @@ await p.setViewportSize({width:1440,height:970});
 await p.goto(url);
 await p.click('#theme');
 assert.equal(await p.getAttribute('html','data-theme'),'light');
+const limits=()=>p.locator('.criteria input').evaluateAll(inputs=>inputs.map(i=>i.value));
+await p.click('[data-preset=balanced]');
+assert.deepEqual(await limits(),['2500','640','75']);
+await p.fill('#time-limit','2000');
+assert.equal(await count('.presets [aria-pressed=true]'),0);
+await p.click('#view-table');await p.click('#view-charts');
+assert.deepEqual(await limits(),['2000','640','75']);
+await p.click('[data-sheet=server]');
+assert.deepEqual(await limits(),['','','']);
+await p.click('[data-sheet=web]');
+assert.deepEqual(await limits(),['2000','640','75']);
+await p.click('#reset-limits');
 await p.fill('#time-limit','0');
 assert.match(await txt('#matches'),/0 of 14/);
 await p.fill('#time-limit','999999');
@@ -57,6 +103,16 @@ assert.ok(!await p.isVisible('#result-tip'));
 await p.goto(url);
 for (const key of ['web','server','tooling','engine','runtime','native']){
  await p.click('[data-sheet='+key+']');
+ for(const [key,filled] of Object.entries({balanced:[true,true,true],fast:[true,false,false],lean:[false,true,false],strict:[false,false,true]})){
+   await p.click('[data-preset='+key+']');
+   assert.deepEqual((await limits()).map(Boolean),filled);
+   assert.equal(await count('.presets [aria-pressed=true]'),1);
+   const text=await txt('#matches');
+   assert.match(text,/in this simulation/);
+   assert.equal(parseInt(text),await count('#matches a'));
+ }
+ await p.click('#reset-limits');
+ assert.deepEqual(await limits(),['','','']);
  assert.equal(await count('.chart'),3);
  assert.equal(await count('.contents a'),await count('.chart-grid section'));
  const colorSet=await p.locator('#chart-test-pass-rate .track i').evaluateAll(items=>items.map(i=>i.style.getPropertyValue('--project')+i.dataset.motif));
@@ -229,6 +285,6 @@ for(const axis of ['index','speed','memory'])assert.equal(await count('[data-axi
 await p.click('#view-table');
 assert.equal(await count('#rows tr[data-id=krate] .missing'),0);
 assert.ok(await count('#rows tr[data-id=nuxt] .missing')>=6);
-assert.deepEqual(errors,[]);console.log('Search, sort, filter, keyboard, comparison, CSV, toggle, mobile charts and layout checks passed')
+assert.deepEqual(errors,[]);console.log('News, presets, search, sort, filter, keyboard, comparison, CSV, toggle and layout checks passed')
 }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

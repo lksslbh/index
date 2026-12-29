@@ -176,8 +176,12 @@ document.addEventListener('change',event=>{
     revealActive();
   }
 });
-if(isGuide)renderGuide();
+if(currentPage==='news')renderNews();
+else if(isGuide)renderGuide();
 else if(tool){
   renderProfile(tool);
   revealActive();
-}else startDirectory();
+}else{
+  renderHomeStories();
+  startDirectory();
+}
