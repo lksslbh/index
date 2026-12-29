@@ -1,8 +1,8 @@
-# Krate Index
+# Framework Index
 
-[Explore the directory](https://kratejs.github.io/index/) · [Benchmark tools](tools/) · [Methodology](tools/references/methodology.md) · [Data](data/)
+[Explore the directory](https://lksslbh.github.io/index/) · [Benchmark tools](tools/) · [Methodology](tools/references/methodology.md) · [Data](data/)
 
-A searchable directory of web frameworks, build tools, servers, JavaScript engines, runtimes, desktop toolkits and coding agents. Krate maintains the index and participates in the roster. Inclusion means a tool is a candidate. It does not imply verified feature support or a benchmark result.
+A searchable directory of web frameworks, build tools, servers, JavaScript engines, runtimes and desktop toolkits. This personal project is maintained by [Lukas](https://github.com/lksslbh), a contributor to Krate. Krate and Opon are included alongside other candidates. Inclusion means a tool is a candidate. It does not imply verified feature support or a benchmark result.
 
 ## Explore locally
 
@@ -12,7 +12,7 @@ Open [docs/index.html](docs/index.html) in a browser or serve the directory with
 
 - [roster.json](data/roster.json) records the date and public metadata from the GitHub repositories linked in each row. Stars, creation year, primary language and detected SPDX identifier describe the repository, including monorepos and mirrors. A missing license identifier does not mean a project has no license. Check upstream terms. The stack and sheet assignments are editorial descriptions. One repository can represent several tools or configurations.
 - [results.json](data/results.json) starts empty. Only reviewed, matched cohorts belong here. Never publish credentials, local evidence paths, private reports or simulated scores. A missing measurement stays blank. No page, build step or automated job starts a benchmark.
-- The [catalogue](tools/references/catalog.json) covers 300 fields. Only the preselected checks and measurements of a [profile](tools/references/profiles.json) determine its experimental index. Popularity never affects scoring.
+- The [catalogue](tools/references/catalog.json) covers 285 fields. Only the preselected checks and measurements of a [profile](tools/references/profiles.json) determine its experimental index. Popularity never affects scoring.
 
 ## Maintain the site
 
