@@ -114,6 +114,19 @@ def measures(profile):
     return [m for axis in profile["metrics"].values() for m in axis]
 
 
+TASK_IDS = tuple(f"{family}-{i}" for family in ("extend", "repair", "upgrade", "refactor")
+                 for i in range(1, 7))
+GATES = ("acceptance", "regressions", "detects_fault", "rebuild")
+
+
+def maintenance_score(records):
+    require(set(records) == set(TASK_IDS), "need all 24 maintenance cases")
+    for row in records.values():
+        require(isinstance(row, dict) and set(row) == {*GATES, "evidence"} and
+                all(type(row[k]) is bool for k in GATES), "invalid maintenance result")
+    return 100 * mean(all(row[k] for k in GATES) for row in records.values())
+
+
 def template(bundle):
     plan = bundle["plan"]
     p = REG["profiles"].get(plan["profile"], {"required": [], "checks": {}})
@@ -122,7 +135,9 @@ def template(bundle):
                  metrics=dict.fromkeys(m["name"] for m in measures(p)))
             for b, group in enumerate(bundle["order"], 1)
             for j, i in enumerate(group, 1)]
-    return dict(plan_sha256=digest(bundle), rows=rows,
+    maintenance = {e["id"]: {task: dict.fromkeys((*GATES, "evidence")) for task in TASK_IDS}
+                   for e in plan["entrants"]} if rows else {}
+    return dict(plan_sha256=digest(bundle), rows=rows, maintenance=maintenance,
                 catalog={i: {k: dict(status="unknown", value=None, evidence="")
                              for k in fields(plan["profile"])} for i in (e["id"] for e in plan["entrants"])})
 
@@ -182,6 +197,11 @@ def validate(base, pin):
         if path not in proofs:
             proofs[path] = fingerprint(base, path)
 
+    require(set(data["maintenance"]) == set(expected["maintenance"]), "missing maintenance set")
+    for records in data["maintenance"].values():
+        maintenance_score(records)
+        for record in records.values():
+            evidence(record["evidence"])
     for row, spec in zip(data["rows"], expected["rows"]):
         require(set(row) == set(spec) and type(row["block"]) is int and type(row["position"]) is int
                 and all(row[k] == spec[k] for k in ("id", "position", "block")), "wrong schedule")
@@ -195,6 +215,8 @@ def validate(base, pin):
         for k, x in row["metrics"].items():
             require(number(x) and (x > 0 or k in ("loaded_js_kib", "valid_rps")),
                     f"{where}: missing or invalid measurement {k}")
+        require(row["metrics"]["median_rss_mib"] <= row["metrics"]["peak_rss_mib"],
+                f"{where}: median memory exceeds peak")
         if plan["profile"] == "server" and row["metrics"]["valid_rps"] == 0:
             require(not row["checks"]["payload-equivalence"], f"{where}: no verified responses")
     require(set(data["catalog"]) == set(expected["catalog"]), "missing entrant")
@@ -243,9 +265,11 @@ def calculate(bundle, data):
         i = entry["id"]
         rows = [x for x in data["rows"] if x["id"] == i]
         failed = sorted({k for k in p["required"] for row in rows if not row["checks"][k]})
-        scores = [axes(p, row) for row in rows]
-        avg = {k: mean(s[k] for s in scores) for k in REG["weights"]}
-        series = [sum(s[k] * w for k, w in REG["weights"].items()) / 100 for s in scores]
+        # One matched maintenance suite per implementation, never per timing repetition.
+        quality = maintenance_score(data["maintenance"][i])
+        scores = [dict(axes(p, row), quality=quality) for row in rows]
+        avg = {k: mean(s[k] for s in scores) for k in p["weights"]}
+        series = [sum(s[k] * w for k, w in p["weights"].items()) / 100 for s in scores]
         if not failed:
             totals[i] = series
         cells = data["catalog"][i]
@@ -321,7 +345,9 @@ def page(report):
            '<p>Sort a column by selecting its heading. Scroll tables horizontally for more detail.</p>']
     if n:
         out.append("<p>Fixed provisional anchors. Core failures exclude an entrant. Equal weights show sensitivity. No cross-workload ranking.</p>")
-        headers = ["Entrant", "Capability", "Equal weights"] + [f"{k.title()} {w}%" for k, w in REG["weights"].items()]
+        names = {"functionality": "Test pass rate", "quality": "Code quality", "speed": "Speed",
+                 "memory": "Memory", "resources": "Other resources"}
+        headers = ["Entrant", "Index", "Equal weights"] + [f"{names[k]} {w}%" for k, w in p["weights"].items()]
         rows = []
         for e in plan["entrants"]:
             i = e["id"]
@@ -329,9 +355,12 @@ def page(report):
             total = fmt(r["index"])
             if not r["failed"]:
                 total = f'<b>{total}</b><meter value="{r["index"]}" max="100"></meter>'
-            rows.append([esc(i), total, fmt(r["equal_weights"]), *[fmt(r["axes"][k]) for k in REG["weights"]],
+            rows.append([esc(i), total, fmt(r["equal_weights"]), *[fmt(r["axes"][k]) for k in p["weights"]],
                          esc(", ".join(r["failed"]) or "Passed"), esc(e["version"])])
         out.append(table(headers + ["Required checks", "Version"], rows))
+        out.append("<p>Speed and Memory average all normalized readings in their groups. "
+                   "Higher scores are better. Maintenance is fixed across blocks. "
+                   "Paired intervals capture block variation only.</p>")
         out.append("<h2>Paired differences</h2><p>First minus second in points. Descriptive 95% block bootstrap, practical margin ±2. Small samples and multiple comparisons limit inference.</p>")
         out.append(table(["First", "Second", "Mean", "Low", "High", "Range"],
                          [[fmt(x) for x in c.values()] for c in report["pairs"]]) if report["pairs"] else "<p>No eligible pair.</p>")
@@ -403,10 +432,13 @@ def demo(dest, track="web"):
         if i == 2:
             row["checks"][p["required"][0]] = False
         for k, group in p["metrics"].items():
-            fraction = ([.8, .45, .9] if k == "efficiency" else [.48, .85, .92])[i] + row["block"] * .004 * (i+1)
+            fraction = ([.8, .45, .9] if k != "speed" else [.48, .85, .92])[i] + row["block"] * .004 * (i+1)
             for m in group:
                 value = m["worst"] + (m["best"] - m["worst"]) * fraction
                 row["metrics"][m["name"]] = round(value, 4)
+    for records in data["maintenance"].values():
+        for case in records.values():
+            case.update(dict.fromkeys(GATES, True), evidence="example.txt")
     for entrant, cells in data["catalog"].items():
         i = "ABC".index(entrant[-1])
         for key, value in [("Project.language", "Example"), ("Resources.peak_ram", 75+i*15),

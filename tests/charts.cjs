@@ -19,7 +19,7 @@ assert.match(await p.locator('.tools').getAttribute('href'),/tree\/benchmarking-
 await p.click('#theme');
 assert.equal(await p.getAttribute('html','data-theme'),'dark');
 await p.click('#method');
-assert.match(await txt('#scoring'),/Overall score = 40% test pass rate/);
+assert.match(await txt('#scoring'),/Index = 20% tests/);
 assert.equal(await count('.chapter:not(#maintenance) details dt'),90);
 assert.doesNotMatch(await p.locator('.reading').textContent(),/undefined/);
 assert.equal(await p.getAttribute('html','data-theme'),'dark');
@@ -59,7 +59,7 @@ for (const key of ['web','server','tooling','engine','runtime','native']){
  await p.click('[data-sheet='+key+']');
  assert.equal(await count('.chart'),3);
  assert.equal(await count('.contents a'),await count('.chart-grid section'));
- const colorSet=await p.locator('#chart-test-pass-rate .track i').evaluateAll(items=>items.map(i=>i.style.background));
+ const colorSet=await p.locator('#chart-test-pass-rate .track i').evaluateAll(items=>items.map(i=>i.style.getPropertyValue('--project')+i.dataset.motif));
  assert.equal(new Set(colorSet).size,colorSet.length);
  assert.ok(await count('.metric-card')>=8);
  assert.equal(await count('.metric-card .sample-tag'),await count('.metric-card'));
@@ -85,24 +85,34 @@ for (const key of ['web','server','tooling','engine','runtime','native']){
  const total=await p.locator('.metric-card').first().locator('.metric-row').evaluateAll(links=>links.map(a=>[
    a.dataset.inspect,[...a.querySelectorAll('.track i')].reduce((sum,i)=>sum+parseFloat(i.style.width),0)
  ]));
- for(const [id,score] of total)assert.equal(Number(score.toFixed(1)),rows.find(r=>r.id===id).index);
+ for(const [id,score] of total)assert.ok(Math.abs(score-rows.find(r=>r.id===id).index)<=.051);
 
  assert.ok(rows.every(r=>r['metric:peak_rss_mib']>=r['metric:median_rss_mib']));
- for(const i of [0,1,2]){
-   const select=p.locator('[data-pick="'+i+'"]');
-   const keys=await select.locator('option').evaluateAll(opts=>opts.map(o=>o.value));
-   assert.ok(keys.length>=2);
-   for(const k of keys){
-     await select.selectOption(k);
-     const list=await p.locator('[data-axis="'+k+'"]').evaluateAll(bars=>bars.map(bar=>[bar.dataset.project,Number(bar.querySelector('strong').textContent.replaceAll(',',''))]));
-     const col=k==='capability'?'index':k==='functionality'?'axis:functionality':'metric:'+k;
-     const high=i===0||k==='valid_rps';
-     assert.deepEqual(list.map(t=>t[1]),rows.map(t=>t[col]).sort((a,b)=>high?b-a:a-b).slice(0,6),key+' '+k);
-     for(const [id,v] of list)assert.equal(rows.find(r=>r.id===id)[col],v);
+ assert.equal(await count('.chart select'),0);
+ assert.deepEqual(await p.locator('.chart h2').allTextContents(),['Index','Speed','Memory']);
+ const brands=await p.locator('#chart-test-pass-rate .metric-row').evaluateAll(links=>Object.fromEntries(links.map(link=>{
+   const bar=link.querySelector('.track i');
+   return [link.dataset.inspect,[bar.style.getPropertyValue('--project'),bar.dataset.motif]];
+ })));
+ if(key==='native'){
+   const variants=['krate-native-cpu','krate-native-gpui','krate-webview'].map(id=>brands[id]);
+   assert.ok(variants.every(([color])=>color==='#fa7814'));
+   assert.equal(new Set(variants.map(v=>v[1])).size,3);
+ }
+ for(const k of ['index','speed','memory']){
+   const list=await p.locator('[data-axis="'+k+'"]').evaluateAll(bars=>bars.map(bar=>{
+     const stick=bar.querySelector('.stick');
+     return [bar.dataset.project,Number(bar.querySelector('strong').textContent),
+       [stick.style.getPropertyValue('--project'),stick.dataset.motif]];
+   }));
+   const col=k==='index'?'index':'axis:'+k;
+   assert.deepEqual(list.map(t=>t[1]),rows.map(t=>t[col]).sort((a,b)=>b-a).slice(0,6),key+' '+k);
+   for(const [id,v,brand] of list){
+     assert.equal(rows.find(r=>r.id===id)[col],v);
+     assert.deepEqual(brand,brands[id]);
    }
  }
- await p.selectOption('[data-pick="0"]','capability');
- await p.click('[data-zoom=capability]');
+ await p.click('[data-zoom=index]');
  assert.equal(await count('.ranklist a'),rows.length);await p.locator('.ranklist a').first().click();
  assert.match(await txt('.profile-status'),/Fictional scores/);await p.goBack();
  console.log(key,rows.length,'matched table, charts, expanded view and details');
@@ -114,13 +124,13 @@ await p.click('#view-table');
 assert.ok(await p.isVisible('#table-panel'));
 await p.keyboard.press('ArrowLeft');assert.ok(await p.isVisible('#details-panel'));
 await p.keyboard.press('ArrowRight');assert.ok(await p.isVisible('#table-panel'));
-await p.click('button[data-sort="metric:cold_lcp_ms"]');assert.equal(await p.locator('#rows tr').first().getAttribute('data-id'),await p.locator('[data-axis=cold_lcp_ms]').first().getAttribute('data-project'));
+await p.click('button[data-sort="axis:speed"]');assert.equal(await p.locator('#rows tr').first().getAttribute('data-id'),await p.locator('[data-axis=speed]').first().getAttribute('data-project'));
 await p.fill('#q','Krate');assert.equal(await count('#rows tr'),1);await p.fill('#q','notfound');assert.equal(await count('#rows tr'),0);await p.click('#reset');
 await p.selectOption('#filter','TypeScript');assert.ok(await count('#rows tr')<14);await p.selectOption('#filter','');
 await p.click('#columns');await p.click('#pick input[value=owner]');await p.click('#columns');assert.equal(await count('button[data-sort=owner]'),1);
 for(let i=0;i<2;i++)await p.locator('#rows input').nth(i).check();
 await p.click('#show');assert.match(await txt('#body'),/fictional/);await p.click('#close');await p.click('#clear');
-const [d]=await Promise.all([p.waitForEvent('download'),p.click('#csv')]);const csv=fs.readFileSync(await d.path(),'utf8');assert.ok(csv.includes('Sample Overall score')&&csv.includes('Fictional preview'));assert.match(d.suggestedFilename(),/sample/);
+const [d]=await Promise.all([p.waitForEvent('download'),p.click('#csv')]);const csv=fs.readFileSync(await d.path(),'utf8');assert.ok(csv.includes('Sample Index')&&csv.includes('Fictional preview'));assert.match(d.suggestedFilename(),/sample/);
 await p.click('#sample-switch');assert.equal(await count('.chart'),0);assert.equal(await count('.total-score'),0);assert.match(await txt('#subtitle'),/No measured/);
 await p.click('[data-sheet=runtime]');assert.equal(await count('.chart'),0);await p.click('#sample-switch');
 await p.click('[data-sheet=all]');assert.equal(await count('.chart'),0);assert.equal(await count('#rows tr'),48);
@@ -156,7 +166,7 @@ for(const [link,name] of tools){
   const n=await count('.standings-list a');
   assert.ok(n>1);
   assert.equal(await count('.point'),n);
-  assert.equal(await count('.spread'),4);
+  assert.equal(await count('.spread'),3);
   assert.equal(await count('.point.target'),1);
   assert.equal(await txt('.standings-list [aria-current] span'),name);
   assert.equal(await txt('.standings-list [aria-current] b:last-child'),await txt('.score-strip strong:first-of-type >> nth=0'));
@@ -169,8 +179,8 @@ await p.setViewportSize({width:1320,height:870});
 await p.goto(url+'?tool=krate');
 await p.selectOption('#pair','1');
 assert.equal(await txt('.y-axis'),'Interaction · p95 (ms)');
-await p.selectOption('#rank-by','cold_lcp_ms');
-assert.equal(await txt('.standings-list [aria-current] b:last-child'),await p.locator('.score-strip strong').nth(2).innerText());
+await p.selectOption('#rank-by','speed');
+assert.equal(await txt('.standings-list [aria-current] b:last-child'),await p.locator('.score-strip strong').nth(1).innerText());
 await p.click('#method');assert.match(await txt('#maintenance'),/Code quality/);await p.goBack();
 await p.click('#preview-profile');
 await p.waitForURL(/demo=0/);
@@ -190,30 +200,35 @@ assert.doesNotMatch(await txt('main'),/capability|functionality|efficiency/i);
 await p.locator('.protocol summary').first().click();
 assert.equal(await count('.task-list section>div'),24);
 const passed=await count('.task-list section span:text-is("Passed")');
-assert.equal(Number((passed*100/24).toFixed(1)),Number(await p.locator('.score-strip strong').nth(1).innerText()));
+await p.selectOption('#rank-by','quality');
+assert.equal(Number((passed*100/24).toFixed(1)),Number(await txt('.standings-list [aria-current] b:last-child')));
 assert.ok(await p.locator('.standings-list [aria-current] i').evaluate(el=>el.style.getPropertyValue('--color')==='#fa7814'));
 await p.goto(url+'?tool=unknown');
 assert.ok(await p.isVisible('#charts'));
 // A browser-only fixture checks missing data without running any workloads.
 const snapshot=fs.readFileSync('docs/snapshot.js','utf8');
+const maintenance={};
+for(const task of ['extend','repair','upgrade','refactor']){
+ for(let n=1;n<=6;n++)maintenance[task+'-'+n]={acceptance:task!=='repair',regressions:true,detects_fault:true,rebuild:true,evidence:task+'-'+n};
+}
 const fixture={
- version:'example',index:80,failed:[],axes:{functionality:80,speed:80,efficiency:80},
- metrics:{cold_lcp_ms:1250,interaction_p95_ms:90,loaded_js_kib:70,total_transfer_kib:350}
+ version:'example',index:76.5,failed:[],maintenance,axes:{functionality:90,quality:75,speed:80,memory:70,resources:60},
+ metrics:{cold_lcp_ms:1250,interaction_p95_ms:90,loaded_js_kib:70,total_transfer_kib:350,median_rss_mib:150,peak_rss_mib:320}
 };
 const results=[{track:'web',environment:'UI fixture',evidence:'#',entries:{krate:fixture,astro:fixture}}];
 await p.route('**/snapshot.js*',r=>r.fulfill({contentType:'text/javascript',body:snapshot+'\nwindow.KRATE_INDEX.results='+JSON.stringify(results)+';'}));
 await p.goto(url+'?tool=krate');
 assert.match(await txt('.profile-status'),/UI fixture/);
 assert.equal(await count('.sample-tag,#preview-profile'),0);
-assert.doesNotMatch(await txt('main'),/Median memory|Code quality/);
-assert.equal(await count('.measurement'),4);
+assert.match(await txt('main'),/Code quality/);
+assert.equal(await count('.measurement'),6);
 await p.goto(url);
 assert.equal(await count('.sample-tag'),0);
-await p.selectOption('[data-pick="0"]','quality');
-assert.equal(await count('[data-axis=quality]'),0);
-assert.equal(await count('.chart .emptychart'),2);
+assert.equal(await count('.chart select'),0);
+for(const axis of ['index','speed','memory'])assert.equal(await count('[data-axis='+axis+']'),2);
 await p.click('#view-table');
-assert.equal(await count('#rows tr[data-id=krate] .missing'),3);
+assert.equal(await count('#rows tr[data-id=krate] .missing'),0);
+assert.ok(await count('#rows tr[data-id=nuxt] .missing')>=6);
 assert.deepEqual(errors,[]);console.log('Search, sort, filter, keyboard, comparison, CSV, toggle, mobile charts and layout checks passed')
 }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

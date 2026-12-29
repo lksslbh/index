@@ -17,30 +17,25 @@ def check(ok, reason):
         raise ValueError(reason)
 
 
-# Optional evidence supplements the published index without changing its weights.
+# Publication requires complete maintenance evidence and matched memory readings.
 TASKS = ("extend", "repair", "upgrade", "refactor")
 GATES = {"acceptance", "regressions", "detects_fault", "rebuild"}
 
 
-def check_supplements(entry):
-    if "maintenance" in entry:
-        records = entry["maintenance"]
-        expected = {f"{task}-{i}" for task in TASKS for i in range(1, 7)}
-        check(isinstance(records, dict) and set(records) == expected, "incomplete maintenance suite")
-        for case, row in records.items():
-            check(isinstance(row, dict) and set(row) == GATES | {"evidence"} and
-                  all(type(row[k]) is bool for k in GATES), "invalid maintenance gates")
-            check(isinstance(row["evidence"], str) and
-                  re.fullmatch(r"[a-zA-Z0-9_-]{1,100}", row["evidence"]), "invalid evidence anchor")
-        check(len({r["evidence"] for r in records.values()}) == len(records), "duplicate evidence anchor")
-    if "memory" in entry:
-        memory = entry["memory"]
-        check(isinstance(memory, dict) and set(memory) == {"median_rss_mib", "peak_rss_mib"} and
-              all(type(v) in (float, int) and math.isfinite(v) and v >= 0 for v in memory.values()),
-              "invalid memory summary")
-        peak = memory["peak_rss_mib"]
-        check(memory["median_rss_mib"] <= peak == entry["metrics"].get("peak_rss_mib", peak),
-              "inconsistent memory summary")
+def check_inputs(entry):
+    records = entry.get("maintenance")
+    expected = {f"{task}-{i}" for task in TASKS for i in range(1, 7)}
+    check(isinstance(records, dict) and set(records) == expected, "incomplete maintenance suite")
+    for row in records.values():
+        check(isinstance(row, dict) and set(row) == GATES | {"evidence"} and
+              all(type(row[k]) is bool for k in GATES), "invalid maintenance gates")
+        check(isinstance(row["evidence"], str) and
+              re.fullmatch(r"[a-zA-Z0-9_-]{1,100}", row["evidence"]), "invalid evidence anchor")
+    check(len({r["evidence"] for r in records.values()}) == len(records), "duplicate evidence anchor")
+    passed = sum(all(row[g] for g in GATES) for row in records.values())
+    check(abs(entry["axes"]["quality"] - 100 * passed / len(records)) < .0051, "invalid quality score")
+    check(0 < entry["metrics"]["median_rss_mib"] <= entry["metrics"]["peak_rss_mib"],
+          "inconsistent memory summary")
 
 
 def snapshot():
@@ -78,21 +73,22 @@ def snapshot():
         check(re.fullmatch("[a-f0-9]{64}", cohort["plan"]), "invalid plan digest")
         check(re.fullmatch(r"https://github\.com/lksslbh/index/[\w./-]+", cohort["evidence"]), "invalid evidence")
         check(len(cohort["entries"]) >= 2, "need paired results")
+        weights = profiles[track]["weights"]
         metrics = {m["name"] for group in profiles[track]["metrics"].values() for m in group}
         for key, entry in cohort["entries"].items():
             check(key in by_id and track in by_id[key]["tabs"], key)
-            check(set(entry) - {"maintenance", "memory"} == {"version", "metrics", "axes", "failed", "index"}, "unexpected fields")
+            check(set(entry) == {"maintenance", "version", "metrics", "axes", "failed", "index"}, "unexpected fields")
             check(entry["version"].strip() and set(entry["metrics"]) == metrics, key)
-            check_supplements(entry)
-            check(set(entry["axes"]) == set(rules["weights"]), key)
+            check(set(entry["axes"]) == set(weights), key)
             for x in [*entry["axes"].values(), *entry["metrics"].values()]:
                 check(type(x) in (int, float) and math.isfinite(x) and x >= 0, "invalid value")
+            check_inputs(entry)
             check(max(entry["axes"].values()) <= 100, "out of range")
             check(type(entry["failed"]) is list and set(entry["failed"]) <= set(profiles[track]["required"]), key)
             if entry["failed"]:
                 check(entry["index"] is None, "failed gate cannot earn points")
             else:
-                score = sum(entry["axes"][k]*w for k, w in rules["weights"].items())/100
+                score = sum(entry["axes"][k]*w for k, w in weights.items())/100
                 check(type(entry["index"]) in (float, int) and 0 <= entry["index"] <= 100 and
                       abs(entry["index"]-score) < .0051, "inconsistent index")
     return dict(**roster, **rules, catalog=catalog, results=results, icons=sorted(set(icons)), colors=colors)

@@ -1,4 +1,4 @@
-# Web Analysis · experimental 0.4.0
+# Web Analysis · experimental 0.5.0
 
 A score describes one task on one platform at one point in time. Compare raw measurements first. Keep web delivery, build tools, servers, JS engines, runtimes and desktop applications separate. Never pool different architectures, browsers, hardware, operating systems, output modes, task sets or rules versions into one ranking. Use a new plan for each. A broad project may have several profiles. A narrow library can use a matched adapter and be labelled as part of that stack. If no profile fits, report raw data and design a new protocol before scoring.
 
@@ -36,19 +36,23 @@ For an inventory across multiple classes use `init catalog draft.json`. Keep zer
 
 For example `"Resources.peak_ram": {"status":"measured","value":154.2,"evidence":"logs/tree.json"}`. A measured false or zero is a valid observation when the field allows it. Structural metadata, ecosystem activity and optional measurements never earn points. Report coverage separately. A sparse catalogue must be labelled partial. Avoid broad claims when important trade-offs remain unmeasured. Extend the catalogue with a new version, field definition, direction where relevant, units, evidence and tests. Keep the original release for reproducing older reports.
 
-## Calculate Capability
+## Index, Speed and Memory
 
-Capability is the full index, stored as `index`. Each eligible tool receives one score per workload and environment. The three inputs are on the same 0–100 scale.
+Compare within a workload only. Each of the three fixed scores is between 0 and 100. Higher is better. Protocol 0.5 requires a fresh plan, complete memory data and a matched maintenance suite. Do not rank historical scores beside this version.
 
-**Capability = 0.40 × Functionality + 0.30 × Speed + 0.30 × Efficiency**
+For each numerical reading calculate `clamp(100 × (value − worst) / (best − worst), 0, 100)`. The fixed anchors in each profile handle both lower latency and higher throughput. Never scale relative to the winner.
 
-For example, scores of 90, 80 and 70 contribute 36, 24 and 21 points. The resulting Capability score is 81 out of 100. This example is fictional. Version 0.4 calls the former 40% input Functionality to distinguish it from the total. The weights are unchanged. No component is counted twice.
+- **Speed** averages all speed points equally in each block, including throughput where specified.
+- **Memory** averages points for median and peak active RSS, plus idle RSS when defined. Sample summed resident memory across the specified process boundary every 10 ms. Use the same accounting for shared pages, warm-up, active interval and idle pause. Preserve traces. Sampled peaks can miss short spikes.
+- **Index** combines the test pass rate (20%), maintenance success (20%), Speed (30%), Memory (15%) and other resource points (15%). Engines have no other resource group, so Memory receives 30%. Other resources average all registered non-memory resource measurements such as transfer size or CPU. Each input contributes once.
+
+Average the three test groups equally after computing their individual pass rates. Test the [24 maintenance cases](https://lksslbh.github.io/index/?page=methodology#maintenance) once per entrant under the same frozen conditions. A case passes only when the change meets its acceptance criteria, the existing suite passes, the regression test detects a seeded fault and a clean rebuild succeeds. Use the fraction passing as a percentage. Record evidence for every case. Keep that result fixed across timing blocks. A missing case or measurement prevents scoring.
+
+For example, 90 for tests, 75 for maintenance, 80 for Speed, 70 for Memory and 60 for other resources yield a web Index of 76.5.
 
 ## Interpret the figures
 
-- Functionality contributes 40%, speed 30% and efficiency 30%. For functionality, take the percentage of checks passing within each of three groups and average those percentages equally. The groups cover quality, reliability and either usability or compatibility. Every required check remains a separate eligibility gate.
-- Convert numerical measurements with `clamp(100 × (value − worst) / (best − worst), 0, 100)`. This also handles higher-is-better throughput. Average the two values within each numerical dimension. Use the same anchors for every entrant. Never rescale relative to the fastest or drop a missing dimension.
-- Combine the three dimensions in each block, then take the arithmetic mean across blocks. Show equal weights as a sensitivity check. Show raw block medians independently. Changing the order of aggregation can change the result. If rank changes with weights report the trade-off.
+- Compute the weighted total in each matched block and average the block totals. Show equal weights as a sensitivity check. Display raw medians separately. Report trade-offs if rankings change. Paired intervals capture block variation only and do not estimate uncertainty in the maintenance suite.
 - Compare eligible entrants by signed per-block differences. Resample complete paired differences with replacement 2,000 times using the frozen seed. Report the 2.5th and 97.5th nearest-rank percentiles of the mean. An interval inside ±2 points is practically tied, one wholly beyond either margin is directional, and overlap is unresolved. These exploratory ranges assume independent blocks, are unstable at small n and have no correction for many comparisons. Rerun on held-out data before drawing conclusions.
 - Inspect `report.json` against logs, plan, hashes and missing measurements. The helper checks structure and file presence and fingerprints evidence. It cannot judge the truth of a claim or verify actual execution. Keep outputs private. A report is neither a release gate nor a universal winner.
 
