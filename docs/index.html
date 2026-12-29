@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Explore frameworks, JavaScript engines, runtimes and desktop toolkits. Compare project details and inspect reproducible benchmark protocols.">
+  <meta name="description" content="Explore sample charts for frameworks, JavaScript engines, runtimes and desktop toolkits. Compare project details and inspect reproducible benchmark protocols.">
   <title>Framework Index — Frameworks and developer tools</title>
   <link rel="icon" href="assets/index.svg">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="snapshot.js"></script>
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="snapshot.js?v=3"></script>
+  <script defer src="app.js?v=3"></script>
 </head>
 <body>
 <header><div class="wrap head">
@@ -21,11 +21,15 @@
   </nav>
 </div></header>
 <main class="wrap">
-  <section class="intro">
-    <div><h1>Frameworks &amp; tools</h1><p id="subtitle"></p></div>
-    <button class="status" id="status"></button>
-  </section>
   <nav class="sheets" aria-label="Benchmark sheets" id="sheets"></nav>
+  <section class="intro">
+    <div><h1 id="heading">Web frameworks</h1><p id="subtitle"></p></div>
+    <label class="toggle" id="sample-control"><input id="sample-switch" role="switch" type="checkbox"><span>Sample data</span></label>
+  </section>
+  <nav id="switcher" aria-label="Choose a chart" hidden></nav>
+  <div id="charts" role="region" aria-label="Index charts" hidden></div>
+  <div id="tooltip" role="tooltip" hidden></div>
+  <div id="context" hidden><h2>Leaderboard</h2><span id="legend"></span><button id="workload">View protocol <i data-icon="arrow"></i></button></div>
   <section class="bar" aria-label="Table controls">
     <label class="search"><i data-icon="search"></i><input id="q" type="search" autocomplete="off" placeholder="Search tools or repositories" aria-label="Search tools or repositories"><kbd>/</kbd></label>
     <label class="field"><i data-icon="filter"></i><select id="filter" aria-label="Filter by repository language"></select><i data-icon="down"></i></label>
@@ -34,7 +38,6 @@
     <div class="columns"><button class="control" id="columns" aria-expanded="false"><i data-icon="cols"></i>Columns</button><div id="pick" hidden></div></div>
     <button class="control" id="csv" aria-label="Download visible columns as CSV" title="Download CSV"><i data-icon="download"></i></button>
   </section>
-  <div id="context" hidden></div>
   <div class="tablebox" role="region" tabindex="0" aria-label="Tool directory">
     <table><thead id="heads"></thead><tbody id="rows"></tbody></table>
     <div id="empty" hidden><strong>No matching tools</strong><p>Try a different search or language.</p><button class="control" id="reset">Clear filters</button></div>
