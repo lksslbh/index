@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Explore sample charts for frameworks, JavaScript engines, runtimes and desktop toolkits. Compare project details and inspect reproducible benchmark protocols.">
+  <meta name="description" content="Explore frameworks, build tools, servers, JavaScript engines, runtimes and desktop toolkits. See how Web Analysis measures speed, memory, output size and energy.">
   <title>Web Analysis — Frameworks and developer tools</title>
-  <link rel="icon" href="assets/index.svg?v=9">
-  <script src="theme.js?v=9"></script>
-  <link rel="stylesheet" href="style.css?v=9">
-  <script defer src="snapshot.js?v=9"></script>
-  <script defer src="app.js?v=9"></script>
-  <script defer src="guide.js?v=9"></script>
-  <script defer src="news.js?v=9"></script>
-  <script defer src="profiles.js?v=9"></script>
+  <link rel="icon" href="assets/index.svg?v=10">
+  <script src="theme.js?v=10"></script>
+  <link rel="stylesheet" href="style.css?v=10">
+  <script defer src="snapshot.js?v=10"></script>
+  <script defer src="app.js?v=10"></script>
+  <script defer src="guide.js?v=10"></script>
+  <script defer src="news.js?v=10"></script>
+  <script defer src="profiles.js?v=10"></script>
 </head>
 <body>
 <header><div class="wrap head">
-  <a class="brand" href="./"><img src="assets/index.svg?v=9" alt="" width="33" height="33">Web <span>Analysis</span></a>
+  <a class="brand" href="./" aria-label="Web Analysis home"><img src="assets/index.svg?v=10" alt="" width="33" height="33">Web <span>Analysis</span></a>
   <nav aria-label="Resources">
     <a id="news-link" href="?page=news">News</a>
     <a id="method" href="?page=methodology">Methodology</a>
@@ -29,11 +29,12 @@
   <nav class="sheets" aria-label="Benchmark sheets" id="sheets"></nav>
   <section class="intro">
     <div><h1 id="heading">Web frameworks</h1><p id="subtitle"></p></div>
-    <label class="toggle" id="sample-control"><input id="sample-switch" role="switch" type="checkbox"><span>Sample data</span></label>
+    <a class="control" id="browse-projects" href="?view=table#analysis"></a>
   </section>
   <nav id="switcher" aria-label="Choose a chart" hidden></nav>
   <div id="charts" role="region" aria-label="Index charts" hidden></div>
   <div id="tooltip" role="tooltip" hidden></div>
+  <nav id="project-links" aria-label="Project profiles"></nav>
   <section class="news" aria-labelledby="news-heading">
     <div class="news-heading"><h2 id="news-heading"><a href="?page=news">Framework news</a></h2>
       <a class="text" href="?page=news">All news <i data-icon="arrow"></i></a>
@@ -63,7 +64,7 @@
     <div class="columns"><button class="control" id="columns" aria-expanded="false"><i data-icon="cols"></i>Columns</button><div id="pick" hidden></div></div>
     <button class="control" id="csv" aria-label="Download visible columns as CSV" title="Download CSV"><i data-icon="download"></i></button>
   </section>
-  <div class="tablebox" role="region" tabindex="0" aria-label="Tool directory">
+  <div class="tablebox" role="region" tabindex="0" aria-label="Tool comparison table">
     <table><thead id="heads"></thead><tbody id="rows"></tbody></table>
     <div id="empty" hidden><strong>No matching tools</strong><p>Try a different search or language.</p><button class="control" id="reset">Clear filters</button></div>
   </div>

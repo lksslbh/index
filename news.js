@@ -9,20 +9,20 @@ const posts=[
     cover:'requirements', label:'Project requirements', symbol:'filter',
     sections:[
       ['Start with one constraint','For a shop, pick Fast page loads to see which tools meet the initial load budget. If the same shop runs on a shared kiosk, try Low memory instead. Each preset fills the visible fields, so you can see exactly what changed.'],
-      ['Keep the limits that matter','To combine constraints, choose Balanced and edit the fields. For example, you could set the web load limit to 2,000 ms and clear the test threshold while keeping the memory budget. Only tools meeting every filled limit appear. An empty field puts no restriction on that measurement.'],
-      ['Check the shortlist','Open a profile and check the raw results for the tasks your users repeat. A page can load quickly and still respond slowly when someone filters the catalogue. The sample view uses fictional numbers, so use it to explore the controls and wait for measured results before making a choice.']
+      ['Keep the limits that matter','To combine constraints, choose Balanced and edit the fields. For example, you could set the web load limit to 2,000 ms and clear the output limit while keeping the memory budget. Only tools meeting every filled limit appear. An empty field puts no restriction on that measurement.'],
+      ['Check the shortlist','Open a profile and check the raw results for the tasks your users repeat. A page can load quickly and still respond slowly when someone filters the catalogue. Wait for measured results in the same environment before making a choice.']
     ],
     href:'?sheet=web#chart-project-requirements', action:'Try project requirements'
   },
   {
     slug:'reading-the-index', category:'Guides', date:'2026-12-29',
     title:'Why the fastest tool can finish second',
-    summary:'A worked example shows how speed, memory and maintenance affect the Index.',
+    summary:'How to read uncapped points and spot trade-offs between speed, memory and release size.',
     cover:'scores', label:'Inside the Index', symbol:'bars',
     sections:[
-      ['A ten-point lead in Speed','Imagine two web frameworks with identical test results, code quality and transfer sizes. One scores 90 for Speed and 50 for Memory. The other scores 80 for Speed and 80 for Memory. These are fictional scores on the 0–100 scale.'],
-      ['Follow the weights','Speed carries 30% of the web Index. A ten-point advantage adds three points. Memory carries 15%, so a thirty-point gap costs 4.5 points. The second framework finishes 1.5 Index points ahead.'],
-      ['Read the measurements','A small difference in the total can hide a much larger difference in one measurement. Open the Index breakdown, then check raw cold load time, interaction latency and peak memory against your project’s limits. A score alone cannot establish whether a difference is repeatable.']
+      ['Start with the reference','Each measurement has a fixed reference worth 100 points. Halving the time needed for the same operation adds 25 points to its timing score. Repeating that improvement adds another 25. The scale stays open even as tools get faster.'],
+      ['Follow the weights','On the web sheet, Speed accounts for a quarter of the Index. The other three quarters cover memory, CPU, output size, rendering, I/O, energy and sustained performance. A lead in page load time can be outweighed by a larger memory footprint or a heavier release.'],
+      ['Read the measurements','Open the Index breakdown and check cold page load, interaction latency, release size and peak memory against your project’s limits. A small difference in points alone cannot establish whether a difference is repeatable.']
     ],
     href:'?page=methodology#scoring', action:'Read the scoring methodology'
   },
