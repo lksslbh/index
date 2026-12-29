@@ -1,0 +1,102 @@
+'use strict';
+
+// A study ID pins one campaign and one full selection within it.
+const overall=c=>!c.scope||!Object.values(c.scope).some(Boolean);
+const activeStudy=(key,id)=>db.results.find(c=>c.track===key&&!c.archived&&(id?c.plan===id:overall(c)));
+const studyDate=c=>c.date?new Date(c.date+'T00:00:00Z').toLocaleDateString('en-GB',
+  {day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'Undated';
+const studyLabel=c=>[studyDate(c),c.environment].join(' · ');
+const eligible=e=>!!e&&entry(e)?.status==='measured'&&!entry(e).failed.length;
+const sameSeries=(a,b)=>a?.series&&a.series===b?.series;
+function historyRows(e){
+  if(!eligible(e)||!entry(e).past)return [];
+  const rows=datasets.get(cohort.history)?.[entry(e).series]||[];
+  return rows.filter(r=>r.date<=cohort.date);
+}
+function studyFacts(c){
+  const system=c.configurations?c.configurations+' configurations':[c.hardware,c.os_arch].filter(Boolean).join(' · ');
+  return [system!==c.environment?system:null,c.mode,c.scale&&nice(c.scale)+' workload','Protocol '+c.version,c.study_size+' blocks']
+    .filter(Boolean).map(esc).join(' · ');
+}
+function openArchive(){
+  const file=db.datasets?.[sheet]?.archive;
+  if(!file)return;
+  if(!datasets.has(file)){
+    const current=cohort,token=navigation;
+    modal('Study archive','<p role="status">Loading studies…</p>');
+    const active=()=>current===cohort&&token===navigation&&dialog.open&&$('title').textContent==='Study archive';
+    fetchDataset(file).then(()=>{if(active())openArchive()},()=>{
+      if(!active())return;
+      dialog.close();
+      retryResults('Could not load the study archive.',openArchive);
+    });
+    return;
+  }
+  const list=datasets.get(file).filter(c=>cohort&&!overall(cohort)?matchesScope(c,cohort.scope):overall(c));
+  modal('Study archive','<p>'+esc(titles[sheet])+'. Trends use earlier dates with matching conditions and tool configurations. Each ranking uses one study.</p>'+
+    '<div class="study-list">'+list.map(c=>{
+      const state=c.archived?'Evidence only':c.plan===cohort?.plan?'Selected':sameSeries(c,cohort)?'Matching conditions':'Separate conditions';
+      const meta=Object.entries(c.entries).map(([id,r])=>{
+        const name=db.tools.find(e=>e.id===id).name;
+        const config=Object.entries(r.configuration||{}).map(([k,v])=>nice(k)+' · '+v).join(' / ');
+        return '<div><dt>'+esc(name)+' '+esc(r.version)+'</dt><dd>'+esc(config)+'</dd></div>';
+      }).join('');
+      return '<section class="study-item" data-state="'+(c.plan===cohort?.plan?'selected':'other')+'"><div><b>'+studyDate(c)+'</b><span>'+state+'</span></div>'+
+        '<p>'+esc(c.environment)+'</p><small>'+studyFacts(c)+'</small>'+
+        '<details><summary>Configurations · '+Object.keys(c.entries).length+'</summary><dl>'+meta+'</dl></details>'+
+        '<div>'+(c.archived||c.plan===cohort?.plan?'':'<button class="control" data-study="'+c.plan+'">View study '+icon('arrow')+'</button>')+
+        (c.evidence?'<a class="text" href="'+esc(c.evidence)+'">Evidence · '+esc(c.reviewer)+icon('external')+'</a>':'')+'</div></section>';
+    }).join('')+'</div>');
+  dialog.querySelector('.study-list').onclick=ev=>{
+    const id=ev.target.closest('[data-study]')?.dataset.study;
+    if(!id)return;
+    const selected=[...chosen];
+    dialog.close();
+    const key=sheet;
+    loadDay(key,id,()=>{
+      setSheet(key,false,id);
+      chosen=new Set(selected);
+      syncSelection();
+    });
+  };
+}
+function studyControls(){
+  scopeControls();
+  $('study-controls').hidden=!db.datasets?.[sheet];
+  $('modes').hidden=!cohort||products().length<2;
+  $('mode-leaders').setAttribute('aria-pressed',String(!chosen.size));
+  $('choose-products').setAttribute('aria-pressed',String(!!chosen.size));
+  $('choose-products').textContent=chosen.size?'Custom · '+chosen.size:'Custom comparison';
+  $('study-picker').title='Open study archive';
+  $('study-picker').innerHTML=icon('history')+'<span>'+esc(cohort?.scope?studyDate(cohort):cohort?studyLabel(cohort):'Study archive')+'</span>'+icon('down');
+}
+$('study-picker').onclick=openArchive;
+$('mode-leaders').onclick=()=>{chosen.clear();syncSelection()};
+
+// Orient the paired block interval to the row's tool, irrespective of stored pair order.
+const signed=n=>(n>0?'+':'')+n.toLocaleString('en',{maximumFractionDigits:2});
+function difference(e,reference){
+  if(!eligible(e)||!eligible(reference))return null;
+  if(e===reference)return {delta:0,verdict:'Reference'};
+  const pair=cohort.pairs.find(p=>(p.a===e.id&&p.b===reference.id)||(p.b===e.id&&p.a===reference.id));
+  if(!pair)return null;
+  const [low,high,delta]=pair.a===e.id?[pair.low,pair.high,pair.delta]:[-pair.high,-pair.low,-pair.delta];
+  const verdict=low>2?'Ahead':high< -2?'Behind':low>=-2&&high<=2?'Practical tie':'Unresolved';
+  return {low,high,delta,verdict};
+}
+function intervalText(d){
+  return d?.low==null?'':signed(d.low)+' to '+signed(d.high);
+}
+function uncertaintyCell(e,reference){
+  const d=difference(e,reference);
+  if(!d)return '<span class="missing">'+(entry(e)?.failed.length?'Ineligible':'—')+'</span>';
+  if(e===reference)return '<span class="verdict reference">Reference</span>';
+  return '<div class="effect"><span class="verdict '+d.verdict.split(' ')[0].toLowerCase()+'">'+d.verdict+'</span>'+
+    '<span>'+signed(d.delta)+' pts</span><small>95% interval '+intervalText(d)+'</small></div>';
+}
+function uncertaintyNote(reference){
+  if(!reference)return '';
+  return '<div class="paired-note">'+icon('info')+'<span>Speed differences are relative to <b>'+esc(reference.name)+
+    '</b>. A 95% interval inside ±2 points indicates a practical tie. Intervals crossing a margin are unresolved. '+
+    '<a class="text" href="?page=methodology#scoring">How it works</a></span></div>';
+}
