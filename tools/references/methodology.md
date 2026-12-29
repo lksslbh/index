@@ -1,63 +1,76 @@
-# Web Analysis · experimental 0.5.0
+# Web Analysis · protocol 0.6.0
 
-A score describes one task on one platform at one point in time. Compare raw measurements first. Keep web delivery, build tools, servers, JS engines, runtimes and desktop applications separate. Never pool different architectures, browsers, hardware, operating systems, output modes, task sets or rules versions into one ranking. Use a new plan for each. A broad project may have several profiles. A narrow library can use a matched adapter and be labelled as part of that stack. If no profile fits, report raw data and design a new protocol before scoring.
+[Workload definitions and references](profiles.json) · [All test procedures](https://lksslbh.github.io/index/?page=methodology) · [Hardware measurements](https://lksslbh.github.io/index/?page=metrics) · [Collector](../README.md)
 
-## Freeze a fair comparison
+The Index measures resource use and elapsed work for a particular task. A score applies only to one matched workload, scale, environment and protocol revision. A product can appear on multiple sheets. The directory does not certify any implementation. Earlier protocols have different definitions and need separate studies.
 
-1. Define the user-visible job, allowed implementation choices, exact data, seed, checks and observable completion. Specify the baseline and representative maintained alternatives before pilot runs. Record unsupported prerequisites and exclusions with reasons. Once admitted, retain failures. Give each stack an idiomatic, documented implementation and equal tuning time. Separate out-of-box, optimised, preview and diagnostic builds. Benchmark identical feature sets including accessibility, error handling and data integrity. Do not disable work for only one entrant.
-2. Have another reviewer inspect equivalence, labels, conflicts of interest and scripts. Publish the specification to participating maintainers for corrections only with authorisation. Keep sponsor and reviewer in the plan. Define exclusions, repetitions, important effect sizes, ties, timeout treatment, sample size and stop rules before gathering results. Use a disjoint pilot to estimate noise. Maintain held-out tasks. Never select the best machine, run or framework version after looking.
-3. Use the helper's `init` command. Replace every blank. Entrant IDs are unique labels. Pin versions and toolchains. Set `artifact_sha256` to the lowercase SHA-256 of the tested binary or a canonical artifact manifest covering the whole stack. Scope records the same hardware and OS including architecture, runtime policy, power and thermal state, browser and driver where applicable, mode, cache, network, CPU and memory limits, timing boundaries and equal tuning budget. Include UTC date, reviewer, sponsor and exclusions. Use explicit explanations for irrelevant scope fields.
-4. Supply three local filenames relative to the draft under `inputs`. Use an immutable dataset or fixture manifest, the harness or its complete manifest, and a protocol document identifying every command, environment variable allowlist, task sequence, grading rule, evidence source and clock. Specify what counts as a pass for **every** label in the profile. For example a keyboard check requires recorded traversal, activation, dismissal, visible focus and return without pointer use. Include exact acceptance tolerances. Multiple reviewers resolve subjective checks blind using a preregistered rule. Separate automated accessibility checks from real assistive technology evidence.
-5. Set blocks to at least six and a multiple of entrant count. Each block contains every entrant in the same conditions on the same case. Seeded shuffled cycles rotate through every starting position. Randomise task order separately in the protocol. Ensure repeated cases are independent, clear state and provide cooldowns between trials. Increase blocks before measurement for noisy work. Save the printed `freeze` digest independently with the time of registration. Archive the inputs, software and plan. The digest detects changes relative to that record. It cannot prove preregistration, honest collection or artifact identity.
+## Before timing
 
-## Collect evidence
+1. Register the user-visible outcome, fixed inputs, modes, completion conditions, allowed APIs, supported alternatives and acceptance tolerances. Separate static delivery, SSR, client rendering, API responses, experimental backends and optimised builds when they perform different work. Identify the full stack behind each library. Keep accessibility, error handling, output correctness and persistence equivalent.
+2. Choose currently maintained implementations using the same selection date. Record the exact release, source or artifact hash, build flags, dependencies, wrapper and toolchain. Give every entrant the same tuning budget. Invite corrections to an implementation before freezing it. Record excluded candidates, sponsor, reviewer and conflicts of interest. Lukas contributes to Krate.
+3. Pin the data, routes, media, oracle and held-out cases. For each check ID follow the corresponding entry under `procedures` in the profile. Agree how failures, timeouts, thermal excursions and instrumentation faults will be handled. Preserve failed attempts. An unsupported prerequisite belongs in the exclusion record before admission. Once admitted, never drop an inconvenient result.
+4. Fix CPU and memory limits, network, display, locale, power, idle baseline, OS, architecture, browser, compiler, GPU and actual rendering backend. Use separate studies for different hardware or operating systems. Avoid competing background work. Keep binaries and clocks identical across a study except for implementation-specific requirements. Use a separate authorised pilot to estimate noise before deciding the sample size.
+5. Register at least six complete blocks in a multiple of the entrant count. Within each cycle shuffle with the registered seed, then rotate the order so each entrant occupies each position once. Each block runs all entrants sequentially. Specify reset and cooling procedures. Predefine any additional task randomisation. Archive the plan digest independently before execution.
 
-Run exactly the order in `plan.json`. Fill `observations.json` without changing IDs, positions or blocks. One row represents the profile's entire within-block protocol for one entrant. Store a private nonempty relative evidence filename in each row. Keep timestamps, unique row IDs, launch options, actual binary and backend, raw samples, invalid attempts and resource traces in the evidence. Shared log files need identifiable records for every row. Keep source data inside the run directory. Use monotonic clocks and nearest-rank percentiles. Medians of repeated values use the midpoint for even counts. Track timers and counters at matched process boundaries. Never mix measured and synthetic rows.
+## Workloads
 
-- Required checks are hard gates in every block. Include feature equivalence in the oracle. A failed mandatory feature, wrong code, data loss or invalid output fails eligibility regardless of speed. Soft checks are booleans per block. A measured lack of required functionality fails the check. Unknown is missing. Never replace a missing observation with zero, a timeout with a successful latency or an unrun test with false.
-- If a crash prevents measurement, retain the failed case, mark the comparison incomplete and issue a raw failure report. No composite is available until the complete protocol can run. Keep failed plans. On independently confirmed infrastructure failure stop and document the invalid block and rerun all entrants together under the predefined retry policy. No selective reruns.
-- Metrics use the units in their names. KiB and MiB are binary units. Record raw seconds, milliseconds, counts or rates without converting units across entrants. For server tests freeze load and report offered load, throughput and errors together. A fixed arrival rate can cap every stack equally. Measure sustainable capacity separately.
+Read `describe PROFILE` or the linked sheet for the exact sample counts, raw series, instrument units, 15 verification cases and reference values. The same definitions drive both the site and the scorer.
 
-## Unscored catalogue mode
-
-For an inventory across multiple classes use `init catalog draft.json`. Keep zero blocks, name the snapshot and each entrant, describe the data collection protocol, and identify any inapplicable scope values explicitly. Follow the same freeze and score commands. Fill only `catalog` in the generated observations. This produces all 285 fields with coverage and no scores. Inspect each definition before collecting it. Separate different devices, publishers, suite versions and workloads. Use the selected suite’s own units for individual benchmark results. Do not combine different suites' scores. Separate virtualised, keyed and positional lists. Measure component updates from input to verified painted output on the same browser or display.
-
-## Measurement catalogue
-
-`catalog.json` lists category, applicable profiles and each field's [unit, definition]. Each run includes all shared fields and its profile-specific groups. Work through them with identical probes. Use one scalar per entrant for each defined summary, plus traces and sample counts in evidence. Where a definition leaves an aggregate open, freeze it in the protocol, defaulting to median across blocks for continuous quantities. Keep counts over the full declared window and name the denominator of every percentage. Use the same source and snapshot date for repository facts. For optional dimensions that lack a stable boundary, record why. Do not compare differently scoped costs, sampling tools or reporting windows.
-
-| Status | Value | Evidence |
+| Workload | Work performed in one block per entrant | Accounting window |
 | --- | --- | --- |
-| measured | Number, boolean, ISO date or text per field | Relative file with raw observation, definition and provenance |
-| unsupported | null | Evidence of absent capability |
-| inapplicable | null | Reason it falls outside this workload |
-| blocked | null | Failed prerequisite or unavailable instrument |
-| unknown | null | Empty path, still unexamined |
+| [Web](https://lksslbh.github.io/index/?page=methodology#web) | Same 100-product catalogue, detail pages, filters, deep links and cart. Five new browser contexts, six visible actions in each, then one warm return per visit. Scroll 660 steps in the final context. | Cold LCP, interaction p95 and warm readiness. Aggregate browser CPU and energy over the five visits, excluding scroll. Count cold JavaScript and wire traffic separately from release size. |
+| [Build tools](https://lksslbh.github.io/index/?page=methodology#tooling) | Identical 1,000-page site. Clean production build, unchanged warm build and 30 unique development edits alternating direct and atomic writes. Verify both outputs and the visible revisions. | Build CPU, RSS, storage and energy cover the clean build. Edit timing ends after the correct visible revision. Dependency installation is outside the clock. |
+| [Servers](https://lksslbh.github.io/index/?page=methodology#server) | Five fresh starts to a valid response. A separate 30-second warm-up precedes 60 seconds of fixed-rate, open-loop arrivals. Verify the exact response and keep scheduled order. | Latency includes time in the queue. Count verified responses per 60 seconds and charge CPU, energy and request/response traffic per success. Fixed offered load does not estimate maximum capacity. |
+| [JS engines](https://lksslbh.github.io/index/?page=methodology#engine) | The same portable UTF-8 source, input seed and language checks. Five fresh launches, fixed warm-up and 30 matching checksum batches. | Include host and workers. Account CPU and energy per warm batch. Sample idle memory for one second after six quiet seconds. No external I/O score. |
+| [Runtimes](https://lksslbh.github.io/index/?page=methodology#runtime) | The same module graph, files and permissions. Five launches and 30 warm jobs after the fixed warm-up. Verify the output digest and invalid-input cases. | Count CPU, energy and storage per warm job. Exclude installation and external network work. |
+| [Desktop](https://lksslbh.github.io/index/?page=methodology#native) | Installed editor with persistent notes, host round trip and 10,000 rows. Five fresh starts, 50 key-to-visible events and 660 equal scroll steps at 60 Hz. | Account launch traffic separately. CPU and energy cover editing and scroll. Measure idle RSS after six quiet seconds. Include all private runtime files in installed size. |
 
-For example `"Resources.peak_ram": {"status":"measured","value":154.2,"evidence":"logs/tree.json"}`. A measured false or zero is a valid observation when the field allows it. Structural metadata, ecosystem activity and optional measurements never earn points. Report coverage separately. A sparse catalogue must be labelled partial. Avoid broad claims when important trade-offs remain unmeasured. Extend the catalogue with a new version, field definition, direction where relevant, units, evidence and tests. Keep the original release for reproducing older reports.
+Each track has three mandatory checks. A failure in any block makes the entry ineligible. Its raw readings and failed IDs remain available. The twelve supporting checks inform interpretation and carry no points. Unknown is distinct from a measured failure. A missing required observation, missing verification or invalid instrument reading prevents a complete score. Never replace a timeout with a successful latency or a missing value with zero. If a driver cannot deliver the evidence, preserve the partial run, investigate and use the preregistered retry policy for a whole matched study.
 
-## Index, Speed and Memory
+## Measurement boundaries
 
-Compare within a workload only. Each of the three fixed scores is between 0 and 100. Higher is better. Protocol 0.5 requires a fresh plan, complete memory data and a matched maintenance suite. Do not rank historical scores beside this version.
+- **Time.** Use monotonic clocks with fixed start and stop events. Keep the ordered trace. A median uses the midpoint of the two middle readings for even counts. Percentiles use the one-based rank `ceil(n × p / 100)`. A private descriptive p99 needs at least 100 samples and a p95 needs at least 20. The browser driver uses a visible-result paint proxy. Physical input-to-photon claims require an external rig.
+- **Memory.** Sample simultaneous process-tree RSS at a 10 ms target cadence. Add the resident bytes per sampling instant. Take the median and maximum of that series within the active block. Idle memory is measured only in the designated window. Disclose shared-page double counting, sampling jitter and missed short processes. Compare matching boundaries only.
+- **CPU.** Track user plus kernel time across the complete process tree. Retain the last observed counters of workers that exit. Remove pre-existing work at the start of a warm window. The controller, load generator and verifier stay outside process accounting. Use external process accounting when short-lived workers cannot be captured reliably.
+- **Output.** Sum logical file bytes for the required production tree. Include private dependencies. Exclude caches and web source maps. Report shared system prerequisites separately. A KiB is 1,024 bytes and a MiB is 1,048,576 bytes. For delivered web JavaScript, recompress each cold script body at gzip level 9 and sum. Keep transport bytes separate.
+- **Rendering and I/O.** Preserve missed intervals in the 660-frame trace. Confirm the display and actual backend. Use one storage or network boundary throughout. Do not mix logical disk operations, physical writes and network traffic. The reference server driver measures HTTP message bytes over loopback.
+- **Energy.** Record the calibrated meter, system boundary, sampling overhead and resolution. Subtract idle watts times elapsed seconds from the change in cumulative joules. Divide by completed units. Reject counter resets, unresolved wraps and values below resolution. If per-process metering is unavailable, use equivalent isolated systems and explicitly document system-wide overhead.
+- **Sustained performance.** Split the ordered warm data into fifths, rounding the group size down. Use the first and final groups. Slowdown is `max(0, 100 × (last median / first median − 1))`. Keep the ordering and task mix comparable. This limited indicator does not replace a long soak.
 
-For each numerical reading calculate `clamp(100 × (value − worst) / (best − worst), 0, 100)`. The fixed anchors in each profile handle both lower latency and higher throughput. Never scale relative to the winner.
+## Open-ended points
 
-- **Speed** averages all speed points equally in each block, including throughput where specified.
-- **Memory** averages points for median and peak active RSS, plus idle RSS when defined. Sample summed resident memory across the specified process boundary every 10 ms. Use the same accounting for shared pages, warm-up, active interval and idle pause. Preserve traces. Sampled peaks can miss short spikes.
-- **Index** combines the test pass rate (20%), maintenance success (20%), Speed (30%), Memory (15%) and other resource points (15%). Engines have no other resource group, so Memory receives 30%. Other resources average all registered non-memory resource measurements such as transfer size or CPU. Each input contributes once.
+The fixed reference earns **100 points**. Faster or lighter implementations can score higher. The zero floor is the only clamp. The log scale gives the same improvement for the same proportional gain regardless of the other entrants.
 
-Average the three test groups equally after computing their individual pass rates. Test the [24 maintenance cases](https://lksslbh.github.io/index/?page=methodology#maintenance) once per entrant under the same frozen conditions. A case passes only when the change meets its acceptance criteria, the existing suite passes, the regression test detects a seeded fault and a clean rebuild succeeds. Use the fraction passing as a percentage. Record evidence for every case. Keep that result fixed across timing blocks. A missing case or measurement prevents scoring.
+Let `x` be the raw measurement, `r` its positive reference and `s` the offset specified by the profile. For each measurement calculate the following within a block.
 
-For example, 90 for tests, 75 for maintenance, 80 for Speed, 70 for Memory and 60 for other resources yield a web Index of 76.5.
+```text
+Lower is better       ratio = (r + s) / (x + s)
+Higher throughput     ratio = (x + s) / (r + s)
+Input points          max(0, 100 + 25 × log₂(ratio))
+Category points       arithmetic mean of its input points
+Block Index           sum(category points × weight / 100)
+Published Index       arithmetic mean of eligible block scores
+```
 
-## Interpret the figures
+A favourable ratio of two earns 125 points. A ratio of one half earns 75. Each further doubling adds 25 points. An offset of one in the registered unit handles inputs that admit a genuine zero. Apply that offset to both quantities before computing the ratio. Offsets do not make missing observations eligible. Scores use full precision through aggregation.
 
-- Compute the weighted total in each matched block and average the block totals. Show equal weights as a sensitivity check. Display raw medians separately. Report trade-offs if rankings change. Paired intervals capture block variation only and do not estimate uncertainty in the maintenance suite.
-- Compare eligible entrants by signed per-block differences. Resample complete paired differences with replacement 2,000 times using the frozen seed. Report the 2.5th and 97.5th nearest-rank percentiles of the mean. An interval inside ±2 points is practically tied, one wholly beyond either margin is directional, and overlap is unresolved. These exploratory ranges assume independent blocks, are unstable at small n and have no correction for many comparisons. Rerun on held-out data before drawing conclusions.
-- Inspect `report.json` against logs, plan, hashes and missing measurements. The helper checks structure and file presence and fingerprints evidence. It cannot judge the truth of a claim or verify actual execution. Keep outputs private. A report is neither a release gate nor a universal winner.
+| Category | Web and desktop | Build tools, servers and runtimes | Engines |
+| --- | ---: | ---: | ---: |
+| Speed | 25% | 30% | 30% |
+| Memory | 20% | 20% | 25% |
+| CPU | 15% | 15% | 20% |
+| Output size | 15% | 15% | 15% |
+| Rendering | 10% | — | — |
+| I/O | 5% | 10% | — |
+| Energy | 5% | 5% | 5% |
+| Sustained performance | 5% | 5% | 5% |
 
-All weights, anchors and the two-point margin are proposals. Before using them publicly, calibrate on multiple independent stacks and machines, inspect saturation, compare blind user outcomes and repeatability, document disagreements, and freeze a new version before testing held-out entrants.
+Speed and Memory use the arithmetic mean of their respective block scores. Raw charts use the median of block measurements. A transformed median need not equal a mean of transformed readings. There is no missing-weight redistribution. Category weights and references are provisional design choices. Validate them with disjoint pilot studies and fix a new protocol version before changing the scale. Never adjust a reference to a cohort winner.
 
-## Design sources
+## Interpretation and publication
 
-[JavaScript engines zoo](https://zoo.js.org/) inspired the architecture-specific catalogue and individual results. [Artificial Analysis](https://artificialanalysis.ai/methodology/) inspired separating headline measures from practical trade-offs. This is an independent rubric. [NIST blocking](https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm) and [SPEC reporting rules](https://www.spec.org/cpu2017/Docs/runrules.html) inform the experimental controls. This is not an official result from those organisations.
+For each eligible pair subtract block Index scores in the same order. Bootstrap those paired differences 2,000 times with replacement using the frozen seed. Sort the replicate means and take one-based ranks 50 and 1,950 for a descriptive 95% interval. An interval entirely within ±2 points is a practical tie. A lower endpoint above +2 or upper endpoint below −2 favours one entrant. All other intervals are unresolved. Review the equal-category-weight sensitivity estimate. Small samples, autocorrelation, observer overhead and multiple comparisons limit inference.
+
+Optional [diagnostics](hardware.json) have no weight. Their [calculation rules](../diagnostics.py) specify raw inputs where supported. Only show a diagnostic median for an entrant when all its blocks report it. Record other scales, CPU pressure, memory pressure, cache states, bursts, thermal recovery, secondary platforms and tracing passes separately. Publish the setup and error bounds for every diagnostic. The [general catalogue](catalog.json) is for unscored inventory work. Keep popularity, cost and developer experience on the individual profile with a date, source and scope.
+
+An independent reviewer checks equivalence, identities, feature gates, traces, sampling quality, failures, study boundaries and disclosures before a public report. Use one approved study per sheet, preserve the original protocol version and remove identifiers, secrets and local paths. Never publish raw private run directories.

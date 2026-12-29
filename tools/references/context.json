@@ -1,0 +1,132 @@
+{
+  "Popularity": {
+    "downloads": [
+      "count",
+      "Package downloads over a declared 30-day period"
+    ],
+    "forks": [
+      "count",
+      "Repository forks at the stated snapshot"
+    ],
+    "contributors": [
+      "count",
+      "Distinct human contributors over the preceding year"
+    ],
+    "releases": [
+      "count",
+      "Stable releases over the preceding year"
+    ]
+  },
+  "Costs": {
+    "cost_per_1000": [
+      "USD",
+      "Total disclosed compute and service cost per thousand valid operations"
+    ],
+    "compute_cost": [
+      "USD",
+      "Metered compute cost over fixed workload and region"
+    ],
+    "memory_cost": [
+      "USD",
+      "Billed memory cost over fixed workload"
+    ],
+    "egress_cost": [
+      "USD",
+      "Billed network cost over fixed workload"
+    ],
+    "licensing_cost": [
+      "USD",
+      "Published licensing fee for declared seats and period"
+    ]
+  },
+  "Developer experience": {
+    "setup_steps": [
+      "count",
+      "Documented manual steps through first working run"
+    ],
+    "first_success": [
+      "s",
+      "Clean start to first passing fixture"
+    ],
+    "app_lines": [
+      "lines",
+      "Authored nonblank noncomment implementation excluding starter"
+    ],
+    "config_lines": [
+      "lines",
+      "Handwritten configuration delta"
+    ],
+    "boilerplate": [
+      "files",
+      "Added files beyond shared starter"
+    ],
+    "docs_pass": [
+      "%",
+      "Pinned examples passing in clean environment"
+    ],
+    "type_coverage": [
+      "%",
+      "Typed public exports verified by fixture"
+    ],
+    "diagnostics": [
+      "%",
+      "Seeded errors correctly located by file and line"
+    ],
+    "debugger": [
+      "%",
+      "Breakpoints and source mappings landing correctly"
+    ],
+    "test_support": [
+      "%",
+      "Unit, integration and end-to-end fixtures supported"
+    ],
+    "migration": [
+      "min",
+      "Elapsed effort to upgrade agreed prior version and pass suite"
+    ],
+    "breaking_changes": [
+      "count",
+      "Verified API breaks on fixed consumer corpus"
+    ],
+    "editor_support": [
+      "%",
+      "Completion, navigation and rename probes passing"
+    ],
+    "platform_pass": [
+      "%",
+      "Passing environments over full predefined roster"
+    ],
+    "documentation_coverage": [
+      "%",
+      "Public interfaces with working documented examples"
+    ],
+    "setup_success": [
+      "%",
+      "Fresh supported environments completing documented onboarding"
+    ],
+    "task_completion": [
+      "%",
+      "Participants completing the same task unaided under a fixed protocol"
+    ],
+    "task_time": [
+      "s",
+      "Median elapsed human time across successful tasks with censored failures disclosed"
+    ],
+    "satisfaction": [
+      "score",
+      "Mean fixed questionnaire score with scale, sample size and uncertainty"
+    ],
+    "support_response": [
+      "h",
+      "Median first maintainer response for matched issues with censored share"
+    ],
+    "maintenance_effort": [
+      "h",
+      "Measured developer hours for predefined upkeep and repair tasks"
+    ],
+    "maintenance_pass": [
+      "%",
+      "Share of 24 matched maintenance tasks passing acceptance, regression, fault detection and clean rebuild checks."
+    ]
+  }
+}

@@ -4,48 +4,50 @@
 
 A searchable directory of web frameworks, build tools, servers, JavaScript engines, runtimes and desktop toolkits. This personal project is maintained by [Lukas](https://github.com/lksslbh), a contributor to Krate. Krate and Opon are included alongside other candidates. Inclusion means a tool is a candidate. It does not imply verified feature support or a benchmark result.
 
-## Explore locally
+## Read a comparison
 
-Open [docs/index.html](docs/index.html) in a browser or serve the directory with `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs`. No dependencies, accounts, analytics or API keys are required. Web opens first. Each workload has three fixed 0–100 charts. Index combines every scored measure. Speed and Memory each average all normalized readings in their respective groups. Higher scores are better. View raw readings below the charts. The test pass rate averages the three check groups equally. Below the news and release notes, choose Charts for detailed measurements or Table for the sortable leaderboard. Use `?view=table#analysis` for a direct link to the table. All tools remains an unranked directory.
+Start with the [web sheet](https://lksslbh.github.io/index/) or [all 48 projects](https://lksslbh.github.io/index/?sheet=all). Each workload has its own protocol. Until a matched study is reviewed, the headline panels explain the categories and fixed reference values. There are no placeholder rankings. A blank result means no eligible measurement has been published.
 
-Select a tool in a chart, table or comparison to open its shareable profile. For example, [Krate](https://lksslbh.github.io/index/?tool=krate) has distinct [build](https://lksslbh.github.io/index/?tool=krate&sheet=tooling) and web views. The scatter plot compares two measurements at a time in their original units. The distribution plots mark each eligible tool, the group median and the selected tool. Rankings share positions for identical scores. The workload metrics compare each value with the median in its original units. All comparisons use the full eligible group for the selected workload, independent of table filters.
+- **Index** combines the hardware categories for one workload. **Speed** covers all of its scored timings and throughput. **Memory** covers median and peak active memory, plus idle memory where applicable.
+- **100 is a reference point.** Each favourable doubling of an adjusted measurement adds 25 points to its score. Scores can rise above 100. The scale has a floor at zero. Only a failure of a required correctness check can disqualify an otherwise complete result. The references and weights in protocol 0.6.0 are provisional.
+- Detailed charts show medians, individual measurements and trade-offs. The [table](https://lksslbh.github.io/index/?view=table#analysis) supports search, sorting, language filters, column choice, side-by-side comparison and CSV. Press `/` to search.
+- [Project requirements](https://lksslbh.github.io/index/#chart-project-requirements) offers balanced, speed, low memory and small output presets. Edit any limit. Shortlists use published measurements and have no influence on scoring.
+- A project can have several views, such as [Krate on the web](https://lksslbh.github.io/index/?tool=krate) and [Krate as a build tool](https://lksslbh.github.io/index/?tool=krate&sheet=tooling). Popularity, costs and developer experience appear only under **Project information** on the dedicated pages. They never affect scores, eligibility, sorting, filters or recommendations.
 
-The temporary sample view generates illustrative values in the browser for sheets without a published cohort. These values are fictional. Hide them with the sample toggle or append `?demo=0` to the site URL. Set `PREVIEW_ENABLED` to false in `docs/app.js` to turn off the feature entirely. The site marks sample CSVs separately and never writes preview values into the result store.
+Read the [methodology](https://lksslbh.github.io/index/?page=methodology#scoring), search [hardware metrics](https://lksslbh.github.io/index/?page=metrics) or browse [news](https://lksslbh.github.io/index/?page=news). The experimental method has 37 distinct scored inputs across the six workloads and 231 optional hardware diagnostics. Each workload uses a defined subset. Twelve supporting checks per workload document behaviour independently of its three required checks.
 
-[Project requirements](https://lksslbh.github.io/index/#chart-project-requirements) offers four editable presets. Balanced sets all three limits. The speed and low memory presets isolate one measurement each. Strict checks requires a test pass rate of at least 90%. Each sheet remembers its own edits while switching views. These examples filter the shortlist only and never enter the scoring protocol.
+## Use the tools
 
-[News](https://lksslbh.github.io/index/?page=news) includes framework announcements and guides. Add posts in date order, newest first, to `docs/news.js`. Use a stable slug for each article link. The two newest framework stories appear on the homepage and link to local articles with official sources. The changelog in `docs/index.html` appears on both pages. Refresh its release links and dates when selecting new releases.
+The [benchmarker](tools/README.md) prepares a balanced schedule, verifies inputs and evidence, runs explicitly authorised jobs, and produces a private HTML report with paired comparisons. The [driver guide](tools/drivers/README.md) covers built-in and external adapters. Real studies need prepared implementations, equivalence checks and calibrated instruments. The 48 entries identify candidates for separate implementation and review.
 
-Open [Methodology](https://lksslbh.github.io/index/?page=methodology) for test instructions and [Metrics](https://lksslbh.github.io/index/?page=metrics) for the searchable catalogue. The header links to the [benchmarking-tools branch](https://github.com/lksslbh/index/tree/benchmarking-tools/tools). Refresh this branch from reviewed main commits when updating the tools. Use `/` to search. Choose a sheet to see its workload or select two to four tools for side-by-side inspection. Column headings change the order. CSV exports the filtered view. Search and sorting are reflected in the hosted URL.
+Inspect the full contract without starting a test or writing a run.
 
-## Data and scope
-
-- [roster.json](data/roster.json) records the date and public metadata from the GitHub repositories linked in each row. Stars, creation year, primary language and detected SPDX identifier describe the repository, including monorepos and mirrors. A missing license identifier does not mean a project has no license. Check upstream terms. The stack and sheet assignments are editorial descriptions. One repository can represent several tools or configurations.
-- [results.json](data/results.json) starts empty. Only reviewed, matched cohorts belong here. Never publish credentials, local evidence paths, private reports or simulated scores. A missing measurement stays blank. No page, build step or automated job starts a benchmark.
-- The [catalogue](tools/references/catalog.json) covers 285 fields. Only the preselected checks and measurements of a [profile](tools/references/profiles.json) determine its experimental index. Popularity never affects scoring.
-
-## Additional developer metrics
-
-Protocol 0.5 requires complete evidence. Index combines test pass rate (20%), code quality (20%), Speed (30%), Memory (15%) and other resource use (15%). For JS engines Memory carries the full resource weight of 30% because there is no other resource group. Each profile stores its weights and anchors in [profiles.json](tools/references/profiles.json). These experimental weights and thresholds require calibration before drawing conclusions. Freeze a new plan for this protocol. Earlier scores are not comparable.
-
-- **Code quality** reports the percentage of 24 maintenance tasks completed safely on the submitted implementation. This experimental proxy measures change safety under a fixed budget. It makes no claim about the entire framework source. See [the protocol](https://lksslbh.github.io/index/?page=methodology#maintenance) for task definitions, controls and exclusions. Include the `maintenance` object with evidence for every task. The former subjective marks are incompatible.
-- **Memory** uses raw `metrics` with `median_rss_mib` and `peak_rss_mib`. Sample summed resident memory of the same process tree every 10 ms during the defined active workload. Include the browser tree in an isolated web run, the build tree for a cold build, the server and sidecars during replay, the host for engine batches, the runtime during jobs and the desktop app during interaction. Use the same platform, boundaries and sampling method for every entrant. Report the median of per-block medians and the median of per-block maxima. Preserve traces, cadence and shared-page accounting in the linked evidence. Samples can miss short peaks. Each memory reading contributes once. Idle memory is a separate measurement.
-
-The maintenance keys are `extend-1` through `extend-6`, then the same six suffixes for `repair`, `upgrade` and `refactor`. Each stores four booleans named `acceptance`, `regressions`, `detects_fault` and `rebuild`, plus a unique `evidence` fragment ID in the cohort record. True means the gate passed. The site counts a task only if all four are true. Never score partial or unverified records. The builder checks the structure. Independent reviewers check the linked artifacts.
+```sh
+python3 tools/scripts/index.py describe web
+```
 
 ## Maintain the site
 
-Use Python 3.10 or later. Edit the JSON inputs or site sources and run the following from the repository root.
+Open [docs/index.html](docs/index.html) directly or serve `docs/` on loopback. Python 3.10+ is sufficient for the builder and offline tests. No accounts, tracking or network access are needed by the static site.
 
 ```sh
 python3 tools/build.py
 python3 tools/build.py --check
 python3 -m unittest discover -s tests
+python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-To check the interactive sample view, use a development environment with Playwright and Chromium installed and run `node tests/charts.cjs`. This check only exercises the UI with fictional data.
+In a development environment with Node, Playwright and the corresponding browsers, use `node tests/charts.cjs`. Set `WA_BROWSER=webkit` or `WA_BROWSER=firefox` for another browser. Use `WEB_ANALYSIS_SITE` with a trailing slash to target an HTTP deployment. These tests exercise directory navigation, themes, chart rules and empty states. They never launch framework benchmarks.
 
-Commit the generated `docs/snapshot.js` with its inputs. The Pages deployment branch is `gh-pages` with `/` as the source. Deploy only the contents of `docs/`, including `.nojekyll`. For a later release with an up-to-date local main and the published branch fetched, use `git subtree split --prefix=docs -b site-release` and review the diff against `origin/gh-pages`. Publish a normal fast-forward or merge the reviewed static tree on that branch. Do not force-push over other maintainers.
+### Source files
+
+- [roster.json](data/roster.json) records the date and public metadata from the GitHub repositories linked in each row. Stars, creation year, primary language and detected SPDX identifier describe the repository, including monorepos and mirrors. A missing license identifier does not mean a project has no license. Check upstream terms. The stack and sheet assignments are editorial descriptions. One repository can represent several tools or configurations.
+- [results.json](data/results.json) holds at most one reviewed matched study per workload. It starts empty. The [builder](tools/build.py) derives points, category scores and paired comparisons from the approved block summaries. Never add invented values or private files.
+- [profiles.json](tools/references/profiles.json) defines workloads, units, checks, samples, weights, offsets and references. [hardware.json](tools/references/hardware.json) selects 139 measurements from the [general catalogue](tools/references/catalog.json) and defines 92 more diagnostics. The [reducers](tools/diagnostics.py) describe their inputs and mathematics.
+- [context.json](tools/references/context.json) defines optional profile fields. Add only documented observations to the optional `data/context.json` file. Key the outer object by project ID and its contents by field name. Every value requires a numeric `value`, ISO date `as_of`, HTTPS `source` and plain-language `scope`. Omit unknowns. The repository star count comes directly from the dated roster.
+- [news.js](docs/news.js) holds articles with stable slugs. The two newest framework stories and the changelog from [index.html](docs/index.html) appear on the home page. Check dates and upstream sources before editing them.
+
+Commit `docs/snapshot.js` alongside its inputs. Keep the [benchmarking-tools branch](https://github.com/lksslbh/index/tree/benchmarking-tools/tools) aligned with the reviewed source. GitHub Pages serves the contents of `docs/` from the root of `gh-pages`, including `.nojekyll`. Review the tree diff before publishing and preserve branch history.
 
 ## Credits
 

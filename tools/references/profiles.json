@@ -1,19 +1,9 @@
 {
-  "version": "0.5.0",
+  "version": "0.6.0",
   "profiles": {
     "web": {
       "title": "Page delivery",
-      "candidates": [
-        "Krate",
-        "Next.js",
-        "Astro",
-        "SvelteKit",
-        "Remix",
-        "Nuxt",
-        "Vite + React",
-        "SolidStart"
-      ],
-      "protocol": "Serve an equivalent public catalogue with 100 records, product detail, filter, deep link and a keyboard-operated cart. Use the same immutable media, content, route inventory, network and CPU limits. Require initial HTML only in a separately declared static or SSR cohort. Measure 5 fresh browser visits per block, cache and service workers cleared. Take median cold LCP and p95 of 30 input-to-next-paint durations across visits. Count all transferred JS bodies recompressed at gzip level 9, and total cold wire payload (KiB per visit, medians). Sample active resident memory every 10 ms. Record the median and peak in MiB for the same process boundary in each block.",
+      "protocol": "Serve an equivalent public catalogue with 100 records, product detail, filter, deep link and a keyboard-operated cart. Use the same immutable media, content, route inventory, network and CPU limits. Require initial HTML only in a separately declared static or SSR cohort. Measure 5 fresh browser visits per block, cache and service workers cleared. Take median cold LCP and p95 of 30 input-to-next-paint durations across visits. Count all transferred JS bodies recompressed at gzip level 9, and total cold wire payload (KiB per visit, medians). Repeat the navigation in each warm context, then replay 660 scroll frames at 60 Hz in the last context. Measure release bytes before serving and isolate browser CPU and energy for the five visits, each with six interactions and one repeat, excluding the scroll trace.",
       "required": [
         "complete-catalogue",
         "cart-roundtrip",
@@ -43,62 +33,148 @@
         "speed": [
           {
             "name": "cold_lcp_ms",
-            "best": 800,
-            "worst": 4000
+            "reference": 1000,
+            "source": "cold_ms",
+            "stat": "median",
+            "count": 5,
+            "offset": 0
           },
           {
             "name": "interaction_p95_ms",
-            "best": 50,
-            "worst": 500
+            "reference": 100,
+            "source": "warm_ms",
+            "stat": "p95",
+            "count": 30,
+            "offset": 0
+          },
+          {
+            "name": "repeat_load_ms",
+            "reference": 400,
+            "source": "repeat_ms",
+            "stat": "median",
+            "count": 5,
+            "offset": 0
           }
         ],
         "memory": [
           {
             "name": "median_rss_mib",
-            "best": 80,
-            "worst": 1000
+            "reference": 256,
+            "source": "rss_mib",
+            "stat": "median",
+            "count": "2+",
+            "offset": 0
           },
           {
             "name": "peak_rss_mib",
-            "best": 80,
-            "worst": 1000
+            "reference": 384,
+            "source": "rss_mib",
+            "stat": "max",
+            "count": "2+",
+            "offset": 0
           }
         ],
-        "resources": [
+        "cpu": [
           {
-            "name": "loaded_js_kib",
-            "best": 0,
-            "worst": 400
+            "name": "cpu_ms_per_visit",
+            "reference": 750,
+            "source": "cpu_ms",
+            "stat": "per_unit",
+            "count": 1,
+            "offset": 0
+          }
+        ],
+        "output": [
+          {
+            "name": "production_kib",
+            "reference": 1500,
+            "source": "release_bytes",
+            "stat": "kib",
+            "count": 1,
+            "offset": 0
           },
           {
+            "name": "loaded_js_kib",
+            "reference": 80,
+            "source": "js_bytes",
+            "stat": "kib",
+            "count": 5,
+            "offset": 1
+          }
+        ],
+        "graphics": [
+          {
+            "name": "frame_p95_ms",
+            "reference": 16.666666666666668,
+            "source": "frames_ms",
+            "stat": "p95",
+            "count": 660,
+            "offset": 0
+          }
+        ],
+        "io": [
+          {
             "name": "total_transfer_kib",
-            "best": 100,
-            "worst": 2000
+            "reference": 250,
+            "source": "traffic_bytes",
+            "stat": "kib",
+            "count": 5,
+            "offset": 1
+          }
+        ],
+        "energy": [
+          {
+            "name": "energy_j",
+            "reference": 15,
+            "source": "net_joules",
+            "stat": "per_unit",
+            "count": 1,
+            "offset": 0
+          }
+        ],
+        "stability": [
+          {
+            "name": "slowdown_pct",
+            "reference": 5,
+            "source": "warm_ms",
+            "stat": "slowdown",
+            "count": 30,
+            "offset": 1
           }
         ]
       },
       "weights": {
-        "functionality": 20,
-        "quality": 20,
-        "speed": 30,
-        "memory": 15,
-        "resources": 15
+        "speed": 25,
+        "memory": 20,
+        "cpu": 15,
+        "output": 15,
+        "graphics": 10,
+        "io": 5,
+        "energy": 5,
+        "stability": 5
+      },
+      "unit": "visit",
+      "procedures": {
+        "complete-catalogue": "Count the 100 unique records and compare each detail page with the fixture.",
+        "cart-roundtrip": "Add two items, change quantity, remove one and reopen the cart. Verify items and totals.",
+        "deep-link": "Open a product URL in a fresh tab and match the product without prior navigation.",
+        "metadata": "Compare each route’s title and description with the expected metadata.",
+        "canonical-url": "Check that each canonical link resolves to its single expected product URL.",
+        "history-filter": "Apply two filters, go back and forward and compare the URL and visible records at each step.",
+        "empty-state": "Filter to zero matches, check the empty message, clear the filter and recover all records.",
+        "reload": "Reload a filtered URL and compare the list with the pre-reload state.",
+        "restore-back": "Open a detail page and go back. Confirm selection and scroll position are restored.",
+        "cache-refresh": "Change a product in the fixture and refresh. Check the new value after the defined cache expiry.",
+        "repeated-navigation": "Repeat the same navigation sequence ten times. Confirm one action per click and stable item counts.",
+        "keyboard": "Complete the cart flow with Tab, Enter, Space and Escape. Check visible focus and no traps.",
+        "labels": "Inspect accessible names for every filter, quantity input and cart action against the label manifest.",
+        "zoom-200": "Zoom to 200% and complete checkout up to the final confirmation without clipped controls.",
+        "narrow-layout": "Repeat at 320 CSS pixels. Require all actions to remain reachable without horizontal page scrolling."
       }
     },
     "tooling": {
       "title": "Build and development",
-      "candidates": [
-        "Krate",
-        "Next.js",
-        "Astro",
-        "SvelteKit",
-        "Remix",
-        "Nuxt",
-        "Vite + React",
-        "Hugo",
-        "Eleventy"
-      ],
-      "protocol": "Generate 1,000 content pages with the same template, shared styles, links and edits. Compare the same output mode. Include only tools with a supported live-edit workflow for this track. Run a clean production build with dependencies installed and caches cleared. Record total wall time, peak process-tree RSS, and total emitted bytes in KiB excluding source maps for all entrants. In a separate warm dev phase time 30 alternating in-place and atomic replacements from write to visible matching revision in an open tab. Count stale or timed-out updates as failures. Sample active resident memory every 10 ms. Record the median and peak in MiB for the same process boundary in each block.",
+      "protocol": "Generate 1,000 content pages with the same template, shared styles, links and edits. Compare the same output mode. Include only tools with a supported live-edit workflow for this track. Run a clean production build with dependencies installed and caches cleared. Record total wall time, peak process-tree RSS, and total emitted bytes in KiB excluding source maps for all entrants. In a separate warm dev phase time 30 alternating in-place and atomic replacements from write to visible matching revision in an open tab. Count stale or timed-out updates as failures. Measure processor time, storage traffic and energy for the clean build. Repeat the production build once with caches retained. Verify the full route manifest after both builds.",
       "required": [
         "all-pages",
         "correct-edited-content",
@@ -128,54 +204,129 @@
         "speed": [
           {
             "name": "cold_build_ms",
-            "best": 500,
-            "worst": 60000
+            "reference": 2500,
+            "source": "cold_ms",
+            "stat": "median",
+            "count": 1,
+            "offset": 0
           },
           {
             "name": "visible_edit_p95_ms",
-            "best": 30,
-            "worst": 1200
+            "reference": 100,
+            "source": "warm_ms",
+            "stat": "p95",
+            "count": 30,
+            "offset": 0
+          },
+          {
+            "name": "warm_build_ms",
+            "reference": 500,
+            "source": "repeat_ms",
+            "stat": "median",
+            "count": 1,
+            "offset": 0
           }
         ],
         "memory": [
           {
             "name": "median_rss_mib",
-            "best": 100,
-            "worst": 3000
+            "reference": 512,
+            "source": "rss_mib",
+            "stat": "median",
+            "count": "2+",
+            "offset": 0
           },
           {
             "name": "peak_rss_mib",
-            "best": 100,
-            "worst": 3000
+            "reference": 768,
+            "source": "rss_mib",
+            "stat": "max",
+            "count": "2+",
+            "offset": 0
           }
         ],
-        "resources": [
+        "cpu": [
+          {
+            "name": "build_cpu_ms",
+            "reference": 2000,
+            "source": "cpu_ms",
+            "stat": "per_unit",
+            "count": 1,
+            "offset": 0
+          }
+        ],
+        "output": [
           {
             "name": "output_kib",
-            "best": 1000,
-            "worst": 30000
+            "reference": 1500,
+            "source": "release_bytes",
+            "stat": "kib",
+            "count": 1,
+            "offset": 0
+          }
+        ],
+        "io": [
+          {
+            "name": "build_io_mib",
+            "reference": 50,
+            "source": "traffic_bytes",
+            "stat": "mib",
+            "count": 1,
+            "offset": 1
+          }
+        ],
+        "energy": [
+          {
+            "name": "energy_j",
+            "reference": 60,
+            "source": "net_joules",
+            "stat": "per_unit",
+            "count": 1,
+            "offset": 0
+          }
+        ],
+        "stability": [
+          {
+            "name": "slowdown_pct",
+            "reference": 5,
+            "source": "warm_ms",
+            "stat": "slowdown",
+            "count": 30,
+            "offset": 1
           }
         ]
       },
       "weights": {
-        "functionality": 20,
-        "quality": 20,
         "speed": 30,
-        "memory": 15,
-        "resources": 15
+        "memory": 20,
+        "cpu": 15,
+        "output": 15,
+        "io": 10,
+        "energy": 5,
+        "stability": 5
+      },
+      "unit": "clean build",
+      "procedures": {
+        "all-pages": "Match all 1,000 output routes and their content digests to the build manifest.",
+        "correct-edited-content": "Save a unique edit and wait for the exact revision in the browser. Reject stale content.",
+        "valid-navigation": "Follow the declared navigation graph and require every destination to render the expected page.",
+        "metadata": "Parse generated titles and metadata and compare with the fixture for every route.",
+        "links": "Resolve local links and fragments against the output tree and report missing targets.",
+        "asset-hashes": "Change one asset and compare the new hash and all referencing paths with the manifest.",
+        "unchanged-routes": "Edit one page. Compare normalized digests for all unaffected routes.",
+        "syntax-repair": "Introduce a syntax error and repair it. Require the dev process to serve the corrected result.",
+        "rapid-writes": "Save ten numbered changes in rapid succession and verify only the last revision remains visible.",
+        "restart": "Stop and restart the dev process. Compare all routes to the last successful build.",
+        "cache-invalidation": "Change a shared partial and verify every dependent route updates without a manual purge.",
+        "diagnostic-location": "Insert an invalid token at a known location. Match the diagnostic file and line.",
+        "actionable-error": "Require the diagnostic to identify the invalid construct and affected source.",
+        "file-rename": "Rename a source, update references and verify the new path works and the stale output disappears.",
+        "path-with-spaces": "Repeat the build and edit in a directory containing spaces and compare output digests."
       }
     },
     "server": {
       "title": "HTTP service",
-      "candidates": [
-        "Krate with declared adapter",
-        "Next.js",
-        "SvelteKit",
-        "Remix",
-        "Nuxt",
-        "standalone Node or Go controls"
-      ],
-      "protocol": "Use one API or one streaming SSR shape per cohort. Match worker count, CPU quota, body, headers, data, proxy path and keep-alive. Warm up for 30 seconds. Replay the same scheduled arrival trace for 60 seconds on an isolated client at a frozen sustainable rate. Record p95 end-to-end latency including queuing and successful verified requests per second. Record peak aggregate server RSS and aggregate CPU milliseconds per valid response, including sidecars. Preserve errors, timeouts and offered load. A saturated generator invalidates the block. Sample active resident memory every 10 ms. Record the median and peak in MiB for the same process boundary in each block.",
+      "protocol": "Use one API or one streaming SSR shape per cohort. Match worker count, CPU quota, body, headers, data, proxy path and keep-alive. Warm up for 30 seconds. Replay the same scheduled arrival trace for 60 seconds on an isolated client at a frozen sustainable rate. Record p95 end-to-end latency including queuing and successful verified requests per second. Record peak aggregate server RSS and aggregate CPU milliseconds per valid response, including sidecars. Preserve errors, timeouts and offered load. A saturated generator invalidates the block. Measure five separate launches to first valid response. Measure response traffic, CPU and net energy per successful request in the steady replay. Keep request latencies in scheduled order.",
       "required": [
         "payload-equivalence",
         "request-isolation",
@@ -205,54 +356,129 @@
         "speed": [
           {
             "name": "request_p95_ms",
-            "best": 5,
-            "worst": 250
+            "reference": 20,
+            "source": "warm_ms",
+            "stat": "p95",
+            "count": "30+",
+            "offset": 0
           },
           {
             "name": "valid_rps",
-            "best": 5000,
-            "worst": 100
+            "reference": 1000,
+            "source": "warm_ms",
+            "stat": "rate",
+            "count": "30+",
+            "offset": 0
+          },
+          {
+            "name": "cold_request_ms",
+            "reference": 100,
+            "source": "cold_ms",
+            "stat": "median",
+            "count": 5,
+            "offset": 0
           }
         ],
         "memory": [
           {
             "name": "median_rss_mib",
-            "best": 30,
-            "worst": 600
+            "reference": 128,
+            "source": "rss_mib",
+            "stat": "median",
+            "count": "2+",
+            "offset": 0
           },
           {
             "name": "peak_rss_mib",
-            "best": 30,
-            "worst": 600
+            "reference": 192,
+            "source": "rss_mib",
+            "stat": "max",
+            "count": "2+",
+            "offset": 0
           }
         ],
-        "resources": [
+        "cpu": [
           {
             "name": "cpu_ms_per_response",
-            "best": 0.1,
-            "worst": 5
+            "reference": 0.5,
+            "source": "cpu_ms",
+            "stat": "per_unit",
+            "count": 1,
+            "offset": 0
+          }
+        ],
+        "output": [
+          {
+            "name": "release_mib",
+            "reference": 20,
+            "source": "release_bytes",
+            "stat": "mib",
+            "count": 1,
+            "offset": 0
+          }
+        ],
+        "io": [
+          {
+            "name": "wire_kib",
+            "reference": 1,
+            "source": "traffic_bytes",
+            "stat": "kib_per_unit",
+            "count": 1,
+            "offset": 1
+          }
+        ],
+        "energy": [
+          {
+            "name": "energy_j",
+            "reference": 0.02,
+            "source": "net_joules",
+            "stat": "per_unit",
+            "count": 1,
+            "offset": 0
+          }
+        ],
+        "stability": [
+          {
+            "name": "slowdown_pct",
+            "reference": 5,
+            "source": "warm_ms",
+            "stat": "slowdown",
+            "count": "30+",
+            "offset": 1
           }
         ]
       },
       "weights": {
-        "functionality": 20,
-        "quality": 20,
         "speed": 30,
-        "memory": 15,
-        "resources": 15
+        "memory": 20,
+        "cpu": 15,
+        "output": 15,
+        "io": 10,
+        "energy": 5,
+        "stability": 5
+      },
+      "unit": "verified response",
+      "procedures": {
+        "payload-equivalence": "Replay the frozen request corpus. Compare response bodies or decoded stream chunks to the oracle.",
+        "request-isolation": "Interleave clients with distinct marker values. Verify no response contains another client’s marker.",
+        "no-silent-errors": "Reconcile every scheduled request with a valid response, explicit error or recorded timeout.",
+        "headers": "Compare required content type and caching headers against the route contract.",
+        "status-codes": "Exercise success, missing route and invalid input cases and compare HTTP status codes.",
+        "ordering": "Check the sequence numbers of emitted records or streamed chunks for gaps and reordering.",
+        "encoding": "Round-trip the multilingual fixture and compare the decoded text exactly.",
+        "abort-cleanup": "Disconnect a slow client and verify the handler and its resources finish inside the fixed grace period.",
+        "reconnect": "Reconnect after a forced disconnect and verify the next full response.",
+        "burst-recovery": "Replay a fixed burst. Check the error and latency budgets again during the recovery window.",
+        "repeat-load": "Repeat the steady load after cooldown and match the accepted response counts and error budget.",
+        "bad-input-message": "Send invalid input. Require the documented field-level error without private diagnostics.",
+        "method-handling": "Use an unsupported HTTP method and compare the status and allowed methods with the contract.",
+        "traceable-error": "Trigger a controlled handler error and correlate the response identifier with the private log.",
+        "content-negotiation": "Vary the Accept header and verify the negotiated representation or declared rejection."
       }
     },
     "engine": {
       "title": "ECMAScript engine",
-      "candidates": [
-        "Opon",
-        "V8",
-        "JavaScriptCore",
-        "SpiderMonkey",
-        "QuickJS-NG",
-        "Boa"
-      ],
-      "protocol": "Use the same UTF-8 portable JS source and pinned conformance manifest, without host APIs. For each block use five fresh processes for cold compile plus first verified output. After fixed warm-up, measure median time for 30 identical checksum batches in a separate process. Freeze external clock boundaries, JIT mode, locale, time zone and input seed. Measure peak process RSS and post-work steady RSS after an identical idle interval. Include the host in all memory values. Do not compare different wrappers or forced collection settings as engine-only costs. Sample active resident memory every 10 ms. Record the median and peak in MiB for the same process boundary in each block.",
+      "protocol": "Use the same UTF-8 portable JS source and pinned conformance manifest, without host APIs. For each block use five fresh processes for cold compile plus first verified output. After fixed warm-up, measure median time for 30 identical checksum batches in a separate process. Freeze external clock boundaries, JIT mode, locale, time zone and input seed. Measure peak process RSS and post-work steady RSS after an identical idle interval. Include the host in all memory values. Do not compare different wrappers or forced collection settings as engine-only costs. Measure the release footprint and net energy and CPU per warm batch. Sample idle memory after six seconds of quiet.",
       "required": [
         "correct-checksum",
         "required-syntax",
@@ -282,49 +508,118 @@
         "speed": [
           {
             "name": "first_result_ms",
-            "best": 5,
-            "worst": 200
+            "reference": 20,
+            "source": "cold_ms",
+            "stat": "median",
+            "count": 5,
+            "offset": 0
           },
           {
             "name": "steady_batch_ms",
-            "best": 5,
-            "worst": 250
+            "reference": 20,
+            "source": "warm_ms",
+            "stat": "median",
+            "count": 30,
+            "offset": 0
           }
         ],
         "memory": [
           {
             "name": "median_rss_mib",
-            "best": 8,
-            "worst": 256
+            "reference": 48,
+            "source": "rss_mib",
+            "stat": "median",
+            "count": "2+",
+            "offset": 0
           },
           {
             "name": "peak_rss_mib",
-            "best": 8,
-            "worst": 256
+            "reference": 72,
+            "source": "rss_mib",
+            "stat": "max",
+            "count": "2+",
+            "offset": 0
           },
           {
             "name": "idle_rss_mib",
-            "best": 4,
-            "worst": 128
+            "reference": 24,
+            "source": "idle_mib",
+            "stat": "median",
+            "count": "2+",
+            "offset": 0
+          }
+        ],
+        "cpu": [
+          {
+            "name": "cpu_ms_per_batch",
+            "reference": 20,
+            "source": "cpu_ms",
+            "stat": "per_unit",
+            "count": 1,
+            "offset": 0
+          }
+        ],
+        "output": [
+          {
+            "name": "release_mib",
+            "reference": 10,
+            "source": "release_bytes",
+            "stat": "mib",
+            "count": 1,
+            "offset": 0
+          }
+        ],
+        "energy": [
+          {
+            "name": "energy_j",
+            "reference": 0.4,
+            "source": "net_joules",
+            "stat": "per_unit",
+            "count": 1,
+            "offset": 0
+          }
+        ],
+        "stability": [
+          {
+            "name": "slowdown_pct",
+            "reference": 5,
+            "source": "warm_ms",
+            "stat": "slowdown",
+            "count": 30,
+            "offset": 1
           }
         ]
       },
       "weights": {
-        "functionality": 20,
-        "quality": 20,
         "speed": 30,
-        "memory": 30
+        "memory": 25,
+        "cpu": 20,
+        "output": 15,
+        "energy": 5,
+        "stability": 5
+      },
+      "unit": "warm batch",
+      "procedures": {
+        "correct-checksum": "Compare every batch checksum with the independent reference digest.",
+        "required-syntax": "Parse and execute the required language fixture. Reject unsupported mandatory syntax.",
+        "no-wrong-code": "Compare the intermediate values as well as final output. Reject any incorrect computation.",
+        "numbers": "Check NaN, signed zero, infinities and rounding against the numeric oracle.",
+        "unicode": "Verify surrogate pairs, combining marks and code point iteration against expected sequences.",
+        "exceptions": "Throw through nested handlers. Compare the error type and finalization order.",
+        "promises": "Run a fixed promise chain and match the order of callbacks and rejections.",
+        "repeat-seed": "Repeat the same seeded program in a fresh process and compare every output.",
+        "teardown": "Destroy each context and check the host counters for outstanding handles.",
+        "restart": "Start a new engine instance and verify no previous globals survive.",
+        "memory-recovery": "Release the working set and sample memory after the fixed idle period against the frozen budget.",
+        "modules": "Run the module manifest with live bindings and a cycle. Verify exports and evaluation order.",
+        "regexp": "Run the regular expression corpus. Compare match indices, captures and flags.",
+        "intl": "Pin locale and time zone and match the required formatting cases with the reference data version.",
+        "temporal": "Exercise the selected date and time cases including a daylight saving transition. Compare instants."
       }
     },
     "runtime": {
       "title": "JavaScript runtime",
-      "candidates": [
-        "Opon CLI",
-        "Node.js",
-        "Bun",
-        "Deno"
-      ],
-      "protocol": "Run one fixed module graph and file-processing workload through the public runtime entrypoint. Match filesystem permissions and dependency versions. Verify the digest of the generated output and errors on invalid input. Measure median cold time to first output over five launches and p95 completion of 30 warm jobs, peak process-tree RSS and total process CPU milliseconds per job. Keep module install and network outside timing and report separately. Sample active resident memory every 10 ms. Record the median and peak in MiB for the same process boundary in each block.",
+      "protocol": "Run one fixed module graph and file-processing workload through the public runtime entrypoint. Match filesystem permissions and dependency versions. Verify the digest of the generated output and errors on invalid input. Measure median cold time to first output over five launches and p95 completion of 30 warm jobs, peak process-tree RSS and total process CPU milliseconds per job. Keep module install and network outside timing and report separately. Measure the release footprint. Record file traffic and net energy per warm job.",
       "required": [
         "module-load",
         "output-digest",
@@ -354,56 +649,121 @@
         "speed": [
           {
             "name": "startup_ms",
-            "best": 10,
-            "worst": 350
+            "reference": 50,
+            "source": "cold_ms",
+            "stat": "median",
+            "count": 5,
+            "offset": 0
           },
           {
             "name": "job_p95_ms",
-            "best": 10,
-            "worst": 500
+            "reference": 50,
+            "source": "warm_ms",
+            "stat": "p95",
+            "count": 30,
+            "offset": 0
           }
         ],
         "memory": [
           {
             "name": "median_rss_mib",
-            "best": 15,
-            "worst": 400
+            "reference": 96,
+            "source": "rss_mib",
+            "stat": "median",
+            "count": "2+",
+            "offset": 0
           },
           {
             "name": "peak_rss_mib",
-            "best": 15,
-            "worst": 400
+            "reference": 144,
+            "source": "rss_mib",
+            "stat": "max",
+            "count": "2+",
+            "offset": 0
           }
         ],
-        "resources": [
+        "cpu": [
           {
             "name": "cpu_ms_per_job",
-            "best": 5,
-            "worst": 250
+            "reference": 20,
+            "source": "cpu_ms",
+            "stat": "per_unit",
+            "count": 1,
+            "offset": 0
+          }
+        ],
+        "output": [
+          {
+            "name": "release_mib",
+            "reference": 30,
+            "source": "release_bytes",
+            "stat": "mib",
+            "count": 1,
+            "offset": 0
+          }
+        ],
+        "io": [
+          {
+            "name": "job_io_kib",
+            "reference": 512,
+            "source": "traffic_bytes",
+            "stat": "kib_per_unit",
+            "count": 1,
+            "offset": 1
+          }
+        ],
+        "energy": [
+          {
+            "name": "energy_j",
+            "reference": 0.4,
+            "source": "net_joules",
+            "stat": "per_unit",
+            "count": 1,
+            "offset": 0
+          }
+        ],
+        "stability": [
+          {
+            "name": "slowdown_pct",
+            "reference": 5,
+            "source": "warm_ms",
+            "stat": "slowdown",
+            "count": 30,
+            "offset": 1
           }
         ]
       },
       "weights": {
-        "functionality": 20,
-        "quality": 20,
         "speed": 30,
-        "memory": 15,
-        "resources": 15
+        "memory": 20,
+        "cpu": 15,
+        "output": 15,
+        "io": 10,
+        "energy": 5,
+        "stability": 5
+      },
+      "unit": "warm job",
+      "procedures": {
+        "module-load": "Load the full module graph in the declared mode. Verify all expected exports.",
+        "output-digest": "Compare each output file digest with the reference after processing the same input set.",
+        "access-boundaries": "Use an isolated fixture. Check that only declared input and output paths are touched.",
+        "module-order": "Log module initializers and compare their order and invocation count.",
+        "promises": "Run the resolved and rejected promise cases and verify completion order.",
+        "encoding": "Read and rewrite the UTF-8 corpus with split character boundaries. Verify byte equality.",
+        "timers": "Schedule, cancel and reschedule timers. Verify order and bounds using the frozen tolerance.",
+        "cancel": "Cancel a running job. Confirm that partial output is discarded and completion is reported.",
+        "retry": "Inject one transient read failure, retry and verify exactly one committed output.",
+        "cleanup": "Close the job and inspect open descriptors, handles and temporary files against baseline.",
+        "repeated-launch": "Start the runtime repeatedly from a clean directory. Compare outputs for each launch.",
+        "diagnostic-file": "Trigger a known error and verify the diagnostic identifies the source file.",
+        "diagnostic-line": "Compare the reported line with the fault’s location in the original source.",
+        "compatible-packages": "Install the pinned dependency fixture and run its import and API checks.",
+        "exit-code": "Check successful, failed and cancelled exits against the declared exit code contract."
       }
     },
     "native": {
       "title": "Desktop applications",
-      "candidates": [
-        "Krate Native CPU",
-        "Krate Native GPUI",
-        "Krate WebView",
-        "Electron",
-        "Tauri",
-        "Wails",
-        "Flutter",
-        "Slint"
-      ],
-      "protocol": "Ship an installed note editor, host round trip and scrollable list of 10,000 deterministic records. Preserve identical data, depth of interaction, fonts, viewport, scale, activation and refresh. Fix the clock boundary shared by all implementations. Measure median of five cold-process starts to first verified content, p95 of 50 key-to-visible responses, median process-tree RSS after six seconds idle, and installed MiB including private runtime dependencies. Report shared system dependencies separately. Measure scroll cadence separately for 660 scheduled updates at 60 Hz, equal motion and distance. Sample active resident memory every 10 ms. Record the median and peak in MiB for the same process boundary in each block.",
+      "protocol": "Ship an installed note editor, host round trip and scrollable list of 10,000 deterministic records. Preserve identical data, depth of interaction, fonts, viewport, scale, activation and refresh. Fix the clock boundary shared by all implementations. Measure median of five cold-process starts to first verified content, p95 of 50 key-to-visible responses, median process-tree RSS after six seconds idle, and installed MiB including private runtime dependencies. Report shared system dependencies separately. Measure scroll cadence separately for 660 scheduled updates at 60 Hz, equal motion and distance. Measure launch storage traffic separately from steady work. Capture frame intervals, CPU and net energy for the complete edit and scroll session, excluding the idle window.",
       "required": [
         "save-reopen",
         "actual-backend",
@@ -433,47 +793,382 @@
         "speed": [
           {
             "name": "startup_ms",
-            "best": 150,
-            "worst": 1500
+            "reference": 400,
+            "source": "cold_ms",
+            "stat": "median",
+            "count": 5,
+            "offset": 0
           },
           {
             "name": "input_p95_ms",
-            "best": 16,
-            "worst": 150
+            "reference": 30,
+            "source": "warm_ms",
+            "stat": "p95",
+            "count": 50,
+            "offset": 0
           }
         ],
         "memory": [
           {
             "name": "median_rss_mib",
-            "best": 60,
-            "worst": 1000
+            "reference": 192,
+            "source": "rss_mib",
+            "stat": "median",
+            "count": "2+",
+            "offset": 0
           },
           {
             "name": "peak_rss_mib",
-            "best": 60,
-            "worst": 1000
+            "reference": 288,
+            "source": "rss_mib",
+            "stat": "max",
+            "count": "2+",
+            "offset": 0
           },
           {
             "name": "idle_tree_mib",
-            "best": 40,
-            "worst": 500
+            "reference": 96,
+            "source": "idle_mib",
+            "stat": "median",
+            "count": "2+",
+            "offset": 0
           }
         ],
-        "resources": [
+        "cpu": [
+          {
+            "name": "cpu_ms_per_session",
+            "reference": 600,
+            "source": "cpu_ms",
+            "stat": "per_unit",
+            "count": 1,
+            "offset": 0
+          }
+        ],
+        "output": [
           {
             "name": "installed_mib",
-            "best": 5,
-            "worst": 400
+            "reference": 30,
+            "source": "release_bytes",
+            "stat": "mib",
+            "count": 1,
+            "offset": 0
+          }
+        ],
+        "graphics": [
+          {
+            "name": "frame_p95_ms",
+            "reference": 16.666666666666668,
+            "source": "frames_ms",
+            "stat": "p95",
+            "count": 660,
+            "offset": 0
+          }
+        ],
+        "io": [
+          {
+            "name": "launch_io_mib",
+            "reference": 16,
+            "source": "traffic_bytes",
+            "stat": "mib",
+            "count": 5,
+            "offset": 1
+          }
+        ],
+        "energy": [
+          {
+            "name": "energy_j",
+            "reference": 80,
+            "source": "net_joules",
+            "stat": "per_unit",
+            "count": 1,
+            "offset": 0
+          }
+        ],
+        "stability": [
+          {
+            "name": "slowdown_pct",
+            "reference": 5,
+            "source": "warm_ms",
+            "stat": "slowdown",
+            "count": 50,
+            "offset": 1
           }
         ]
       },
       "weights": {
-        "functionality": 20,
-        "quality": 20,
-        "speed": 30,
-        "memory": 15,
-        "resources": 15
+        "speed": 25,
+        "memory": 20,
+        "cpu": 15,
+        "output": 15,
+        "graphics": 10,
+        "io": 5,
+        "energy": 5,
+        "stability": 5
+      },
+      "unit": "edit and scroll session",
+      "procedures": {
+        "save-reopen": "Save an edited note, quit, reopen and compare its exact content and selection with the fixture.",
+        "actual-backend": "Record the live rendering backend from runtime diagnostics. Reject silent fallback.",
+        "no-data-loss": "Exercise save, cancel and close with unsaved changes. Compare the final file with expected bytes.",
+        "unicode-edit": "Insert, select and delete multicodepoint characters. Verify text and cursor boundaries.",
+        "focus-return": "Open and close a modal. Require focus to return to the invoking control.",
+        "host-roundtrip": "Send the fixture through the host bridge and compare the reply and request ID.",
+        "row-count": "Traverse the list to its end. Verify 10,000 logical rows, first and last identifiers and no gaps.",
+        "clean-exit": "Quit and confirm that all private child processes and file handles close within the grace period.",
+        "repeated-open": "Open and close the editor repeatedly. Verify one window, one callback and stable state per action.",
+        "cancel-recovery": "Cancel the file dialog and verify editing can resume without file changes.",
+        "scroll-completion": "Replay all 660 scheduled scroll steps. Compare the final offset and visible row with the oracle.",
+        "keyboard": "Complete the editor, list and save flow using only keyboard navigation and shortcuts.",
+        "accessible-names": "Compare accessible roles, names and values for the editor, buttons and list against the fixture.",
+        "high-contrast": "Enable the platform contrast setting. Check text, selection and focus indicators in both states.",
+        "scale-change": "Change display scale during editing. Verify hit testing, caret position and content after relayout."
       }
     }
+  },
+  "points_per_doubling": 25,
+  "axes": {
+    "speed": [
+      "Speed",
+      "Elapsed time to verified output, responsiveness and applicable throughput. Each registered speed measurement has equal weight."
+    ],
+    "memory": [
+      "Memory",
+      "Active resident memory across the process tree. Median and sampled peak count equally, along with idle memory where specified."
+    ],
+    "cpu": [
+      "CPU",
+      "Processor time spent completing the same work, including workers. Several cores can consume more CPU time than elapsed time."
+    ],
+    "output": [
+      "Output size",
+      "The release footprint for this workload. Count application-private dependencies. Keep shared platform requirements in the evidence."
+    ],
+    "graphics": [
+      "Rendering",
+      "Frame delivery during the same scheduled motion at 60 Hz. Late frames can make an otherwise fast application feel uneven."
+    ],
+    "io": [
+      "I/O",
+      "Bytes transferred for the fixed workload, including the defined storage or network boundary."
+    ],
+    "energy": [
+      "Energy",
+      "Joules for the same completed work on the same instrument and power boundary, after subtracting the idle baseline."
+    ],
+    "stability": [
+      "Sustained performance",
+      "Slowdown between the first and last fifth of repeated operations. Improvements and no slowdown both count as zero loss."
+    ]
+  },
+  "states": [
+    "cold",
+    "warm",
+    "hot",
+    "idle",
+    "background",
+    "light",
+    "normal",
+    "heavy",
+    "burst",
+    "sustained",
+    "memory constrained",
+    "CPU constrained",
+    "network constrained",
+    "recovery",
+    "shutdown"
+  ],
+  "scales": [
+    "minimal",
+    "small",
+    "medium",
+    "large",
+    "very large"
+  ],
+  "labels": {
+    "cold_lcp_ms": [
+      "Cold page load (LCP)",
+      "ms",
+      "Largest contentful paint on a fresh visit."
+    ],
+    "interaction_p95_ms": [
+      "Interaction delay, p95",
+      "ms",
+      "95th percentile of input to next paint."
+    ],
+    "median_rss_mib": [
+      "Median active memory",
+      "MiB",
+      "Median of simultaneous process-tree resident memory samples during active work."
+    ],
+    "peak_rss_mib": [
+      "Peak active memory",
+      "MiB",
+      "Maximum sampled process-tree resident memory during active work."
+    ],
+    "loaded_js_kib": [
+      "Delivered JavaScript",
+      "KiB",
+      "Sum of downloaded JavaScript bodies recompressed at gzip level 9."
+    ],
+    "total_transfer_kib": [
+      "Cold wire payload",
+      "KiB",
+      "Total transferred bytes for the first visit."
+    ],
+    "cold_build_ms": [
+      "Clean build",
+      "ms",
+      "Cold production build to verified output."
+    ],
+    "visible_edit_p95_ms": [
+      "Visible edit, p95",
+      "ms",
+      "Save to visible correct revision across the edit sequence."
+    ],
+    "output_kib": [
+      "Build output",
+      "KiB",
+      "All production output files, excluding source maps."
+    ],
+    "request_p95_ms": [
+      "Response time, p95",
+      "ms",
+      "95th percentile of request latency under the specified offered load."
+    ],
+    "valid_rps": [
+      "Verified throughput",
+      "requests/s",
+      "Correct responses per second at the specified offered load."
+    ],
+    "cpu_ms_per_response": [
+      "CPU per response",
+      "ms",
+      "Process tree CPU time per valid response."
+    ],
+    "first_result_ms": [
+      "First result",
+      "ms",
+      "Cold start to the first correct engine result."
+    ],
+    "steady_batch_ms": [
+      "Warm batch",
+      "ms",
+      "Time for the fixed batch after warm-up."
+    ],
+    "idle_rss_mib": [
+      "Idle engine memory",
+      "MiB",
+      "Resident memory after the specified idle period."
+    ],
+    "startup_ms": [
+      "Startup",
+      "ms",
+      "Time to the workload’s specified first result or ready state."
+    ],
+    "job_p95_ms": [
+      "Job time, p95",
+      "ms",
+      "95th percentile of completed warm job times."
+    ],
+    "cpu_ms_per_job": [
+      "CPU per job",
+      "ms",
+      "CPU time per verified job."
+    ],
+    "input_p95_ms": [
+      "Key to paint, p95",
+      "ms",
+      "95th percentile from key input to the resulting paint."
+    ],
+    "idle_tree_mib": [
+      "Idle app memory",
+      "MiB",
+      "Resident memory of the desktop application and helpers while idle."
+    ],
+    "installed_mib": [
+      "Installed footprint",
+      "MiB",
+      "Installed files including application-private dependencies."
+    ],
+    "frame_p95_ms": [
+      "Frame interval · p95",
+      "ms",
+      "95th percentile of frame intervals during 660 scheduled scroll updates at 60 Hz. Keep long gaps and record missed deadlines separately."
+    ],
+    "slowdown_pct": [
+      "Slowdown",
+      "%",
+      "Increase in median duration from the first fifth to the final fifth of the repeated work. Report improvements as zero loss."
+    ],
+    "cpu_ms_per_visit": [
+      "CPU per visit",
+      "ms",
+      "Total browser CPU time per fresh visit and its interaction sequence, including browser workers."
+    ],
+    "build_cpu_ms": [
+      "Build CPU time",
+      "ms",
+      "Aggregate CPU time during the complete clean production build, including child processes."
+    ],
+    "cpu_ms_per_batch": [
+      "CPU per batch",
+      "ms",
+      "Host and worker processor time per verified warm batch."
+    ],
+    "cpu_ms_per_session": [
+      "CPU per session",
+      "ms",
+      "Processor time for the scripted desktop edit and scroll session, excluding launch and idle."
+    ],
+    "release_mib": [
+      "Release footprint",
+      "MiB",
+      "Production files needed to run the server, engine or runtime on the frozen base system, including private libraries."
+    ],
+    "production_kib": [
+      "Production output",
+      "KiB",
+      "Total compiled production bytes for the complete web deployment, excluding source maps and build caches."
+    ],
+    "wire_kib": [
+      "Wire payload",
+      "KiB",
+      "Request and response bytes per valid request under the frozen protocol and connection policy."
+    ],
+    "build_io_mib": [
+      "Build disk traffic",
+      "MiB",
+      "Read and write bytes for the clean build, measured on one storage boundary."
+    ],
+    "job_io_kib": [
+      "Disk traffic per job",
+      "KiB",
+      "Read and write bytes across the fixed file job, including all workers."
+    ],
+    "launch_io_mib": [
+      "Launch disk traffic",
+      "MiB",
+      "Median bytes read and written during a fresh launch to first visible content."
+    ],
+    "energy_j": [
+      "Net energy",
+      "J",
+      "Energy above matched idle per unit. Record the meter, sampling cadence, idle power and sensor resolution."
+    ],
+    "repeat_load_ms": [
+      "Repeat page load",
+      "ms",
+      "Median time to the same verified view on a warm browser visit."
+    ],
+    "warm_build_ms": [
+      "Warm build",
+      "ms",
+      "Repeat the production build without changes, retaining incremental caches. Verify all pages again."
+    ],
+    "cold_request_ms": [
+      "First response",
+      "ms",
+      "Median time from a fresh server launch to its first verified response."
+    ]
   }
 }

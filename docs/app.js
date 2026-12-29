@@ -30,21 +30,12 @@ const nice = k => k.replaceAll('_',' ').replace(/^./,c=>c.toUpperCase());
 const date = new Date(db.snapshot+'T00:00:00Z').toLocaleDateString('en-GB',{dateStyle:'medium',timeZone:'UTC'});
 const repoLink = e => '<a class="source" href="https://github.com/'+e.repo+'">'+esc(e.repo)+' '+icon('external')+'</a>';
 const logo = e => db.icons.includes(e.icon) ? '<img width="23" height="23" alt="" src="assets/'+e.icon+'.svg">' : '<b aria-hidden="true" class="letter '+e.icon+'">'+esc(e.name[0])+'</b>';
-// Illustrative UI fixtures only. Never add these to the published cohorts.
-const PREVIEW_ENABLED = true;
-let showPreview = PREVIEW_ENABLED && params.get('demo') !== '0';
-const isPreview = () => showPreview && sheet !== 'all' && !cohort;
 const weights=()=>db.profiles[sheet].weights;
 const axes=()=>Object.keys(weights());
 const titles = {web:'Web frameworks',tooling:'Build tools',server:'HTTP servers',engine:'JavaScript engines',runtime:'JavaScript runtimes',native:'Desktop frameworks',all:'All frameworks & tools'};
-const summaries = {
-  web:['Page quality, reliability & accessibility','Page load & interaction latency'],
-  tooling:['Build accuracy, recovery & usability','Cold builds & live updates'],
-  server:['Response quality, recovery & usability','Request latency & throughput'],
-  engine:['Language support & correctness','Cold first result & steady execution'],
-  runtime:['API compatibility & reliability','Cold startup & job completion'],
-  native:['UI correctness, stability & accessibility','Cold startup & input latency'],
-};
+const speedSummary={web:'First load, interactions and repeat visits',tooling:'Clean builds, edits and warm builds',
+  server:'Requests, throughput and first response',engine:'First result and warm batches',
+  runtime:'Startup and job completion',native:'Launch and key-to-paint time'};
 const axisIcons = {
   memory:'M3 6h18v11H3zM7 17v3m5-3v3m5-3v3M7 10v3m5-3v3m5-3v3',
   index:'M12 3 2 8l10 5 10-5-10-5ZM2 12l10 5 10-5M2 16l10 5 10-5',
@@ -77,9 +68,9 @@ function identity(e){
   return styles.get(sheet).get(e.id);
 }
 const paint=e=>identity(e).color;
-function barStyle(e,width){
+function barStyle(e,width,position){
   const {color,motif,ink}=identity(e);
-  return 'data-motif="'+motif+'" data-ink="'+(ink==='#fff'?'light':'dark')+'" style="'+(width==null?'':'width:'+width+'%;')+'--project:'+color+';--ink-pattern:'+ink+'"';
+  return 'data-motif="'+motif+'" data-ink="'+(ink==='#fff'?'light':'dark')+'" style="'+(width==null?'':'width:'+width+'%;')+(position==null?'':'--value:'+position+'%;--color:'+color+';')+'--project:'+color+';--ink-pattern:'+ink+'"';
 }
 const compact = { 'krate-native-cpu':'Krate CPU','krate-native-gpui':'Krate GPUI','krate-webview':'Krate WebView',
   'react-native-windows':'RN Windows',javascriptcore:'JSC',spidermonkey:'SpiderMonkey','tanstack-start':'TanStack Start',
@@ -87,65 +78,24 @@ const compact = { 'krate-native-cpu':'Krate CPU','krate-native-gpui':'Krate GPUI
 function barName(e){
   return esc(compact[e.id]||e.name).replace(/([a-z])([A-Z])/g,'$1<wbr>$2').replace('SpiderMonkey','Spider<wbr>Monkey');
 }
-const sampleRows = new Map();
-function sample(e){
-  const key = sheet+'/'+e.id;
-  if(!sampleRows.has(key)){
-    // A fixed shuffle keeps examples stable through filtering and sorting.
-    const seed = text => Array.from(text).reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619)>>>0,2166136261);
-    const profile=db.profiles[sheet], metrics={};
-    const example={functionality:100*(7+seed('checks/'+key)%6)/12};
-    for(const group of Object.values(profile.metrics)){
-      for(const m of group){
-        const score=35+seed(m.name+'/'+key)%63;
-        metrics[m.name]=m.worst+(m.best-m.worst)*score/100;
-      }
-    }
-    metrics.median_rss_mib=metrics.peak_rss_mib*(45+seed(key+'median')%46)/100;
-    for(const [axis,group] of Object.entries(profile.metrics)){
-      example[axis]=group.reduce((sum,m)=>{
-        const points=100*(metrics[m.name]-m.worst)/(m.best-m.worst);
-        return sum+Math.min(100,Math.max(0,points));
-      },0)/group.length;
-    }
-    const maintenance={};
-    const chance=55+seed('maintenance/'+key)%42;
-    for(const family of Object.keys(tasks)){
-      for(let i=1;i<=6;i++){
-        const id=family+'-'+i;
-        const result=Object.fromEntries(gates.map(g=>[g,true]));
-        if(seed(id+key)%100>=chance)result[gates[seed(key+id)%gates.length]]=false;
-        maintenance[id]=result;
-      }
-    }
-    example.quality=100*passedCount({maintenance})/24;
-    const index=axes().reduce((sum,k)=>sum+example[k]*weights()[k],0)/100;
-    sampleRows.set(key,{axes:example,index,failed:[],metrics,maintenance});
-  }
-  return sampleRows.get(key);
-}
-const entry = e => isPreview() ? sample(e) : cohort?.entries[e.id];
-const scoreLabel = v => v.toLocaleString('en',{maximumFractionDigits:1});
+const entry=e=>cohort?.entries[e.id];
 const rankAxis = k => members(sheet).filter(e=>entry(e)?.index!=null&&axisValue(e,k)!=null)
   .sort((a,b)=>(higher(k)?1:-1)*(axisValue(b,k)-axisValue(a,k)) || a.name.localeCompare(b.name));
-const sampleTag = () => isPreview()?'<span class="sample-tag">Sample</span>':'';
-const tasks={extend:'Add a feature',repair:'Fix a defect',upgrade:'Upgrade a dependency',refactor:'Refactor a module'};
-const gates=['acceptance','regressions','detects_fault','rebuild'];
-const passed=row=>gates.every(g=>row[g]===true);
-const passedCount=r=>Object.values(r.maintenance).filter(passed).length;
-const scoreNames={index:'Index',functionality:'Test pass rate',speed:'Speed',memory:'Memory',resources:'Other resources',quality:'Code quality'};
-const formula='Index = 20% tests + 20% code quality + 30% Speed + 30% resource use';
+const scoreNames={index:'Index',...Object.fromEntries(Object.entries(db.axes).map(([k,v])=>[k,v[0]]))};
+const formula=()=>axes().map(key=>weights()[key]+'% '+scoreNames[key]).join(' + ');
+const metricNames=db.labels;
+const parts={speed:'#5575df',memory:'#19a480',cpu:'#8a61c6',output:'#ed8433',graphics:'#d55275',io:'#2996bb',energy:'#bb9336',stability:'#647385'};
 const metricLabel=k=>scoreNames[k]||metricNames[k][0];
-const unit=k=>k==='functionality'||k==='quality'?'%':scoreNames[k]?'/ 100':metricNames[k][1];
+const unit=k=>scoreNames[k]?'pts':metricNames[k][1];
 const higher=k=>!!scoreNames[k]||k==='valid_rps';
 const direction=k=>higher(k)?'Higher is better':'Lower is better';
 const speedKeys=()=>db.profiles[sheet].metrics.speed.map(m=>m.name);
+const outputKey=()=>db.profiles[sheet].metrics.output[0].name;
 const memoryKeys=()=>db.profiles[sheet].metrics.memory.map(m=>m.name);
 const metricKeys=()=>Object.values(db.profiles[sheet].metrics).flat().map(m=>m.name);
 function axisValue(e,k){
   const r=entry(e);
   if(!r)return null;
-  if(k==='quality')return r.maintenance?100*passedCount(r)/24:null;
   if(k==='index')return r.index;
   return r.axes[k]??r.metrics[k]??null;
 }
@@ -154,30 +104,71 @@ const withUnit=(k,n)=>n==null?'—':formatted(k,n)+(unit(k)==='%'?'':' ')+unit(k
 const headline=['index','speed','memory'];
 const chartTypes=headline.map(metricLabel);
 function chartSummary(k){
-  if(k==='index')return 'All tests and measurements';
+  if(k==='index')return 'Weighted hardware measurements';
   if(k==='memory')return memoryKeys().length===3?'Median, peak and idle usage':'Median and peak usage';
-  return summaries[sheet][1];
+  return speedSummary[sheet];
 }
 function scaleMax(k,values){
-  if(scoreNames[k])return 100;
+  if(scoreNames[k])return Math.ceil(Math.max(100,...values)/20)*20;
   const top=Math.max(0.001,...values),magnitude=10**Math.floor(Math.log10(top));
   return Math.ceil(top/magnitude*2)*magnitude/2;
+}
+function weightedRing(items,colors,noun){
+  let cumulative=0;
+  const segments=items.map(([label,value],i)=>{
+    const start=cumulative;
+    cumulative+=value;
+    return colors[i]+' '+start+'% '+(cumulative-.5)+'%, var(--surface) '+(cumulative-.5)+'% '+cumulative+'%';
+  });
+  return '<div class="ring" aria-hidden="true" style="background:conic-gradient('+segments.join(',')+')">'+
+    '<div><b>'+items.length+'</b>'+noun+'</div></div>';
+}
+function composition(k){
+  const index=k==='index';
+  const group=db.profiles[sheet].metrics[k];
+  const items=index?axes().map(key=>[metricLabel(key),weights()[key],key]):
+    group.map(m=>[metricLabel(m.name),100/group.length,m.name]);
+  const colors=index?axes().map(key=>parts[key]):k==='speed'?['#5575df','#759aea','#73cadf']:['#139d82','#64cdaa','#9abe48'];
+  const link=index?'?page=methodology#scoring':'?page=methodology#'+sheet;
+  const legend=items.map(([name,weight,key],i)=>{
+    const desc=index?explain[key]:explain[key]+' Reference '+reference(group[i])+'.';
+    return '<a href="#chart-'+key+'" title="'+esc(desc)+'"><i style="background:'+colors[i]+'"></i>'+
+      '<span>'+esc(name)+'</span><b>'+(index?weight+'%':esc(reference(group[i])))+'</b></a>';
+  }).join('');
+  return '<section class="chart composition" aria-label="'+scoreNames[k]+' composition">'+
+    '<div class="chart-top"><h2>'+icon(k)+scoreNames[k]+'</h2><small>'+(index?'Weights':'References')+'</small></div>'+
+    '<p>'+chartSummary(k)+'</p><div class="composition-body '+(index?'weights':'')+'">'+
+    weightedRing(items,colors,index?'areas':'inputs')+'<div class="key">'+legend+'</div></div>'+
+    '<a class="read-method" href="'+link+'">'+(index?'How the Index works':'How we measure '+k)+icon('arrow')+'</a></section>';
+}
+function reference(m){
+  return fmtMetric(m.name,m.reference)+' '+unit(m.name);
+}
+function planCards(){
+  return axes().map(axis=>{
+    const group=db.profiles[sheet].metrics[axis];
+    return '<section class="metric-card plan-card" id="chart-'+axis+'"><div class="metric-head"><h3>'+
+      '<i style="background:'+parts[axis]+'"></i>'+metricLabel(axis)+'</h3><b>'+weights()[axis]+'%</b></div>'+
+      '<p class="caption">'+esc(explain[axis])+'</p><div class="rule-label">100-point references</div>'+
+      group.map(m=>'<a class="planned" id="chart-'+m.name+'" href="?page=metrics&amp;sheet='+sheet+'&amp;q='+m.name+'">'+
+        '<span>'+esc(metricLabel(m.name))+'</span><b>'+esc(reference(m))+'</b>'+icon('arrow')+'</a>').join('')+'</section>';
+  }).join('');
 }
 function chart(k,i){
   const sorted=rankAxis(k),leaders=sorted.slice(0,6);
   const max=scaleMax(k,leaders.map(e=>axisValue(e,k)));
   const bars=leaders.map(e=>{
     const val=axisValue(e,k);
-    const label=e.name+' · '+metricLabel(k)+' '+withUnit(k,val)+(isPreview()?' · Sample data':'');
+    const label=e.name+' · '+metricLabel(k)+' '+withUnit(k,val);
     return '<a href="'+profileURL(e)+'" class="bar-item" data-project="'+e.id+'" data-axis="'+k+'" aria-label="'+esc(label)+'" style="--value:'+100*val/max+'%">'+
       '<span class="stick" '+barStyle(e)+'>'+(db.icons.includes(e.icon)?'<img class="bar-mark" src="assets/'+e.icon+'.svg" alt="">':'')+'<strong>'+formatted(k,val)+'</strong></span><span class="bar-caption">'+logo(e)+'<span>'+barName(e)+'</span></span></a>';
   }).join('');
   const grid=[100,75,50,25,0].map(n=>'<div class="rule" style="bottom:'+n+'%"><span>'+short(n*max/100)+'</span></div>').join('');
   const label=chartTypes[i];
   return '<section class="chart" aria-label="'+label+'">'+
-    '<div class="chart-top"><h2>'+icon(k)+label+'</h2>'+sampleTag()+
+    '<div class="chart-top"><h2>'+icon(k)+label+'</h2>'+
     '<button class="zoom" data-zoom="'+k+'" aria-label="Expand '+metricLabel(k)+'" title="View all '+sorted.length+' values">'+icon('enlarge')+'</button></div>'+
-    '<p class="chart-note">'+chartSummary(k)+'<span>0–100 ↑</span></p>'+
+    '<p class="chart-note">'+chartSummary(k)+'<span>Points ↑</span></p>'+
     (leaders.length?'<div class="plot"><div class="grid" aria-hidden="true">'+grid+'</div><div class="sticks" style="--slots:'+Math.max(4,leaders.length)+'">'+bars+'</div></div>':
     '<p class="emptychart">No '+metricLabel(k).toLowerCase()+' data published.</p>')+'</section>';
 }
@@ -200,19 +191,19 @@ $('charts').onscroll=()=>{
   if(step>0)markChart(Math.round($('charts').scrollLeft/step));
 };
 function renderCharts(){
-  const show=sheet!=='all' && (isPreview()||!!cohort);
-  $('charts').hidden=!show;
-  $('switcher').hidden=!show||!rankAxis('index').length;
+  const show=sheet!=='all';
+  $('charts').hidden=$('switcher').hidden=!show;
   markChart(chartIndex);
-
-  $('charts').innerHTML=!show?'':rankAxis('index').length?headline.map(chart).join(''):
-    '<p class="emptychart">No eligible scores match these filters.</p>';
+  $('charts').innerHTML=show?headline.map(rankAxis('index').length?chart:composition).join(''):'';
+  $('project-links').hidden=!show;
+  $('project-links').innerHTML=show?'<span>Profiles</span>'+members(sheet).sort((a,b)=>a.name.localeCompare(b.name)).map(e=>
+    '<a href="'+profileURL(e)+'" title="'+esc(e.name)+'" aria-label="'+esc(e.name)+'">'+logo(e)+'</a>').join(''):'';
   $('tooltip').hidden=true;$('tooltip').replaceChildren();
 }
 function fullChart(k){
   const list=rankAxis(k);
   const max=scaleMax(k,list.map(e=>axisValue(e,k)));
-  modal(metricLabel(k),'<p>'+esc(titles[sheet])+' · '+unit(k)+' · '+direction(k)+' · '+(isPreview()?'Fictional samples':esc(cohort.environment))+'</p>'+
+  modal(metricLabel(k),'<p>'+esc(titles[sheet])+' · '+unit(k)+' · '+direction(k)+' · '+esc(cohort.environment)+'</p>'+
     '<div class="ranklist">'+list.map(e=>{
       const v=axisValue(e,k);
       return '<a href="'+profileURL(e)+'" data-inspect="'+e.id+'">'+logo(e)+'<span>'+esc(e.name)+'</span><span class="rail"><i '+barStyle(e,100*v/max)+'></i></span><b>'+formatted(k,v)+'</b></a>';
@@ -228,7 +219,7 @@ function highlight(btn){
   }
   if(!btn || dialog.open){tooltip.hidden=true;tooltip.replaceChildren();return}
   const e=db.tools.find(t=>t.id===btn.dataset.project);
-  tooltip.innerHTML='<strong>'+esc(e.name)+'</strong>'+sampleTag()+
+  tooltip.innerHTML='<strong>'+esc(e.name)+'</strong>'+
     headline.map(k=>'<div class="'+(btn.dataset.axis===k?'emphasis':'')+'"><span>'+metricLabel(k)+'</span><b>'+withUnit(k,axisValue(e,k))+'</b></div>').join('');
   tooltip.innerHTML+='<p>'+esc(resultSummary(e,btn.dataset.axis))+'</p>';
   tooltip.hidden=false;
@@ -236,19 +227,9 @@ function highlight(btn){
   tooltip.style.left=Math.max(8,Math.min(innerWidth-tooltip.offsetWidth-8,box.x+box.width/2-tooltip.offsetWidth/2))+'px';
   tooltip.style.top=Math.max(6,box.top-tooltip.offsetHeight-26)+'px';
 }
-const metricNames = {
-  median_rss_mib:['Median memory','MiB'], loaded_js_kib:['JavaScript delivered','KiB'], total_transfer_kib:['Total transfer','KiB'],
-  cold_lcp_ms:['Cold load · LCP','ms'], interaction_p95_ms:['Interaction · p95','ms'],
-  peak_rss_mib:['Peak memory','MiB'], output_kib:['Build output','KiB'], cold_build_ms:['Cold build','ms'],
-  visible_edit_p95_ms:['Live edit · p95','ms'], cpu_ms_per_response:['CPU per response','ms'],
-  request_p95_ms:['Request · p95','ms'], valid_rps:['Throughput','req/s'],
-  idle_rss_mib:['Idle memory','MiB'], first_result_ms:['Cold first result','ms'], steady_batch_ms:['Warm batch','ms'],
-  cpu_ms_per_job:['CPU per job','ms'], startup_ms:['Cold startup','ms'], job_p95_ms:['Warm job · p95','ms'],
-  idle_tree_mib:['Idle process tree','MiB'], installed_mib:['Installed size','MiB'], input_p95_ms:['Key to paint · p95','ms']
-};
-const fmtMetric=(name,v)=>v.toLocaleString('en',{maximumFractionDigits:name==='cpu_ms_per_response'?3:1});
+const fmtMetric=(name,v)=>v.toLocaleString('en',{maximumFractionDigits:v!==0&&Math.abs(v)<.1?5:name.startsWith('cpu_')||name==='energy_j'?3:1});
 function detailCard(k,title,summary,rows,more=''){
-  return '<section class="metric-card"><div class="metric-head"><h3>'+esc(title)+'</h3>'+sampleTag()+'</div><p>'+esc(summary)+'</p><p class="caption">'+esc(explain[k])+'</p>'+more+
+  return '<section class="metric-card"><div class="metric-head"><h3>'+esc(title)+'</h3></div><p>'+esc(summary)+'</p><p class="caption">'+esc(explain[k])+'</p>'+more+
     '<div class="metric-list">'+rows.join('')+'</div></section>';
 }
 function metricRow(e,k,bars,value,description){
@@ -259,39 +240,32 @@ function toolBar(e,width){
   return '<i '+barStyle(e,width)+'></i>';
 }
 function metricBar(color,width){
-  return '<i style="background:'+color+';width:'+Math.min(100,Math.max(0,width))+'%"></i>';
+  return '<i style="background:'+color+';width:'+Math.max(0,width)+'%"></i>';
 }
 function detailedCharts(){
-  if(sheet==='all'||(!isPreview()&&!cohort))return '';
+  if(sheet==='all')return '';
   const entries=rankAxis('index');
-  if(!entries.length)return '<p class="emptychart">No eligible entries for this workload.</p>';
-  const pieces=['#7066ca','#c55b83','#2585d9','#169b8d','#e98735'];
-  const key='<div class="parts">'+axes().map((k,i)=>'<span><i style="background:'+pieces[i]+'"></i>'+scoreNames[k]+' '+weights()[k]+'%</span>').join('')+'</div>';
+  if(!entries.length)return limits()+planCards();
+  const ceiling=scaleMax('index',entries.map(e=>entry(e).index));
+  const key='<div class="parts">'+axes().map(k=>'<span><i style="background:'+parts[k]+'"></i>'+scoreNames[k]+' '+weights()[k]+'%</span>').join('')+'</div>';
   const scores=entries.map(e=>{
     const r=entry(e);
-    const bars=axes().map((k,i)=>metricBar(pieces[i],r.axes[k]*weights()[k]/100)).join('');
-    return metricRow(e,'index',bars,formatted('index',r.index),'Index '+formatted('index',r.index)+' out of 100');
+    const bars=axes().map(k=>metricBar(parts[k],r.axes[k]*weights()[k]/ceiling)).join('');
+    return metricRow(e,'index',bars,formatted('index',r.index),'Index '+withUnit('index',r.index));
   });
-  const functionality=rankAxis('functionality').map(e=>{
-    const v=entry(e).axes.functionality;
-    return metricRow(e,'functionality',toolBar(e,v),scoreLabel(v),'Test pass rate '+scoreLabel(v)+' out of 100');
-  });
-  const cards=[
-    detailCard('index','Index breakdown','Weighted contribution to the final score · out of 100',scores,key),
-    detailCard('functionality','Test pass rate',summaries[sheet][0]+' · % · Higher is better',functionality)
-  ];
-  for(const k of ['speed','memory','quality',...metricKeys()]){
+  const cards=[detailCard('index','Index breakdown','Contributions in points · 100 is the reference',scores,key)];
+  for(const k of [...axes(),...metricKeys()]){
     const sorted=rankAxis(k);
     if(!sorted.length)continue;
     const scale=scaleMax(k,sorted.map(t=>axisValue(t,k)));
     const rows=sorted.map(e=>metricRow(e,k,toolBar(e,100*axisValue(e,k)/scale),formatted(k,axisValue(e,k)),metricLabel(k)+' '+withUnit(k,axisValue(e,k))));
-    cards.push(detailCard(k,metricLabel(k),unit(k)+' · '+direction(k)+' · '+(isPreview()?'illustrative values':k==='quality'?'maintenance trials':scoreNames[k]?'mean score':'median across blocks'),rows));
+    cards.push(detailCard(k,metricLabel(k),unit(k)+' · '+direction(k)+' · '+(scoreNames[k]?'mean score':'median across blocks'),rows));
   }
   return limits()+peerCharts(entries)+cards.join('');
 }
 let preferredView=params.get('view')==='table'?'table':'charts';
 function renderView(){
-  const available=sheet!=='all' && (isPreview()||!!cohort);
+  const available=sheet!=='all';
   const table=!available||preferredView==='table';
   $('analysis').classList.toggle('table-only',!available);
   $('detail-heading').textContent=available?'Detailed analysis':sheet==='all'?'Tool directory':'Project details';
@@ -307,7 +281,7 @@ function renderView(){
   $('view-charts').setAttribute('aria-selected',String(!table));
   $('view-table').tabIndex=table?0:-1;
   $('view-charts').tabIndex=table?-1:0;
-  $('legend').innerHTML=available?sampleTag()+(table?'Higher scores are better · out of 100':'Select a tool to open its profile'):'';
+  $('legend').innerHTML=available?(cohort?(table?'Higher scores are better · 100 is the reference':'Select a tool to open its profile'):(table?'Project details · no measured rankings':'Protocol '+db.version+' · reference values')):'';
   $('compare').hidden=!table||!chosen.size;
 }
 function pickView(view){
@@ -337,12 +311,11 @@ function display(e,k){
   if(k==='repo') return repoLink(e);
   if(k==='language' && v) return '<span class="language"><i style="background:'+(colors[v]||'#878c9a')+'"></i>'+esc(v)+'</span>';
   if(k==='category') return '<span class="tag">'+esc(v)+'</span>';
-  if(k==='stars') return '<span class="stars" title="'+v.toLocaleString('en')+' GitHub stars">'+icon('star')+short(v)+'</span>';
   if(k==='index' && entry(e)?.failed.length) return '<span class="failed">Ineligible</span>';
   if(v==null) return '<span class="missing" title="'+(k==='license'?'No single SPDX identifier':'No published measurement')+'">—</span>';
   if(k.startsWith('metric:'))return formatted(k.slice(7),v);
   if(k==='index') return '<b class="total-score">'+formatted(k,v)+'</b>';
-  if(k.startsWith('axis:')) return '<span class="cell-score"><i class="rail" style="--value:'+v+'%"><i '+barStyle(e)+'></i></i>'+formatted(k.slice(5),v)+'</span>';
+  if(k.startsWith('axis:')) return '<span class="cell-score"><i class="rail" style="--value:'+(100*v/axisCeilings[k.slice(5)])+'%"><i '+barStyle(e)+'></i></i>'+formatted(k.slice(5),v)+'</span>';
   return esc(typeof v==='number' && k!=='created' ? +v.toFixed(2) : v);
 }
 function colMenu(){
@@ -350,41 +323,44 @@ function colMenu(){
     '<label><input type="checkbox" value="'+k+'" '+(columns.includes(k)?'checked':'')+'>'+esc(v)+'</label>').join('')+'<button id="defaults">Restore defaults</button>';
   $('defaults').onclick=()=>{columns=initial();colMenu();render()};
 }
+let axisCeilings={};
 function initial(){
-  if(sheet==='all') return ['name','category','language','license','created','stars','repo'];
-  if(isPreview() || cohort) return ['name','index','axis:speed','axis:memory','axis:quality','axis:functionality',...metricKeys().map(k=>'metric:'+k),'stack','stars','repo'];
-  return ['name','stack','language','license','created','stars','index'];
+  if(sheet==='all')return ['name','category','language','license','created','repo'];
+  if(cohort)return ['name','index',...axes().map(k=>'axis:'+k),'version',...metricKeys().map(k=>'metric:'+k),'stack','repo'];
+  return ['name','stack','language','license','created','repo'];
 }
 function setSheet(key,first=false){
   sheet=key;
   if(!dialog.open) $('body').replaceChildren();
   cohort=db.results.find(c=>c.track===sheet);
+  axisCeilings=cohort?Object.fromEntries(axes().map(k=>[k,scaleMax(k,rankAxis(k).map(e=>axisValue(e,k)))])):{};
   columns=initial();
-  options={name:primary[sheet],category:'Category',stack:'Stack',language:'Repo language',license:'License',created:'Created',stars:'Stars',repo:'Repository',owner:'Owner'};
+  options={name:primary[sheet],category:'Category',stack:'Stack',language:'Repo language',license:'License',created:'Created',repo:'Repository',owner:'Owner'};
   if(sheet!=='all'){
     delete options.category;
     options.index='Index';
-    if(!isPreview()) options.version='Tested version';
-    for(const axis of axes()) options['axis:'+axis]=scoreNames[axis]+(['functionality','quality'].includes(axis)?' (%)':'');
+    options.version='Tested version';
+    for(const axis of axes()) options['axis:'+axis]=scoreNames[axis];
     for(const k of metricKeys())options['metric:'+k]=metricLabel(k)+' ('+unit(k)+')';
   }
   $('sheets').innerHTML=Object.entries(sheets).map(([k,v])=>'<button data-sheet="'+k+'" '+(k===sheet?'aria-current="page"':'')+'>'+v+'<span>'+members(k).length+'</span></button>').join('');
   $('sheets').querySelector('[aria-current]').scrollIntoView({inline:'nearest',block:'nearest'});
   const languages=[...new Set(members(sheet).map(e=>e.language).filter(Boolean))].sort();
   $('filter').innerHTML='<option value="">All languages</option>'+languages.map(l=>'<option>'+esc(l)+'</option>').join('');
-  $('order').innerHTML='<option value="name">Name A–Z</option><option value="-name">Name Z–A</option><option value="-stars">Most stars</option><option value="-created">Newest repo</option><option value="created">Oldest repo</option>'+(cohort||isPreview()?'<option value="-index">Highest Index</option>'+axes().map(k=>'<option value="-axis:'+k+'">Highest '+scoreNames[k]+'</option>').join(''):'');
+  $('order').innerHTML='<option value="name">Name A–Z</option><option value="-name">Name Z–A</option><option value="-created">Newest repo</option><option value="created">Oldest repo</option>'+(cohort?'<option value="-index">Highest Index</option>'+axes().map(k=>'<option value="-axis:'+k+'">Highest '+scoreNames[k]+'</option>').join(''):'');
   $('q').value=first?params.get('q')||'':'';
   if(first && languages.includes(params.get('lang'))) $('filter').value=params.get('lang');
-  const by=(first && params.get('by')) || (isPreview()||cohort?'-index':'name');
+  const by=(first && params.get('by')) || (cohort?'-index':'name');
   sort=Object.hasOwn(options,by.replace(/^-/,""))?by.replace(/^-/,""):'name';
   desc=by.startsWith('-');
   chosen.clear();
   $('heading').textContent=titles[key];
-  $('sample-control').hidden=!PREVIEW_ENABLED || !!cohort || key==='all';
-  $('sample-switch').checked=showPreview;
+  $('browse-projects').hidden=key==='all';
+  $('browse-projects').innerHTML=icon('table')+'Browse '+members(sheet).length+' tools';
+  $('browse-projects').href='?sheet='+sheet+'&view=table#analysis';
   $('subtitle').textContent=key==='all'?'Browse '+db.tools.length+' tools across six workloads. Select up to four to compare.':
-    isPreview()?'Fictional scores and measurements. No benchmarks or maintenance tests run.':
-    cohort?cohort.environment:'No measured results yet. Browse repository details or explore the test protocol.';
+    cohort?(rankAxis('index').length?cohort.environment+' · 100 is the reference. Scores can go higher.':'No eligible results in this study. Showing the scoring rules.'):
+    'No results published yet. A score of 100 matches the reference. Higher scores are possible.';
   document.querySelector('.news').hidden=key==='all';
   $('legend').textContent='Project details';
   $('workload').href=guideLink('methodology',key);
@@ -399,10 +375,9 @@ function updateURL(){
   if(preferredView==='table')url.searchParams.set('view','table');
   if(url.hash.startsWith('#chart-')&&preferredView==='table')url.hash='analysis';
   if(sheet!=='web') url.searchParams.set('sheet',sheet);
-  if(!showPreview) url.searchParams.set('demo','0');
   if($('q').value) url.searchParams.set('q',$('q').value);
   if($('filter').value) url.searchParams.set('lang',$('filter').value);
-  if((desc?'-':'')+sort!==((cohort||isPreview())?'-index':'name')) url.searchParams.set('by',(desc?'-':'')+sort);
+  if((desc?'-':'')+sort!==((cohort)?'-index':'name')) url.searchParams.set('by',(desc?'-':'')+sort);
   if(location.protocol!=='file:') history.replaceState(null,'',url);
 }
 function render(){
@@ -423,7 +398,7 @@ function render(){
   }
   $('order').value=code;
   $('heads').innerHTML='<tr><th class="select"><span class="sr">Compare</span></th>'+columns.map(k=>
-    '<th scope="col" aria-sort="'+(sort===k?(desc?'descending':'ascending'):'none')+'"><button data-sort="'+k+'">'+esc(options[k])+(k==='index'?sampleTag():'')+icon(k===sort?(desc?'desc':'asc'):'sort')+'</button></th>').join('')+'<th></th></tr>';
+    '<th scope="col" aria-sort="'+(sort===k?(desc?'descending':'ascending'):'none')+'"><button data-sort="'+k+'">'+esc(options[k])+icon(k===sort?(desc?'desc':'asc'):'sort')+'</button></th>').join('')+'<th scope="col"><span class="sr">View profile</span></th></tr>';
   $('rows').innerHTML=visible.map(e=>'<tr data-id="'+e.id+'"><td class="select"><input type="checkbox" value="'+e.id+'" aria-label="Compare '+esc(e.name)+'"></td>'+
     columns.map(k=>'<td'+(k==='index'||k.startsWith('metric:')||k.startsWith('axis:')?resultAttrs(e,k==='index'?'index':k.split(':')[1]):'')+'>'+display(e,k)+'</td>').join('')+'<td><a href="'+profileURL(e)+'" class="expand" data-open="'+e.id+'" aria-label="View '+esc(e.name)+'">'+icon('right')+'</a></td></tr>').join('');
   $('empty').hidden=visible.length>0;
@@ -450,28 +425,29 @@ function breakdown(items){
 function compare(){
   const group=[...chosen].map(id=>db.tools.find(e=>e.id===id));
   const keys=Object.keys(options).slice(1);
-  modal('Compare tools','<p>'+esc(sheets[sheet])+' · '+(isPreview()?'Sample data · All scores are fictional.':cohort?esc(cohort.environment):'Project details only. No scores are available in this view.')+'</p><div class="matrix"><table><thead><tr><th>Field</th>'+group.map(e=>'<th><a href="'+profileURL(e)+'">'+esc(e.name)+'</a></th>').join('')+'</tr></thead><tbody>'+keys.map(k=>'<tr><th>'+esc(options[k])+'</th>'+group.map(e=>'<td>'+display(e,k)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>');
+  modal('Compare tools','<p>'+esc(sheets[sheet])+' · '+(cohort?esc(cohort.environment):'Project details only. No scores are available in this view.')+'</p><div class="matrix"><table><thead><tr><th>Field</th>'+group.map(e=>'<th><a href="'+profileURL(e)+'">'+esc(e.name)+'</a></th>').join('')+'</tr></thead><tbody>'+keys.map(k=>'<tr><th>'+esc(options[k])+'</th>'+group.map(e=>'<td>'+display(e,k)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>');
 }
 function download(){
   const csv=rows=>rows.map(values=>values.map(v=>{
     const s=String(v??'');return '"'+(/^[=+@\-\t\r]/.test(s)?"'":"")+s.replaceAll('"','""')+'"';
   }).join(',')).join('\r\n');
-  const label=isPreview()?['Data status']:[];
-  const text=csv([[...label,...columns.map(k=>(isPreview()&&(k==='index'||k.startsWith('axis:')||k.startsWith('metric:'))?'Sample ':'')+options[k])],
-    ...visible.map(e=>[...(isPreview()?['Fictional preview · unmeasured']:[]),...columns.map(k=>k==='index'&&entry(e)?.failed.length?'Ineligible':raw(e,k))])]);
+  const text=csv([columns.map(k=>options[k]),...visible.map(e=>columns.map(k=>
+    k==='index'&&entry(e)?.failed.length?'Ineligible':raw(e,k)))]);
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));
-  a.download='web-analysis-'+(isPreview()?'sample-':'')+sheet+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  a.download='web-analysis-'+sheet+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
 $('sheets').onclick=e=>{const btn=e.target.closest('[data-sheet]');if(btn){setSheet(btn.dataset.sheet);$('sheets').querySelector('[aria-current]').focus({preventScroll:true})}};
-$('heads').onclick=e=>{const k=e.target.closest('[data-sort]')?.dataset.sort;if(k){desc=k===sort?!desc:(['stars','created','index'].includes(k)||k.startsWith('axis:')||(k.startsWith('metric:')&&higher(k.slice(7))));sort=k;render();$('heads').querySelector('[data-sort="'+k+'"]').focus({preventScroll:true})}};
+$('heads').onclick=e=>{const k=e.target.closest('[data-sort]')?.dataset.sort;if(k){desc=k===sort?!desc:(['created','index'].includes(k)||k.startsWith('axis:')||(k.startsWith('metric:')&&higher(k.slice(7))));sort=k;render();$('heads').querySelector('[data-sort="'+k+'"]').focus({preventScroll:true})}};
 $('rows').onchange=e=>{const t=e.target;if(t.checked) chosen.add(t.value);else chosen.delete(t.value);updateSelection()};
 
-$('sample-switch').onchange=()=>{
-  const q=$('q').value, lang=$('filter').value, selected=new Set(chosen);
-  showPreview=$('sample-switch').checked;setSheet(sheet);
-  chosen=selected;$('q').value=q;$('filter').value=lang;render();
+$('browse-projects').onclick=e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();pickView('table');$('analysis').scrollIntoView();$('q').focus({preventScroll:true});
 };
+$('charts').addEventListener('click',e=>{
+  if(e.target.closest('.key a')&&preferredView==='table')pickView('charts');
+});
 $('charts').onclick=e=>{
   const btn=e.target.closest('button');
   if(!btn) return;

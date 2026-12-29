@@ -1,0 +1,1799 @@
+[
+  {
+    "ref": "Output & delivery.minimum_working_artifact",
+    "capture": "Workload specific",
+    "label": "Minimum working artifact",
+    "unit": "KiB",
+    "definition": "Build the smallest working release with identical visible output. Count all files needed on a clean target.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Output & delivery.growth_per_feature",
+    "capture": "Workload specific",
+    "label": "Growth per feature",
+    "unit": "KiB/feature",
+    "definition": "Subtract the baseline build from the extended build, then divide by the number of identical added features.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Output & delivery.marginal_update_payload",
+    "capture": "Workload specific",
+    "label": "Marginal update payload",
+    "unit": "KiB",
+    "definition": "Measure bytes needed to update a cached installation after one fixed text or logic edit, using the same update scheme.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Output & delivery.unchanged_content_invalidated",
+    "capture": "Workload specific",
+    "label": "Unchanged content invalidated",
+    "unit": "%",
+    "definition": "Of baseline bytes still identical, what share must be fetched again due to changed cache keys?",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Output & delivery.duplicate_output_bytes",
+    "capture": "Workload specific",
+    "label": "Duplicate output bytes",
+    "unit": "KiB",
+    "definition": "Sum bytes in repeated identical files beyond the first copy. Use the same file boundary for every build.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Output & delivery.private_dependency_footprint",
+    "capture": "Workload specific",
+    "label": "Private dependency footprint",
+    "unit": "MiB",
+    "definition": "Sum installed dependency files shipped by the app, excluding files already counted as shared platform components.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Output & delivery.fresh_machine_increment",
+    "capture": "Workload specific",
+    "label": "Fresh machine increment",
+    "unit": "MiB",
+    "definition": "Measure storage growth including any missing required runtime on a declared clean base image.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Output & delivery.temporary_installation_peak",
+    "capture": "Workload specific",
+    "label": "Temporary installation peak",
+    "unit": "MiB",
+    "definition": "Maximum extra filesystem occupancy during unpacking and installation, above the clean baseline.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Output & delivery.extraction_throughput",
+    "capture": "Workload specific",
+    "label": "Extraction throughput",
+    "unit": "MiB/s",
+    "definition": "Verified expanded bytes divided by extraction time under one fixed archive format.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Output & delivery.largest_initial_chunk",
+    "capture": "Workload specific",
+    "label": "Largest initial chunk",
+    "unit": "KiB",
+    "definition": "Largest compressed script required before the first working view.",
+    "tracks": [
+      "web",
+      "tooling"
+    ]
+  },
+  {
+    "ref": "Output & delivery.lazy_route_payload",
+    "capture": "Workload specific",
+    "label": "Lazy route payload",
+    "unit": "KiB",
+    "definition": "Additional wire bytes to visit a second route with the first route cached.",
+    "tracks": [
+      "web",
+      "tooling"
+    ]
+  },
+  {
+    "ref": "Output & delivery.source_map_footprint",
+    "capture": "Workload specific",
+    "label": "Source map footprint",
+    "unit": "KiB",
+    "definition": "Sum release map files separately from deployable code. Exclude them if never distributed.",
+    "tracks": [
+      "web",
+      "tooling"
+    ]
+  },
+  {
+    "ref": "Output & delivery.repeated_module_bytes",
+    "capture": "Workload specific",
+    "label": "Repeated module bytes",
+    "unit": "KiB",
+    "definition": "Sum uncompressed repeated module bodies across chunks using a pinned source mapping method.",
+    "tracks": [
+      "web",
+      "tooling"
+    ]
+  },
+  {
+    "ref": "Output & delivery.executable_code_section",
+    "capture": "Workload specific",
+    "label": "Executable code section",
+    "unit": "KiB",
+    "definition": "Sum machine code sections in the same architecture, symbol and link mode.",
+    "tracks": [
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Output & delivery.embedded_static_data",
+    "capture": "Workload specific",
+    "label": "Embedded static data",
+    "unit": "KiB",
+    "definition": "Count read-only data and embedded resources separately from executable code.",
+    "tracks": [
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "CPU.cpu_time_per_operation",
+    "capture": "OS or allocator trace",
+    "label": "CPU time per operation",
+    "unit": "CPU ms/op",
+    "definition": "Sum user and kernel time for all contributing processes per verified operation. Reuse existing server and runtime readings where applicable.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "CPU.kernel_time_share",
+    "capture": "OS or allocator trace",
+    "label": "Kernel time share",
+    "unit": "%",
+    "definition": "Kernel CPU time divided by total process-tree CPU time during active work.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "CPU.cycles_per_operation",
+    "capture": "CPU counters",
+    "label": "Cycles per operation",
+    "unit": "cycles/op",
+    "definition": "Count attributable CPU cycles per valid operation on the same processor class.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "CPU.instructions_per_operation",
+    "capture": "CPU counters",
+    "label": "Instructions per operation",
+    "unit": "instructions/op",
+    "definition": "Count retired instructions across workers per valid operation.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "CPU.instructions_per_cycle",
+    "capture": "CPU counters",
+    "label": "Instructions per cycle",
+    "unit": "ratio",
+    "definition": "Divide retired instructions by cycles from the same measurement interval. Diagnostic only.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "CPU.last_level_cache_misses",
+    "capture": "CPU counters",
+    "label": "Last-level cache misses",
+    "unit": "misses/1k instructions",
+    "definition": "Count comparable last-level cache misses per thousand retired instructions on the same hardware.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "CPU.branch_misprediction_rate",
+    "capture": "CPU counters",
+    "label": "Branch misprediction rate",
+    "unit": "%",
+    "definition": "Mispredicted branches divided by retired branches with matched event definitions.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "CPU.context_switches",
+    "capture": "OS or allocator trace",
+    "label": "Context switches",
+    "unit": "switches/op",
+    "definition": "Sum voluntary and involuntary switches across the process tree per completed operation.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "CPU.runnable_wait_p95",
+    "capture": "OS or allocator trace",
+    "label": "Runnable wait, p95",
+    "unit": "ms",
+    "definition": "Time a ready thread waits before it gets CPU time.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "CPU.idle_wakeups",
+    "capture": "OS or allocator trace",
+    "label": "Idle wakeups",
+    "unit": "wakeups/s",
+    "definition": "Count wakeups attributed to the inactive process tree over a fixed quiet window.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "CPU.thread_migrations",
+    "capture": "OS or allocator trace",
+    "label": "Thread migrations",
+    "unit": "moves/op",
+    "definition": "Count worker changes between logical CPU cores per operation.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "CPU.scaling_efficiency",
+    "capture": "OS or allocator trace",
+    "label": "Scaling efficiency",
+    "unit": "%",
+    "definition": "Throughput with N cores divided by N times single-core throughput. Keep the input mix constant.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Memory.peak_private_resident_memory",
+    "capture": "OS or allocator trace",
+    "label": "Peak private resident memory",
+    "unit": "MiB",
+    "definition": "Sample resident pages private to the process tree. Record platform accounting.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Memory.proportional_resident_memory",
+    "capture": "OS or allocator trace",
+    "label": "Proportional resident memory",
+    "unit": "MiB",
+    "definition": "Sum shared pages proportionally across processes where supported. Keep separate from ordinary RSS.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Memory.memory_over_time",
+    "capture": "Workload specific",
+    "label": "Memory over time",
+    "unit": "MiB·s/op",
+    "definition": "Integrate resident memory over the job and divide by successful operations.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Memory.allocated_bytes",
+    "capture": "OS or allocator trace",
+    "label": "Allocated bytes",
+    "unit": "KiB/op",
+    "definition": "Count total allocations per validated operation with a comparable allocator trace.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Memory.allocation_rate",
+    "capture": "OS or allocator trace",
+    "label": "Allocation rate",
+    "unit": "allocations/op",
+    "definition": "Number of allocation events per completed operation in a separate trace run.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Memory.minor_page_faults",
+    "capture": "OS or allocator trace",
+    "label": "Minor page faults",
+    "unit": "faults/op",
+    "definition": "Faults handled without storage reads per operation, where separately observable.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Memory.major_page_faults",
+    "capture": "OS or allocator trace",
+    "label": "Major page faults",
+    "unit": "faults/op",
+    "definition": "Faults requiring storage access per operation, where separately observable.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Memory.peak_swap_footprint",
+    "capture": "OS or allocator trace",
+    "label": "Peak swap footprint",
+    "unit": "MiB",
+    "definition": "Maximum swap attributed to the workload under a controlled memory limit.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Memory.memory_recovery_time",
+    "capture": "Workload specific",
+    "label": "Memory recovery time",
+    "unit": "ms",
+    "definition": "Time after a burst to return within 10% of pre-burst idle memory for five seconds. Report timeout if never reached.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Memory.working_set_under_pressure",
+    "capture": "Workload specific",
+    "label": "Working set under pressure",
+    "unit": "MiB",
+    "definition": "Smallest tested memory cap meeting a fixed latency and correctness target without restart.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Memory.memory_bandwidth",
+    "capture": "CPU counters",
+    "label": "Memory bandwidth",
+    "unit": "GiB/s",
+    "definition": "Measure DRAM read and write bandwidth over the active interval on an isolated host.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Memory.collection_frequency",
+    "capture": "Runtime trace",
+    "label": "Collection frequency",
+    "unit": "collections/1k ops",
+    "definition": "Count garbage collections per thousand operations on managed heaps.",
+    "tracks": [
+      "web",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Memory.longest_gc_pause",
+    "capture": "Runtime trace",
+    "label": "Longest GC pause",
+    "unit": "ms",
+    "definition": "Largest observed stop-the-world pause across the fixed workload.",
+    "tracks": [
+      "web",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Memory.post_collection_live_heap",
+    "capture": "Runtime trace",
+    "label": "Post-collection live heap",
+    "unit": "MiB",
+    "definition": "Sample live bytes after comparable completed major collections at fixed checkpoints.",
+    "tracks": [
+      "web",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Graphics & interaction.gpu_execution_per_frame",
+    "capture": "Graphics or frame trace",
+    "label": "GPU execution per frame",
+    "unit": "ms/frame",
+    "definition": "Time for GPU commands belonging to one frame using timestamp queries where supported.",
+    "tracks": [
+      "web",
+      "native"
+    ]
+  },
+  {
+    "ref": "Graphics & interaction.gpu_queue_delay_p95",
+    "capture": "Graphics or frame trace",
+    "label": "GPU queue delay, p95",
+    "unit": "ms",
+    "definition": "Time from submission until GPU work starts, using aligned clocks.",
+    "tracks": [
+      "web",
+      "native"
+    ]
+  },
+  {
+    "ref": "Graphics & interaction.draw_calls",
+    "capture": "Graphics or frame trace",
+    "label": "Draw calls",
+    "unit": "calls/frame",
+    "definition": "Count draw submissions per equivalent rendered frame in a separate graphics trace.",
+    "tracks": [
+      "web",
+      "native"
+    ]
+  },
+  {
+    "ref": "Graphics & interaction.texture_transfer_volume",
+    "capture": "Graphics or frame trace",
+    "label": "Texture transfer volume",
+    "unit": "MiB/frame",
+    "definition": "Sum uploaded texture bytes per frame in an identical scrolling scene.",
+    "tracks": [
+      "web",
+      "native"
+    ]
+  },
+  {
+    "ref": "Graphics & interaction.pixels_repainted",
+    "capture": "Graphics or frame trace",
+    "label": "Pixels repainted",
+    "unit": "% of viewport",
+    "definition": "Measure changed raster area after editing one label relative to viewport area.",
+    "tracks": [
+      "web",
+      "native"
+    ]
+  },
+  {
+    "ref": "Graphics & interaction.overdraw",
+    "capture": "Graphics or frame trace",
+    "label": "Overdraw",
+    "unit": "ratio",
+    "definition": "Count shaded fragments per final pixel for an equivalent scene and sample count.",
+    "tracks": [
+      "web",
+      "native"
+    ]
+  },
+  {
+    "ref": "Graphics & interaction.style_recalculation",
+    "capture": "Graphics or frame trace",
+    "label": "Style recalculation",
+    "unit": "ms/update",
+    "definition": "Time spent recomputing style after a defined state change, where exposed.",
+    "tracks": [
+      "web",
+      "native"
+    ]
+  },
+  {
+    "ref": "Graphics & interaction.layout_duration",
+    "capture": "Graphics or frame trace",
+    "label": "Layout duration",
+    "unit": "ms/update",
+    "definition": "Time computing geometry after changing the width of an equivalent container.",
+    "tracks": [
+      "web",
+      "native"
+    ]
+  },
+  {
+    "ref": "Graphics & interaction.compositing_duration",
+    "capture": "Graphics or frame trace",
+    "label": "Compositing duration",
+    "unit": "ms/frame",
+    "definition": "Time composing ready layers into a frame. Use comparable tracing boundaries.",
+    "tracks": [
+      "web",
+      "native"
+    ]
+  },
+  {
+    "ref": "Graphics & interaction.input_to_photon_p95",
+    "capture": "Optical test rig",
+    "label": "Input to photon, p95",
+    "unit": "ms",
+    "definition": "Use synchronized physical input and optical display capture on identical panels. Keep separate from software input to paint.",
+    "tracks": [
+      "web",
+      "native"
+    ]
+  },
+  {
+    "ref": "Graphics & interaction.frame_pacing_variability",
+    "capture": "Graphics or frame trace",
+    "label": "Frame pacing variability",
+    "unit": "ms",
+    "definition": "Standard deviation of presentation intervals for fixed motion at a locked refresh rate.",
+    "tracks": [
+      "web",
+      "native"
+    ]
+  },
+  {
+    "ref": "Graphics & interaction.longest_visible_stall",
+    "capture": "Graphics or frame trace",
+    "label": "Longest visible stall",
+    "unit": "ms",
+    "definition": "Largest gap between presented frames during continuous requested motion.",
+    "tracks": [
+      "web",
+      "native"
+    ]
+  },
+  {
+    "ref": "Graphics & interaction.frame_deadline_misses_at_120_hz",
+    "capture": "120 Hz display",
+    "label": "Frame deadline misses at 120 Hz",
+    "unit": "%",
+    "definition": "Share of intended frame slots missed using an actual 120 Hz output with the same workload.",
+    "tracks": [
+      "web",
+      "native"
+    ]
+  },
+  {
+    "ref": "Graphics & interaction.time_to_first_correct_frame",
+    "capture": "Graphics or frame trace",
+    "label": "Time to first correct frame",
+    "unit": "ms",
+    "definition": "Launch to the first displayed frame passing a fixed visual check, excluding placeholder content.",
+    "tracks": [
+      "web",
+      "native"
+    ]
+  },
+  {
+    "ref": "Graphics & interaction.multi_window_memory_slope",
+    "capture": "Graphics or frame trace",
+    "label": "Multi-window memory slope",
+    "unit": "MiB/window",
+    "definition": "Measure change in steady resident memory per additional equivalent window or browser tab.",
+    "tracks": [
+      "web",
+      "native"
+    ]
+  },
+  {
+    "ref": "Disk & network.physical_device_reads",
+    "capture": "OS or allocator trace",
+    "label": "Physical device reads",
+    "unit": "MiB/op",
+    "definition": "Measure storage-device reads on an isolated machine per operation. Compare separately from logical file reads.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Disk & network.physical_device_writes",
+    "capture": "OS or allocator trace",
+    "label": "Physical device writes",
+    "unit": "MiB/op",
+    "definition": "Measure storage-device writes through a fixed flush interval. Record background noise.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Disk & network.temporary_workspace_peak",
+    "capture": "Controlled I/O trace",
+    "label": "Temporary workspace peak",
+    "unit": "MiB",
+    "definition": "Peak temporary disk use during a build or job, excluding final outputs.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Disk & network.filesystem_calls",
+    "capture": "OS or allocator trace",
+    "label": "Filesystem calls",
+    "unit": "calls/op",
+    "definition": "Count open, metadata, read and write calls by type per verified operation.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Disk & network.i_o_wait_p95",
+    "capture": "OS or allocator trace",
+    "label": "I/O wait, p95",
+    "unit": "ms",
+    "definition": "Elapsed time from storage request submission to completion in a controlled device trace.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Disk & network.write_amplification",
+    "capture": "OS or allocator trace",
+    "label": "Write amplification",
+    "unit": "ratio",
+    "definition": "Physical bytes written divided by the verified logical output bytes for a durable write workload.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Disk & network.reused_connection_latency",
+    "capture": "Controlled I/O trace",
+    "label": "Reused connection latency",
+    "unit": "ms",
+    "definition": "Time the same request on an established connection under a fixed network profile.",
+    "tracks": [
+      "web",
+      "server",
+      "runtime"
+    ]
+  },
+  {
+    "ref": "Disk & network.connection_establishment",
+    "capture": "Controlled I/O trace",
+    "label": "Connection establishment",
+    "unit": "ms",
+    "definition": "Measure DNS, TCP and TLS stages separately on a controlled network where applicable.",
+    "tracks": [
+      "web",
+      "server",
+      "runtime"
+    ]
+  },
+  {
+    "ref": "Disk & network.protocol_overhead",
+    "capture": "Controlled I/O trace",
+    "label": "Protocol overhead",
+    "unit": "KiB/request",
+    "definition": "Wire bytes above transmitted body bytes, split by protocol and direction.",
+    "tracks": [
+      "web",
+      "server",
+      "runtime"
+    ]
+  },
+  {
+    "ref": "Disk & network.streaming_chunk_gap_p99",
+    "capture": "Controlled I/O trace",
+    "label": "Streaming chunk gap, p99",
+    "unit": "ms",
+    "definition": "Measure the tail interval between received chunks at a fixed consumer rate.",
+    "tracks": [
+      "web",
+      "server",
+      "runtime"
+    ]
+  },
+  {
+    "ref": "Disk & network.backlog_drain_time",
+    "capture": "Controlled I/O trace",
+    "label": "Backlog drain time",
+    "unit": "ms",
+    "definition": "Time to return to normal queue depth after a matched burst of requests.",
+    "tracks": [
+      "web",
+      "server",
+      "runtime"
+    ]
+  },
+  {
+    "ref": "Disk & network.retransmission_rate",
+    "capture": "Controlled I/O trace",
+    "label": "Retransmission rate",
+    "unit": "%",
+    "definition": "Share of transmitted data segments retransmitted under an identical loss profile.",
+    "tracks": [
+      "web",
+      "server",
+      "runtime"
+    ]
+  },
+  {
+    "ref": "Latency & scaling.cold_tail_latency_p95",
+    "capture": "Workload specific",
+    "label": "Cold tail latency, p95",
+    "unit": "ms",
+    "definition": "95th percentile of repeated fresh-process starts, with filesystem cache policy fixed.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Latency & scaling.cold_to_warm_penalty",
+    "capture": "Workload specific",
+    "label": "Cold to warm penalty",
+    "unit": "ratio",
+    "definition": "Median fresh-start time divided by median warm time for the same verified operation.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Latency & scaling.burst_slowdown",
+    "capture": "Workload specific",
+    "label": "Burst slowdown",
+    "unit": "ratio",
+    "definition": "Burst-window p95 divided by baseline p95 for matched operations.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Latency & scaling.tail_amplification",
+    "capture": "Workload specific",
+    "label": "Tail amplification",
+    "unit": "ratio",
+    "definition": "p99 latency divided by median latency at the same load. Show both raw values.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Latency & scaling.sustained_throughput_loss",
+    "capture": "Workload specific",
+    "label": "Sustained throughput loss",
+    "unit": "%",
+    "definition": "Compare final and initial steady windows at fixed offered load and ambient conditions.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Latency & scaling.repeatability",
+    "capture": "Workload specific",
+    "label": "Repeatability",
+    "unit": "%",
+    "definition": "Report median absolute deviation divided by median across matched rounds for positive readings.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Latency & scaling.queue_wait_p95",
+    "capture": "Workload specific",
+    "label": "Queue wait, p95",
+    "unit": "ms",
+    "definition": "Time from accepting a job until worker execution begins.",
+    "tracks": [
+      "tooling",
+      "server",
+      "engine",
+      "runtime"
+    ]
+  },
+  {
+    "ref": "Latency & scaling.worker_memory_increment",
+    "capture": "Workload specific",
+    "label": "Worker memory increment",
+    "unit": "MiB/worker",
+    "definition": "Change in resident memory per additional worker after warming all workers.",
+    "tracks": [
+      "tooling",
+      "server",
+      "engine",
+      "runtime"
+    ]
+  },
+  {
+    "ref": "Latency & scaling.maximum_throughput_within_deadline",
+    "capture": "Workload specific",
+    "label": "Maximum throughput within deadline",
+    "unit": "ops/s",
+    "definition": "Highest sustained verified throughput meeting a common predeclared p99 deadline and error budget.",
+    "tracks": [
+      "tooling",
+      "server",
+      "engine",
+      "runtime"
+    ]
+  },
+  {
+    "ref": "Latency & scaling.shutdown_to_release",
+    "capture": "Workload specific",
+    "label": "Shutdown to release",
+    "unit": "ms",
+    "definition": "Time after shutdown request until workers exit and test resources are released.",
+    "tracks": [
+      "tooling",
+      "server",
+      "engine",
+      "runtime"
+    ]
+  },
+  {
+    "ref": "Latency & scaling.build_cache_hit_ratio",
+    "capture": "Workload specific",
+    "label": "Build cache hit ratio",
+    "unit": "%",
+    "definition": "Share of eligible modules restored from cache after a specified edit.",
+    "tracks": [
+      "tooling"
+    ]
+  },
+  {
+    "ref": "Latency & scaling.build_read_amplification",
+    "capture": "Workload specific",
+    "label": "Build read amplification",
+    "unit": "ratio",
+    "definition": "Bytes read during incremental rebuild divided by source bytes changed.",
+    "tracks": [
+      "tooling"
+    ]
+  },
+  {
+    "ref": "Latency & scaling.inter_process_transfer_rate",
+    "capture": "Workload specific",
+    "label": "Inter-process transfer rate",
+    "unit": "MiB/s",
+    "definition": "Verified payload throughput across a fixed process boundary using equal payload sizes and copy policy.",
+    "tracks": [
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Latency & scaling.compilation_memory_peak",
+    "capture": "Runtime trace",
+    "label": "Compilation memory peak",
+    "unit": "MiB",
+    "definition": "Maximum resident memory during parsing and compilation, before execution if separable.",
+    "tracks": [
+      "engine",
+      "runtime"
+    ]
+  },
+  {
+    "ref": "Latency & scaling.cold_code_cache_gain",
+    "capture": "Workload specific",
+    "label": "Cold code cache gain",
+    "unit": "%",
+    "definition": "Percent reduction in launch time from reusing a valid compiled cache under matched conditions.",
+    "tracks": [
+      "engine",
+      "runtime"
+    ]
+  },
+  {
+    "ref": "Latency & scaling.event_loop_lag_under_cpu_load",
+    "capture": "Workload specific",
+    "label": "Event loop lag under CPU load",
+    "unit": "ms",
+    "definition": "p99 timer delay during a calibrated task queue with the same nominal schedule.",
+    "tracks": [
+      "engine",
+      "runtime"
+    ]
+  },
+  {
+    "ref": "Energy & thermals.idle_power_above_baseline",
+    "capture": "Sensors or power meter",
+    "label": "Idle power above baseline",
+    "unit": "W",
+    "definition": "Mean system power with the idle app open minus matched system idle power.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Energy & thermals.peak_active_power",
+    "capture": "Sensors or power meter",
+    "label": "Peak active power",
+    "unit": "W",
+    "definition": "Highest one-second average power for the same device boundary.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Energy & thermals.launch_energy",
+    "capture": "Sensors or power meter",
+    "label": "Launch energy",
+    "unit": "J/start",
+    "definition": "Integrate measured power above baseline from launch to verified readiness.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Energy & thermals.frame_energy",
+    "capture": "Sensors or power meter",
+    "label": "Frame energy",
+    "unit": "mJ/frame",
+    "definition": "Integrate power above baseline per correct presented frame at fixed display brightness and refresh rate.",
+    "tracks": [
+      "web",
+      "native"
+    ]
+  },
+  {
+    "ref": "Energy & thermals.time_to_throttling",
+    "capture": "Sensors or power meter",
+    "label": "Time to throttling",
+    "unit": "s",
+    "definition": "Elapsed time at sustained load until a verified thermal limit event. Record no event if absent.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Energy & thermals.frequency_retention",
+    "capture": "Sensors or power meter",
+    "label": "Frequency retention",
+    "unit": "%",
+    "definition": "Ratio of final to initial active clock frequency on the same core type under sustained work.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Energy & thermals.temperature_rise",
+    "capture": "Sensors or power meter",
+    "label": "Temperature rise",
+    "unit": "°C",
+    "definition": "Steady sensor reading minus pre-run baseline on identical hardware at controlled ambient temperature.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Energy & thermals.thermal_recovery",
+    "capture": "Sensors or power meter",
+    "label": "Thermal recovery",
+    "unit": "s",
+    "definition": "Time after a fixed workload to return within 2 °C of initial sensor temperature.",
+    "tracks": [
+      "web",
+      "tooling",
+      "server",
+      "engine",
+      "runtime",
+      "native"
+    ]
+  },
+  {
+    "ref": "Distribution.binary",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Distribution.download",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Distribution.cold_install",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Distribution.warm_install",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Resources.startup_cpu",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Resources.idle_cpu",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Resources.retained_growth",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Resources.gpu_peak",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Resources.gpu_busy",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Resources.energy",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Resources.disk_reads",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Resources.disk_writes",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Resources.network",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Resources.processes",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Resources.threads",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Resources.handles",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Resources.cpu_scale",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Outcomes.recovery",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Outcomes.soak",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Outcomes.cold_p50",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Outcomes.warm_p50",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Outcomes.warm_p95",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Outcomes.warm_p99",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Outcomes.worst",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Outcomes.throughput",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Outcomes.jitter",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Page delivery.html",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Page delivery.css",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Page delivery.js_raw",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Page delivery.js_brotli",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Page delivery.unused_js",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Page delivery.images",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Page delivery.requests",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Page delivery.dom_nodes",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Page delivery.ttfb",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Page delivery.fcp",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Page delivery.lcp_p75",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Page delivery.interaction_p75",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Page delivery.blocking",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Page delivery.hydration",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Page delivery.navigation",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Page delivery.repeat_visit",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Interface.frame_p95",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Interface.dropped",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Interface.first_paint",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Toolchain.dev_ready",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Toolchain.first_edit",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Toolchain.hmr_p50",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Toolchain.hmr_p99",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Toolchain.warm_build",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Toolchain.incremental",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Toolchain.full_invalidation",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Toolchain.build_rate",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Toolchain.cache_size",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Toolchain.tree_shaking",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Toolchain.chunks",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Toolchain.watch_idle_cpu",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Toolchain.scale_10x",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Service.rps_max",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Service.offered",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Service.latency_p50",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Service.latency_p99",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Service.first_byte",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Service.cold_request",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Service.concurrency",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Service.backpressure",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Service.abort_cleanup",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Service.wire_bytes",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Service.cache_hit",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Service.scale_out",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "JavaScript.parse",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "JavaScript.compile",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "JavaScript.warmup",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "JavaScript.deopts",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "JavaScript.gc_pause",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "JavaScript.gc_total",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "JavaScript.heap_peak",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "JavaScript.regexp",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "JavaScript.arrays",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "JavaScript.objects",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "JavaScript.numeric",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "JavaScript.strings",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "JavaScript.json",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "JavaScript.async",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "JavaScript.wasm",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Runtime.module_load",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Runtime.event_loop_p99",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Runtime.file_io",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Runtime.http",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Runtime.worker_start",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Desktop.package",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Desktop.install_time",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Desktop.warm_launch",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Desktop.ipc",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Desktop.resize",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Desktop.frame_cpu",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Desktop.upload",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Desktop.present",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Desktop.miss_burst",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Desktop.post_idle",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Desktop.windows",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Desktop.resume",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Rendering.paint_time",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Rendering.long_tasks",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Rendering.animation_p99",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Server rendering.ssr_cpu",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Server rendering.stream_gap",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Server rendering.response_size",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Server rendering.revalidation_time",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Server rendering.concurrent_users",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Server rendering.serverless_start",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Component updates.create_rows",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Component updates.replace_rows",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Component updates.partial_update",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Component updates.select_row",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Component updates.swap_rows",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Component updates.remove_row",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Component updates.create_large",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Component updates.append_rows",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Component updates.clear_rows",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Component updates.retained_nodes",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Component updates.rerenders",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Component updates.subscriptions",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Component updates.heap_after_clear",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Component updates.update_latency_p99",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Engine workloads.typed_arrays",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Engine workloads.bigint",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Engine workloads.maps_sets",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Engine workloads.promise_latency",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Engine workloads.exceptions",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Engine workloads.module_graph",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Engine workloads.bytecode",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Engine workloads.embedding",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Packaging and deployment.artifact_count",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Packaging and deployment.compressed_output",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Packaging and deployment.container_size",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Packaging and deployment.build_cpu",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Packaging and deployment.rebuild_scope",
+    "capture": "Workload specific"
+  },
+  {
+    "ref": "Packaging and deployment.dependency_resolution",
+    "capture": "Workload specific"
+  }
+]

@@ -1,97 +1,165 @@
-"""Build the public snapshot. No network, benchmark execution or report discovery."""
-import argparse
-import json
-import math
-import re
-from pathlib import Path
+"""Build the static directory from explicit, reviewed inputs. No collection imports."""
 
-ROOT = Path(__file__).resolve().parents[1]
+import argparse
+from datetime import date
+import json
+from pathlib import Path
+import re
+import sys
+from urllib.parse import urlsplit
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from tools.diagnostics import RECIPES_BY_REF
+from tools.protocol import (
+    ROOT,
+    REG,
+    PROFILES,
+    HARDWARE,
+    compare_scores,
+    label,
+    number,
+    read,
+    require,
+    sha,
+    summarize,
+    validate_diagnostics,
+    validate_registry,
+)
 
 
 def load(filename):
-    return json.loads((ROOT / filename).read_text(encoding="utf-8"))
+    return read(ROOT / filename)
 
 
-def check(ok, reason):
-    if not ok:
-        raise ValueError(reason)
+def link(value, *, repository=False):
+    require(label(value) and not re.search(r'[\s\\<>"\x00-\x1f]', value), "invalid public URL")
+    url = urlsplit(value)
+    require(
+        url.scheme == "https" and url.hostname and not (url.username or url.password),
+        "public evidence must use HTTPS",
+    )
+    if repository:
+        require(
+            url.netloc == "github.com"
+            and re.fullmatch(r"/lksslbh/index/[\w./-]+", url.path)
+            and ".." not in url.path
+            and not (url.query or url.fragment),
+            "invalid study evidence URL",
+        )
 
 
-# Publication requires complete maintenance evidence and matched memory readings.
-TASKS = ("extend", "repair", "upgrade", "refactor")
-GATES = {"acceptance", "regressions", "detects_fault", "rebuild"}
+def public_context(context, by_id, definitions):
+    """Editorial observations are deliberately outside the scoring pipeline."""
+    require(isinstance(context, dict) and set(context) <= set(by_id), "unknown context project")
+    units = {k: pair[0] for group in definitions.values() for k, pair in group.items()}
+    for key, values in context.items():
+        require(isinstance(values, dict) and set(values) <= set(units), f"{key}: invalid profile field")
+        for name, field in values.items():
+            require(
+                isinstance(field, dict) and set(field) == {"value", "as_of", "source", "scope"},
+                f"document evidence and scope for {name}",
+            )
+            require(
+                number(field["value"]) and label(field["scope"]) and len(field["scope"]) <= 320,
+                f"invalid {name}",
+            )
+            if units[name] == "%":
+                require(field["value"] <= 100, "invalid context percentage")
+            if units[name] in ("lines", "files", "count"):
+                require(type(field["value"]) is int, "integer required")
+            require(date.fromisoformat(field["as_of"]).isoformat() == field["as_of"], "invalid date")
+            link(field["source"])
+    return context
 
 
-def check_inputs(entry):
-    records = entry.get("maintenance")
-    expected = {f"{task}-{i}" for task in TASKS for i in range(1, 7)}
-    check(isinstance(records, dict) and set(records) == expected, "incomplete maintenance suite")
-    for row in records.values():
-        check(isinstance(row, dict) and set(row) == GATES | {"evidence"} and
-              all(type(row[k]) is bool for k in GATES), "invalid maintenance gates")
-        check(isinstance(row["evidence"], str) and
-              re.fullmatch(r"[a-zA-Z0-9_-]{1,100}", row["evidence"]), "invalid evidence anchor")
-    check(len({r["evidence"] for r in records.values()}) == len(records), "duplicate evidence anchor")
-    passed = sum(all(row[g] for g in GATES) for row in records.values())
-    check(abs(entry["axes"]["quality"] - 100 * passed / len(records)) < .0051, "invalid quality score")
-    check(0 < entry["metrics"]["median_rss_mib"] <= entry["metrics"]["peak_rss_mib"],
-          "inconsistent memory summary")
+def public_cohort(cohort, by_id):
+    """Never trust stored scores, and never ship private observation records."""
+    require(
+        isinstance(cohort, dict)
+        and set(cohort)
+        == {
+            "track",
+            "environment",
+            "plan",
+            "evidence",
+            "version",
+            "entries",
+            "reviewer",
+            "study_size",
+            "seed",
+        },
+        "only reviewed public summaries may be published",
+    )
+    track = cohort["track"]
+    require(track in PROFILES and cohort["version"] == REG["version"], "unknown track or stale protocol")
+    require(label(cohort["environment"]) and label(cohort["reviewer"]), "name environment and reviewer")
+    require(sha(cohort["plan"]), "invalid plan digest")
+    link(cohort["evidence"], repository=True)
+    p, entries = PROFILES[track], cohort["entries"]
+    require(isinstance(entries, dict) and len(entries) >= 2, "need paired results")
+    n = cohort["study_size"]
+    require(type(n) is int and n >= 6 and n % len(entries) == 0, "unbalanced study")
+    require(type(cohort["seed"]) is int, "missing registered seed")
+    public, totals = {}, {}
+    for key, entry in entries.items():
+        require(key in by_id and track in by_id[key]["tabs"], "invalid project")
+        require(
+            set(entry) == {"version", "blocks", "diagnostics"} and label(entry["version"]),
+            f"{key}: invalid entry",
+        )
+        require(len(entry["blocks"]) == n, "unbalanced or partial publication")
+        summary, scores = summarize(p, entry["blocks"])
+        if not summary["failed"]:
+            totals[key] = scores
+        validate_diagnostics(track, entry["diagnostics"], aggregate=True)
+        public[key] = dict(summary, version=entry["version"], diagnostics=entry["diagnostics"])
+    return dict(cohort, entries=public, pairs=compare_scores(totals, cohort["seed"]))
 
 
 def snapshot():
+    validate_registry()
     roster = load("data/roster.json")
-    rules = load("tools/references/profiles.json")
-    catalog = load("tools/references/catalog.json")
-    profiles = rules["profiles"]
-    by_id = {}
-    icons = []
-    colors = {}
+    by_id, icons, colors = {}, set(), {}
     for entry in roster["tools"]:
         key = entry["id"]
-        check(key not in by_id and re.fullmatch("[a-z0-9-]+", key), key)
-        check(re.fullmatch(r"[\w.-]+/[\w.-]+", entry["repo"]), "invalid project path")
-        check(entry["tabs"] and set(entry["tabs"]) <= set(profiles), key)
-        check(type(entry["stars"]) is int and entry["stars"] >= 0, "invalid stars")
-        check(re.fullmatch("[a-z0-9]+", entry["icon"]), key)
-        if (ROOT / "docs/assets" / (entry["icon"] + ".svg")).is_file():
-            icons.append(entry["icon"])
-            svg = (ROOT / "docs/assets" / (entry["icon"] + ".svg")).read_text(encoding="utf-8")
-            fills = re.findall(r'fill="(#[0-9a-fA-F]{6})"', svg)
+        require(key not in by_id and re.fullmatch("[a-z0-9-]+", key), key)
+        require(
+            set(entry)
+            == {"id", "repo", "tabs", "stars", "name", "language", "stack", "created", "license", "icon"},
+            "unknown project property",
+        )
+        require(re.fullmatch(r"[\w.-]+/[\w.-]+", entry["repo"]), "invalid project path")
+        require(entry["tabs"] and set(entry["tabs"]) <= set(PROFILES), key)
+        require(type(entry["stars"]) is int and entry["stars"] >= 0, "invalid stars")
+        require(re.fullmatch("[a-z0-9]+", entry["icon"]), key)
+        path = ROOT / "docs/assets" / (entry["icon"] + ".svg")
+        if path.is_file():
+            icons.add(entry["icon"])
+            fills = re.findall(r'fill="(#[0-9a-fA-F]{6})"', path.read_text(encoding="utf-8"))
             if fills:
                 colors[entry["icon"]] = max(fills, key=fills.count).lower()
         by_id[key] = entry
-    check(all(any(k in e["tabs"] for e in by_id.values()) for k in profiles), "empty sheet")
-    results = load("data/results.json")
-    seen = set()
-    for cohort in results:
-        check(set(cohort) == {"track", "environment", "plan", "evidence", "version", "entries"},
-              "only reviewed public summaries may be published")
-        track = cohort["track"]
-        check(track in profiles and track not in seen, "one selected cohort per sheet")
-        seen.add(track)
-        check(cohort["version"] == rules["version"] and cohort["environment"].strip(), track)
-        check(re.fullmatch("[a-f0-9]{64}", cohort["plan"]), "invalid plan digest")
-        check(re.fullmatch(r"https://github\.com/lksslbh/index/[\w./-]+", cohort["evidence"]), "invalid evidence")
-        check(len(cohort["entries"]) >= 2, "need paired results")
-        weights = profiles[track]["weights"]
-        metrics = {m["name"] for group in profiles[track]["metrics"].values() for m in group}
-        for key, entry in cohort["entries"].items():
-            check(key in by_id and track in by_id[key]["tabs"], key)
-            check(set(entry) == {"maintenance", "version", "metrics", "axes", "failed", "index"}, "unexpected fields")
-            check(entry["version"].strip() and set(entry["metrics"]) == metrics, key)
-            check(set(entry["axes"]) == set(weights), key)
-            for x in [*entry["axes"].values(), *entry["metrics"].values()]:
-                check(type(x) in (int, float) and math.isfinite(x) and x >= 0, "invalid value")
-            check_inputs(entry)
-            check(max(entry["axes"].values()) <= 100, "out of range")
-            check(type(entry["failed"]) is list and set(entry["failed"]) <= set(profiles[track]["required"]), key)
-            if entry["failed"]:
-                check(entry["index"] is None, "failed gate cannot earn points")
-            else:
-                score = sum(entry["axes"][k]*w for k, w in weights.items())/100
-                check(type(entry["index"]) in (float, int) and 0 <= entry["index"] <= 100 and
-                      abs(entry["index"]-score) < .0051, "inconsistent index")
-    return dict(**roster, **rules, catalog=catalog, results=results, icons=sorted(set(icons)), colors=colors)
+    require(all(any(k in e["tabs"] for e in by_id.values()) for k in PROFILES), "empty sheet")
+    source = load("data/results.json")
+    require(isinstance(source, list), "expected a list of cohorts")
+    results = [public_cohort(cohort, by_id) for cohort in source]
+    require(len({c["track"] for c in results}) == len(results), "publish one matched study per sheet")
+    definitions = load("tools/references/context.json")
+    values = load("data/context.json") if (ROOT / "data/context.json").is_file() else {}
+    context = public_context(values, by_id, definitions)
+    return dict(
+        **roster,
+        **REG,
+        hardware=HARDWARE,
+        recipes=RECIPES_BY_REF,
+        contextFields=definitions,
+        context=context,
+        results=results,
+        icons=sorted(icons),
+        colors=colors,
+    )
 
 
 if __name__ == "__main__":
@@ -99,11 +167,14 @@ if __name__ == "__main__":
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     data = snapshot()
-    contents = "window.KRATE_INDEX = " + json.dumps(data, ensure_ascii=True, allow_nan=False,
-                                                  separators=(",", ":")).replace("<", "\\u003c") + ";\n"
+    contents = (
+        "window.KRATE_INDEX = "
+        + json.dumps(data, ensure_ascii=True, allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
+        + ";\n"
+    )
     dest = ROOT / "docs/snapshot.js"
     if args.check:
-        check(dest.read_text(encoding="utf-8") == contents, "rebuild docs/snapshot.js")
+        require(dest.read_text(encoding="utf-8") == contents, "rebuild docs/snapshot.js")
     else:
         dest.write_text(contents, encoding="utf-8", newline="\n")
-    print(f'{len(data["tools"])} candidates, {len(data["profiles"])} sheets, {len(data["results"])} cohorts')
+    print(f"{len(data['tools'])} candidates, {len(data['profiles'])} sheets, {len(data['results'])} cohorts")

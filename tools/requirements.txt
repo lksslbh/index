@@ -1,0 +1,3 @@
+# Needed only for driver studies. Offline inspection and scoring use the standard library.
+psutil==7.2.2
+playwright==1.66.1
