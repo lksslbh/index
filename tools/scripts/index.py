@@ -214,9 +214,10 @@ def points(metric, x):
 
 
 def axes(p, row):
-    scores = {k if k in ("quality", "reliability") else "experience":
-              100 * mean(row["checks"][test] for test in group)
-              for k, group in p["checks"].items()}
+    # Give each capability group equal influence regardless of its number of checks.
+    groups = [mean(row["checks"][test] for test in group)
+              for group in p["checks"].values()]
+    scores = {"capability": 100 * mean(groups)}
     for k, group in p["metrics"].items():
         scores[k] = mean(points(m, row["metrics"][m["name"]]) for m in group)
     return scores
