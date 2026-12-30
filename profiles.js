@@ -37,10 +37,11 @@ function scoreStrip(e,group){
 }
 function profileStats(e){
   const stats=projectStats.projects[e.id];
-  return stats?.repo===e.repo?stats:null;
+  if(stats?.repo!==e.repo)return null;
+  const {start,end,previousStart,previousEnd,captured}=projectStats;
+  return {...stats,start,end,previousStart,previousEnd,captured};
 }
-function statsHeader(e){
-  const stats=profileStats(e);
+function statsHeader(stats){
   if(!stats)return '';
   const compact=new Intl.NumberFormat('en-US',{notation:'compact',maximumSignificantDigits:3});
   const fact=(label,symbol,value,scope)=>{
@@ -49,11 +50,11 @@ function statsHeader(e){
     return '<a class="profile-stat" href="#popularity" title="'+esc(full)+'" aria-label="'+esc(full)+'. See sources">'+
       '<small>'+esc(label)+'</small><strong>'+icon(symbol)+(value>=1000?'≈ ':'')+rounded+'</strong></a>';
   };
-  return fact('GitHub stars','star',stats.stars,stats.repo+' · '+projectStats.captured)+
-    fact('npm downloads · 30d','download',stats.downloads,stats.package+' · '+projectStats.start+' – '+projectStats.end);
+  return fact('GitHub stars','star',stats.stars,stats.repo+' · '+stats.captured)+
+    fact('npm downloads · 30d','download',stats.downloads,stats.package+' · '+stats.start+' – '+stats.end);
 }
 function popularityInfo(e,stats){
-  const {start,end,previousStart,previousEnd,captured}=projectStats;
+  const {start,end,previousStart,previousEnd,captured}=stats;
   const day=(iso,year=true)=>new Date(iso+'T00:00:00Z').toLocaleDateString('en-GB',{
     day:'numeric',month:'short',year:year?'numeric':undefined,timeZone:'UTC'
   });
@@ -67,12 +68,12 @@ function popularityInfo(e,stats){
     esc(npm(previousStart,previousEnd))+'">'+stats.previous.toLocaleString('en-US')+' in the prior 30 days</a>. ';
   const scope=e.id==='vite-react'?'Vite includes projects using other UI libraries. ':e.id==='react-router'?
     'The package also serves apps using only the router. ':'';
-  return '<p><b>Reported</b> · '+esc(stats.repo)+' on '+day(captured)+'</p><dl>'+
+  return '<div id="popularity-info"><p><b>Reported</b> · '+esc(stats.repo)+' on '+day(captured)+'</p><dl>'+
     row('GitHub stars',stats.stars,github+'/stargazers','GitHub')+
     row('Forks',stats.forks,github+'/forks','GitHub')+
     row('npm downloads',stats.downloads,npm(start,end),stats.package+' · '+day(start,false)+' – '+day(end))+
-    row('Stable releases',stats.releases,'https://registry.npmjs.org/'+pkg,'npm · year to '+day(end))+
-    '</dl><p>'+trend+scope+'Repeat downloads count, so we can’t infer unique users. Releases count published x.y.z versions of '+esc(stats.package)+'.</p>';
+    row('Stable releases',stats.releases,'https://registry.npmjs.org/'+pkg,'npm · year to '+day(projectStats.end))+
+    '</dl>'+dailyChart(stats)+'<p>'+trend+scope+'Repeat downloads count, so we can’t infer unique users. Releases count published x.y.z versions of '+esc(stats.package)+'.</p></div>';
 }
 function transferEstimate(e){
   const metrics=entry(e)?.metrics;
@@ -170,14 +171,95 @@ function projectIntro(e){
   return paragraph?'<p class="project-background">'+paragraph+'</p>':'';
 }
 
+function repositoryFacts(e,stats){
+  const repo=stats?{...e,language:stats.language,license:stats.license,created:stats.created}:e;
+  const facts=[['Stack',esc(e.stack)],['Repo language',display(repo,'language')],['License',display(repo,'license')],['Created',esc(repo.created)]];
+  return statsHeader(stats)+facts.map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('');
+}
+function trackerBar(stats){
+  if(!stats)return '';
+  return '<div class="tracker"><div class="tracker-line">'+
+    '<span id="release-info"></span><span id="push-info"></span>'+
+    '<button type="button" id="source-status" aria-expanded="false" aria-controls="source-times">'+
+    '<span role="status">Checking sources…</span></button>'+
+    '<button type="button" class="text" id="tracker-refresh">Refresh</button></div>'+
+    '<div id="source-times" hidden><ul></ul><span>While this page is visible, GitHub is checked every 15 minutes and npm hourly. Download counts cover the last 30 reported UTC days. The annual release count is a fixed snapshot.</span></div></div>';
+}
+function dailyChart(stats){
+  const max=Math.max(1,...stats.daily);
+  return '<div class="daily-chart"><div><span>Daily downloads</span><output for="daily-day"></output></div>'+
+    '<div class="daily-bars">'+stats.daily.map(n=>'<i aria-hidden="true" style="height:'+(100*n/max)+'%"></i>').join('')+
+    '<input type="range" min="0" max="29" value="29" id="daily-day" aria-label="Daily npm downloads"></div></div>';
+}
+function enableDailyChart(stats,index=29){
+  const slider=$('daily-day'),bars=slider.parentNode.children,output=slider.parentNode.previousElementSibling.querySelector('output');
+  function select(i){
+    slider.value=i;
+    const day=new Date(Date.parse(stats.start)+i*86400000).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+    const label=day+' · '+stats.daily[i].toLocaleString('en-US');
+    output.textContent=label;
+    slider.setAttribute('aria-valuetext',label+' downloads');
+    for(let j=0;j<30;j++)bars[j].classList.toggle('selected',i===j);
+  }
+  slider.oninput=()=>select(slider.valueAsNumber);
+  slider.onpointermove=event=>{
+    if(event.pointerType==='mouse'&&!event.buttons)select(Math.max(0,Math.min(29,Math.floor(event.offsetX*30/slider.clientWidth))));
+  };
+  select(index);
+}
+function trackProfile(e){
+  const base=profileStats(e);
+  if(!base)return;
+  const status=$('source-status'),times=$('source-times'),button=$('tracker-refresh');
+  status.onclick=()=>{
+    times.hidden=!times.hidden;
+    status.setAttribute('aria-expanded',String(!times.hidden));
+  };
+  const stamp=at=>new Date(at).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'});
+  const latest=$('release-info'),push=$('push-info');
+  let last,cooldown=false,busy=true;
+  const refresh=projectTracker.watch(base,(stats,feeds)=>{
+    busy=feeds.some(feed=>feed.busy);
+    const failures=feeds.filter(feed=>feed.error);
+    const saved=feeds.some(feed=>!feed.at);
+    button.disabled=busy||cooldown;
+    const state=busy?'Checking…':failures.length||saved?
+      (failures.length===3?'Saved data':'Some saved data'):'Checked '+new Date(Math.max(...feeds.map(f=>f.at))).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+    status.dataset.state=busy?'checking':failures.length||saved?'saved':'current';
+    status.firstChild.textContent=state;
+    times.querySelector('ul').innerHTML=feeds.map(f=>'<li><b>'+esc(f.label)+'</b> · '+
+      (f.busy?'Checking… · ':f.error?esc(f.error)+' · ':'')+(f.at?'Checked '+stamp(f.at):'Snapshot '+projectStats.captured)+'</li>').join('');
+    const signature=JSON.stringify(stats);
+    if(signature===last)return;
+    last=signature;
+    const facts=document.querySelector('.repo-facts'),info=$('popularity-info');
+    const active=document.activeElement,focusIndex=Array.from(facts.querySelectorAll('a')).indexOf(active);
+    const selected=$('daily-day').valueAsNumber;
+    const infoIndex=Array.from(info.querySelectorAll('a,input')).indexOf(active);
+    facts.innerHTML=repositoryFacts(e,stats);
+    info.innerHTML=popularityInfo(e,stats);
+    enableDailyChart(stats,selected);
+    if(focusIndex>=0)facts.querySelectorAll('a')[focusIndex]?.focus({preventScroll:true});
+    if(infoIndex>=0)info.querySelectorAll('a,input')[infoIndex]?.focus({preventScroll:true});
+    latest.innerHTML='Latest on npm <a class="text" href="https://www.npmjs.com/package/'+esc(stats.package)+'">'+
+      esc(stats.package)+' '+esc(stats.version)+' '+icon('external')+'</a>';
+    push.textContent=stats.archived?'Repository archived':stats.pushed?'Last push '+new Date(stats.pushed).toLocaleDateString('en-GB',{dateStyle:'medium',timeZone:'UTC'}):'';
+  });
+  button.onclick=()=>{
+    cooldown=true;
+    button.disabled=true;
+    refresh();
+    setTimeout(()=>{cooldown=false;button.disabled=busy},10000);
+  };
+}
 function projectSummary(e){
-  const facts=[['Stack',esc(e.stack)],['Repo language',display(e,'language')],['License',display(e,'license')],['Created',esc(e.created)]];
+  const stats=profileStats(e);
   const back=params.get('from')==='all'?'all':sheet;
   return '<div class="profile-nav"><a href="'+directoryURL(back)+'">'+icon('arrow')+' '+titles[back]+'</a>'+
     '<select id="jump" aria-label="Choose a different tool">'+members(sheet).sort((a,b)=>a.name.localeCompare(b.name)).map(t=>
       '<option value="'+profileURL(t)+'" '+(e===t?'selected':'')+'>'+esc(t.name)+'</option>').join('')+'</select></div>'+
     '<div class="identity"><div class="project-name">'+logo(e)+'<div><h1>'+esc(e.name)+'</h1>'+repoLink(e)+'</div></div>'+
-    '<div class="repo-facts">'+statsHeader(e)+facts.map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('')+'</div></div>'+
+    '<div class="repo-facts">'+repositoryFacts(e,stats)+'</div></div>'+trackerBar(stats)+
     (e.id==='vite-react'?'<p class="stats-scope">Stars and downloads cover Vite alone. Usage of Vite with React is unknown.</p>':'')+
     projectIntro(e)+'<nav class="workloads" aria-label="Workloads">'+e.tabs.map(k=>'<a href="'+profileURL(e,k)+'" '+(sheet===k?'aria-current="page"':'')+'>'+titles[k]+'</a>').join('')+'</nav>';
 }
@@ -204,8 +286,9 @@ function renderProfile(e){
   main.innerHTML=projectSummary(e)+'<div id="scope-controls" hidden></div><h2 class="sr">Hardware results</h2>'+profileResults(e)+pairDetails(e)+evidenceDetails(entry(e))+profileContext(e)+
     '<details class="protocol"><summary>Scoring and test protocol</summary><strong>'+formula()+'</strong>'+
     '<p>'+esc(db.profiles[sheet].protocol)+'</p><a class="text" href="'+guideLink('methodology',sheet)+'">Full methodology '+icon('arrow')+'</a></details>'+
-    '<p class="metadata">Repository language, license and creation year as of '+date+'.</p>';
+    '<p class="metadata">GitHub and npm updates are independent of the recorded benchmark versions and scores.</p>';
   main.append(footer);
+  trackProfile(e);
   scopeControls(e);
   mobileChoice($('jump'),'Choose a tool');
   $('jump').onchange=event=>location.assign(event.target.value);
