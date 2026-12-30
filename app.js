@@ -413,7 +413,6 @@ $('views').onkeydown=e=>{
 const raw = (e,k) => {
   if(k==='category') return sheets[sheet==='all'?e.tabs[0]:sheet];
   if(k==='owner') return e.repo.split('/')[0];
-  if(k==='difference')return difference(e,rankAxis('index')[0])?.delta;
   if(k==='index') return eligible(e)?entry(e).index:null;
   if(k==='coverage')return entry(e)?.status&&coverageText(entry(e));
   if(k==='sd')return entry(e)?.sd;
@@ -426,7 +425,6 @@ const raw = (e,k) => {
 function display(e,k){
   const v=raw(e,k);
   if(k==='name') return '<a href="'+profileURL(e)+'" class="detail" data-open="'+e.id+'">'+logo(e)+'<span>'+esc(v)+'</span></a>';
-  if(k==='difference')return uncertaintyCell(e,rankAxis('index')[0]);
   if(k==='repo') return repoLink(e);
   if(k==='language' && v) return '<span class="language"><i style="background:'+(colors[v]||'#878c9a')+'"></i>'+esc(v)+'</span>';
   if(k==='category') return '<span class="tag">'+esc(v)+'</span>';
@@ -441,7 +439,7 @@ function display(e,k){
 let axisCeilings={};
 function initial(){
   if(sheet==='all')return ['name','category','language','license','created','repo'];
-  if(cohort)return ['name','index','difference',...(cohort.pilot&&cohort.pilot!=='all'?['sd']:[]),...axes().map(k=>'axis:'+k),'coverage',
+  if(cohort)return ['name','index',...(cohort.pilot&&cohort.pilot!=='all'?['sd']:[]),...axes().map(k=>'axis:'+k),'coverage',
     ...speedKeys().slice(0,2).map(k=>'metric:'+k),'metric:peak_rss_mib','metric:'+outputKey(),'version','stack'];
   return ['name','stack','language','license','created','repo'];
 }
@@ -464,7 +462,6 @@ function setSheet(key,first=false,id=first?params.get('study'):null){
     options.index='Index';
     if(cohort?.cells)options.coverage='Coverage';
     if(cohort?.pilot&&cohort.pilot!=='all')options.sd='Index SD (pts)';
-    if(cohort?.pilot||cohort?.pairs.length)options.difference='Index vs. '+rankAxis('index')[0].name+' (pts)';
     options.version='Tested version';
     for(const axis of axes()) options['axis:'+axis]=scoreNames[axis];
     for(const k of metricKeys())options['metric:'+k]=metricLabel(k)+' ('+unit(k)+')';
@@ -507,6 +504,7 @@ function setSheet(key,first=false,id=first?params.get('study'):null){
 function updateURL(){
   const url=new URL(location.href);
   url.search='';
+  preserveAverage(url.searchParams);
   if(cohort)url.searchParams.set('study',cohort.plan);
   else if(sheet==='all')url.searchParams.set('study',usePilot?'pilot-'+pilotKey:cataloguePlan);
   if(preferredView!=='charts')url.searchParams.set('view',preferredView);
@@ -532,7 +530,7 @@ function render(){
     const hay=[e.name,e.repo,e.stack,e.language,e.license,...e.tabs.map(t=>sheets[t])].join(' ').toLowerCase();
     return filters.every(el=>raw(e,el.dataset.fieldKey)===el.value)&&terms.every(v=>hay.includes(v)) && (!$('filter').value||e.language===$('filter').value);
   }).sort((a,b)=>{
-    if(sort.startsWith('metric:')||sort.startsWith('axis:')||['index','difference'].includes(sort)){
+    if(sort.startsWith('metric:')||sort.startsWith('axis:')||sort==='index'){
       const eligibility=Number(eligible(b))-Number(eligible(a));
       if(eligibility)return eligibility;
     }
@@ -549,7 +547,7 @@ function render(){
   $('order').value=code;
   mobileChoice($('order'),'Sort by');
   mobileChoice($('filter'),'Repository language');
-  $('uncertainty').innerHTML=columns.includes('difference')?uncertaintyNote(rankAxis('index')[0]):'';
+  $('uncertainty').innerHTML=tableContext(visible.filter(eligible));
   $('heads').innerHTML='<tr><th class="select"><span class="sr">Compare</span></th>'+columns.map(k=>
     '<th scope="col" aria-sort="'+(sort===k?(desc?'descending':'ascending'):'none')+'"><button data-sort="'+k+'">'+esc(options[k])+icon(k===sort?(desc?'desc':'asc'):'sort')+'</button></th>').join('')+'<th scope="col"><span class="sr">View profile</span></th></tr>';
   $('rows').innerHTML=visible.map(e=>'<tr data-id="'+e.id+'"><td class="select"><input type="checkbox" value="'+e.id+'" aria-label="Compare '+esc(e.name)+'"></td>'+
@@ -576,14 +574,11 @@ function breakdown(items){
   return '<dl>'+items.map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>';
 }
 function compare(){
-  const group=[...chosen].map(id=>db.tools.find(e=>e.id===id));
-  const reference=group.find(eligible);
+  const group=[...chosen].map(id=>db.tools.find(e=>e.id===id)).sort((a,b)=>a.name.localeCompare(b.name));
   const keys=Object.keys(options).slice(1).filter(k=>(k==='index'&&cohort)||group.some(e=>raw(e,k)!=null));
   const priority=initial().slice(1);
   keys.sort((a,b)=>(priority.includes(a)?priority.indexOf(a):100)-(priority.includes(b)?priority.indexOf(b):100));
   const row=k=>{
-    if(k==='difference')return '<tr><th>Index vs. '+esc(reference.name)+'</th>'+
-      group.map(e=>'<td>'+uncertaintyCell(e,reference)+'</td>').join('')+'</tr>';
     const metric=k==='index'?k:k.startsWith('axis:')||k.startsWith('metric:')?k.split(':')[1]:null;
     const vals=group.filter(eligible).map(e=>raw(e,k)).filter(v=>v!=null);
     const best=metric&&new Set(vals.map(v=>formatted(metric,v))).size>1?(higher(metric)?Math.max(...vals):Math.min(...vals)):null;
@@ -592,7 +587,7 @@ function compare(){
   modal('Compare tools','<div class="share-row"><span>'+esc(titles[sheet])+(cohort?.cells?' · '+esc(studyLabel(cohort))+' · '+rawNote(cohort):'')+(cohort?' · Best eligible values highlighted':' · Project details')+'</span>'+
     '<button class="control" id="copy-group">Copy link</button></div><div class="matrix"><table><thead><tr><th>Field</th>'+
     group.map(e=>'<th><a href="'+profileURL(e)+'">'+logo(e)+esc(e.name)+'</a></th>').join('')+'</tr></thead><tbody>'+keys.map(row).join('')+'</tbody></table></div>'+
-    (keys.includes('difference')?uncertaintyNote(reference):''));
+    tableContext(group.filter(eligible)));
   $('copy-group').onclick=()=>copyLink($('copy-group'),selectionLink('compare',group));
   updateURL();
 }
@@ -600,22 +595,15 @@ function download(){
   const csv=rows=>rows.map(values=>values.map(v=>{
     const s=String(v??'');return '"'+(typeof v!=='number'&&/^[=+@\-\t\r]/.test(s)?"'":"")+s.replaceAll('"','""')+'"';
   }).join(',')).join('\r\n');
-  const reference=cohort?rankAxis('index')[0]:null;
-  const headers=columns.flatMap(k=>k==='difference'?(cohort?.pilot?[options[k]]:[options[k],'95% low','95% high','Interpretation']):[options[k]]);
-  const rows=visible.map(e=>columns.flatMap(k=>{
-    if(k==='difference'){
-      const d=difference(e,reference);
-      return cohort.pilot?[d?.delta]:[d?.delta,d?.low,d?.high,d?.verdict];
-    }
-    return [k==='index'&&entry(e)?.failed.length?'Ineligible':raw(e,k)];
-  }));
+  const headers=columns.map(k=>options[k]);
+  const rows=visible.map(e=>columns.map(k=>k==='index'&&entry(e)?.failed.length?'Ineligible':raw(e,k)));
   if(cohort?.cells){
-    headers.push('Study','Date','Scope','Weight policy','Configuration weights','Metric rule','Status','Measured','Required');
+    headers.push('Study','Date','Scope','Platform','Hardware','Browser engine','Weight policy','Configuration weights','Metric rule','Status','Measured','Required');
     const cells=Object.entries(cohort.cells);
     const weights=cells.map(([key,c])=>key+'='+c.weight).join(' | ');
     rows.forEach((row,i)=>{
       const r=entry(visible[i]);
-      row.push(cohort.plan,cohort.date,cohort.environment,cohort.policy,weights,rawNote(cohort),r.status,r.measured,cells.length);
+      row.push(cohort.plan,cohort.date,cohort.environment,...scopeLabels(),cohort.policy,weights,rawNote(cohort),r.status,r.measured,cells.length);
     });
   }
   const text=csv([headers,...rows]);
@@ -624,7 +612,7 @@ function download(){
   a.download='web-analysis-'+sheet+(cohort?.pilot?'-'+cohort.pilot:'')+(cohort?.date?'-'+cohort.date:'')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
 $('sheets').onclick=e=>{const btn=e.target.closest('[data-sheet]');if(btn&&!btn.disabled)chooseSheet(btn.dataset.sheet)};
-$('heads').onclick=e=>{const k=e.target.closest('[data-sort]')?.dataset.sort;if(k){desc=k===sort?!desc:(['created','index','difference'].includes(k)||k.startsWith('axis:')||(k.startsWith('metric:')&&higher(k.slice(7))));sort=k;render();$('heads').querySelector('[data-sort="'+k+'"]').focus({preventScroll:true})}};
+$('heads').onclick=e=>{const k=e.target.closest('[data-sort]')?.dataset.sort;if(k){desc=k===sort?!desc:(['created','index'].includes(k)||k.startsWith('axis:')||(k.startsWith('metric:')&&higher(k.slice(7))));sort=k;render();$('heads').querySelector('[data-sort="'+k+'"]').focus({preventScroll:true})}};
 $('rows').onchange=e=>{const t=e.target;if(t.checked) chosen.add(t.value);else chosen.delete(t.value);syncSelection()};
 
 $('browse-projects').onclick=e=>{

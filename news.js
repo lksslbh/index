@@ -5,7 +5,7 @@ const posts=[{
     slug:'six-app-pilot',category:'Framework news',date:'2026-12-30',
     title:'Seven frameworks take on six apps',
     summary:'Explore 588 measured turns, from filtering documentation to editing a notebook for five minutes.',
-    cover:'krate',label:'Six-app pilot',symbol:'code',decoration:'mesh',
+    cover:'pilot',label:'Six-app pilot',symbol:'code',decoration:'mesh',
     sections:[
       ['Six workloads on one Mac','All seven frameworks ran the same small apps in Chromium. Each framework ran 14 times per app. The results include each turn, the run order and the controls.'],
       ['A logarithmic scale','The pilot gives each reference cost 100 points. Halving the adjusted cost adds 25 points, with no ceiling. The earlier static catalogue retains its own 0–100 scale.'],
@@ -16,7 +16,7 @@ const posts=[{
     slug:'catalogue-comparison',category:'Framework news',date:db.study.date,
     title:'Five more frameworks join the catalogue test',
     summary:'Astro, Nuxt, React Router, SvelteKit and Vite + React ran alongside Krate and Next.js on one Mac.',
-    cover:'krate',label:'Web frameworks',symbol:'code',decoration:'mesh',
+    cover:'catalogue',label:'Web frameworks',symbol:'code',decoration:'mesh',
     sections:[
       ['One catalogue, seven builds','Each static export served the same 100 products. Automated checks compared the catalogue and cart screenshots, opened every product page and checked the checkout total after changes.'],
       ['A fresh comparison','We repeated the measurements for Krate and Next.js in the same seven rounds as the new entries. Each implementation ran once in every position. The leaderboard uses only the results from those rounds.'],
@@ -26,8 +26,8 @@ const posts=[{
   },{
     slug:'paired-comparisons',category:'Framework news',date:db.study.date,
     title:'How close are two frameworks?',
-    summary:'Each profile now shows Index and category differences against all six peers, with an interval for each difference.',
-    cover:'next',label:'Paired results',symbol:'info',decoration:'orbit',
+    summary:'The static catalogue profiles show how much the gaps between frameworks varied across matched rounds.',
+    cover:'catalogue',label:'Paired results',symbol:'info',decoration:'orbit',
     sections:[
       ['Compare runs from the same round','For each pair, we subtract one score from the other in each round. The interval estimates how much the average difference varies when we resample those rounds.'],
       ['Read the margin','A difference entirely within two Index points counts as a practical tie. If the interval overlaps a two-point boundary, the result is unresolved. The leaderboard still sorts by the mean.'],

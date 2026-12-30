@@ -10,12 +10,14 @@ function profileURL(e,key=sheet){
   const selected=cohort?.track===track?cohort:relatedStudy(track);
   if(selected)query.set('study',selected.plan);
   if(key==='all')query.set('from','all');
+  preserveAverage(query);
   return '?'+esc(query.toString());
 }
 function directoryURL(key){
   const query=new URLSearchParams();
   if(key!=='web')query.set('sheet',key);
   if(cohort?.track===key)query.set('study',cohort.plan);
+  preserveAverage(query);
   return query.size?'?'+esc(query.toString()):'?';
 }
 function median(values){
@@ -61,7 +63,7 @@ function profileContext(e){
 function pairDetails(e){
   if(cohort?.pilot)return '';
   if(!eligible(e))return '';
-  const peers=rankAxis('index').filter(t=>t.id!==e.id);
+  const peers=rankAxis('index').filter(t=>t.id!==e.id).sort((a,b)=>a.name.localeCompare(b.name));
   if(!peers.length)return '';
   return '<details class="protocol"><summary>Paired comparisons · '+peers.length+'</summary>'+
     '<p>Each row shows '+esc(e.name)+' minus the named framework across '+cohort.study_size+
@@ -115,7 +117,7 @@ function profileResults(e){
     (r.failed.length?' · '+esc(r.failed.join(', ')):'')+'</p>'+platformBreakdown(e);
   if(r.failed.length)return html+'<p class="no-score">Ineligible · '+esc(r.failed.join(', '))+'</p>'+
     breakdown(Object.entries({...r.axes,...r.metrics}).map(([k,v])=>[metricLabel(k),withUnit(k,v)]));
-  return html+scoreStrip(e,group)+profileHistory(e)+platformBreakdown(e)+(cohort?.cells?'<p class="metadata">'+rawNote(cohort)+'</p>':'')+'<div class="profile-analysis"><div class="profile-grid">'+peerCharts(group,e)+
+  return html+scoreStrip(e,group)+profileReading(e,group)+profileHistory(e)+platformBreakdown(e)+(cohort?.cells?'<p class="metadata">'+rawNote(cohort)+'</p>':'')+'<div class="profile-analysis"><div class="profile-grid">'+peerCharts(group,e)+
     measurements(group,e)+standings(e,'index')+'</div></div>';
 }
 function renderProfile(e){

@@ -16,25 +16,61 @@ function coverageText(r,c=cohort){
 }
 const rawNote=c=>c.pilot?(c.pilot==='all'?'Common measurements are weighted means across six apps. Choose an app to inspect its readings.':'Measurements are means of 14 turns.'):Object.keys(c.cells).length>1?'Raw metrics show the least favourable median across configurations.':'Raw metrics show the median across blocks.';
 const deviceName=c=>c.hardware+' ('+c.architecture.replace('-','‑')+')';
+// Each published study currently contains exactly one measured configuration.
+// Average uses the same observations and never counts diagnostic traces.
+const scopeFields=[
+  ['platform','Platform',c=>c.platform],
+  ['device','Hardware',deviceName],
+  ['browser','Browser engine',c=>c.browser]
+];
+const averageFields=new Set(scopeFields.map(([key])=>key).filter(key=>params.get(key)==='average'));
+function preserveAverage(query){
+  for(const key of averageFields)query.set(key,'average');
+}
+function scopeLabels(){
+  const cells=Object.values(cohort.cells);
+  return scopeFields.map(([key,,label])=>{
+    const values=[...new Set(cells.map(label))].join(', ');
+    return averageFields.has(key)?'Average ('+values+')':values;
+  });
+}
+function scopeExplanation(){
+  const cells=Object.values(cohort.cells);
+  const host=cells[0];
+  return 'Average includes one tested configuration — '+host.platform+', '+host.hardware+' ('+host.architecture+') and '+host.browser+'. The scores are unchanged.';
+}
 function scopeControls(profile){
   const box=$('scope-controls');
   box.hidden=!cohort?.scope;
-  if(box.hidden){box.replaceChildren();return}
-  const {platform,device,browser}=cohort.scope;
-  const cells=Object.values(campaign().find(overall).cells);
-  const hosts=new Map(cells.map(c=>[c.device,c]));
-  const platforms=[...new Set(cells.map(c=>c.platform))];
-  const engines=[...new Set(cells.map(c=>c.browser).filter(Boolean))];
-  const machines=os=>[...hosts.keys()].filter(key=>hosts.get(key).platform===os);
-  const selected=machines(platform);
+  if(box.hidden){box.replaceChildren();$('scope-average-note')?.remove();return}
+  const cells=Object.values(cohort.cells);
   const pick=(key,title,items,value)=>'<div><span>'+title+'</span><select id="scope-'+key+'" aria-label="'+title+'">'+
     items.map(([id,name])=>'<option value="'+esc(id)+'" '+(id===value?'selected':'')+'>'+esc(name)+'</option>').join('')+'</select></div>';
-  const host=cells[0];
-  box.innerHTML=(cohort.pilot?pick('workload','Workload',Object.entries(pilotNames),cohort.pilot):'')+pick('platform','Platform',[[host.platform,host.platform]],host.platform)+
-    pick('device','Hardware',[[host.device,deviceName(host)]],host.device)+
-    pick('browser','Browser engine',[[host.browser,host.browser]],host.browser)+
+  const controls=scopeFields.map(([key,title,getLabel])=>{
+    const values=[...new Map(cells.map(c=>[c[key],getLabel(c)]))];
+    const chosen=averageFields.has(key)?'average':values[0][0];
+    return pick(key,title,[['average','Average'],...values],chosen);
+  });
+  box.innerHTML=(cohort.pilot?pick('workload','Workload',Object.entries(pilotNames),cohort.pilot):'')+controls.join('')+
     '<button class="scope-info" type="button" aria-haspopup="dialog">'+icon('info')+'<span>'+
       (cohort.pilot?(cohort.pilot==='all'?'6 of 6 apps':'14 of 14 rounds'):Object.keys(cohort.cells).length+' of '+cells.length+' configuration')+'<br><b>Coverage &amp; weights</b></span></button>';
+  let note=$('scope-average-note');
+  if(!note){
+    note=document.createElement('p');
+    note.id='scope-average-note';
+    note.className='average-scope';
+    box.after(note);
+  }
+  note.hidden=!averageFields.size;
+  note.textContent=scopeExplanation();
+  for(const [key] of scopeFields){
+    $('scope-'+key).onchange=event=>{
+      const url=new URL(location.href);
+      if(event.target.value==='average')url.searchParams.set(key,'average');
+      else url.searchParams.delete(key);
+      location.assign(url);
+    };
+  }
   if(cohort.pilot)$('scope-workload').onchange=e=>location.assign(studyURL('pilot-'+e.target.value));
   box.querySelector('.scope-info').onclick=showCoverage;
   for(const select of box.querySelectorAll('select'))mobileChoice(select,select.getAttribute('aria-label'));
@@ -68,7 +104,9 @@ function showCoverage(){
 }
 
 function profileLink(e,c){
-  return '?'+new URLSearchParams({tool:e.id,sheet,study:c.plan}).toString();
+  const query=new URLSearchParams({tool:e.id,sheet,study:c.plan});
+  preserveAverage(query);
+  return '?'+query;
 }
 function platformBreakdown(e){
   if(cohort?.pilot)return pilotBreakdown(e);

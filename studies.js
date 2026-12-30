@@ -97,8 +97,6 @@ $('mode-leaders').onclick=()=>{chosen.clear();syncSelection()};
 const signed=n=>(n>0?'+':'')+n.toLocaleString('en',{maximumFractionDigits:2});
 function difference(e,reference){
   if(!eligible(e)||!eligible(reference))return null;
-  if(e===reference)return {delta:0,verdict:'Reference'};
-  if(cohort.pilot)return {delta:entry(e).index-entry(reference).index};
   const pair=cohort.pairs.find(p=>(p.a===e.id&&p.b===reference.id)||(p.b===e.id&&p.a===reference.id));
   if(!pair)return null;
   const [low,high,delta]=pair.a===e.id?[pair.low,pair.high,pair.delta]:[-pair.high,-pair.low,-pair.delta];
@@ -107,19 +105,4 @@ function difference(e,reference){
 }
 function intervalText(d){
   return d?.low==null?'':signed(d.low)+' to '+signed(d.high);
-}
-function uncertaintyCell(e,reference){
-  const d=difference(e,reference);
-  if(!d)return '<span class="missing">'+(entry(e)?.failed.length?'Ineligible':'—')+'</span>';
-  if(e===reference)return '<span class="verdict reference">Reference</span>';
-  if(cohort.pilot)return signed(d.delta)+' pts';
-  return '<div class="effect"><span class="verdict '+d.verdict.split(' ')[0].toLowerCase()+'">'+d.verdict+'</span>'+
-    '<span>'+signed(d.delta)+' pts</span><small>95% interval '+intervalText(d)+'</small></div>';
-}
-function uncertaintyNote(reference){
-  if(!reference)return '';
-  if(cohort.pilot)return '<div class="paired-note">'+icon('info')+'<span>Preliminary differences from <b>'+esc(reference.name)+'</b> on one Mac. '+(cohort.pilot==='all'?'The Index combines six apps.':'SD shows variation across 14 turns.')+' Small gaps may reflect measurement noise. <a class="text" href="'+guideLink('methodology','scoring')+'">Scoring method</a></span></div>';
-  return '<div class="paired-note">'+icon('info')+'<span>Index differences are relative to <b>'+esc(reference.name)+
-    '</b>. A 95% interval inside ±2 points indicates a practical tie. Intervals crossing a margin are unresolved. '+
-    '<a class="text" href="'+guideLink('methodology','scoring')+'">How it works</a></span></div>';
 }

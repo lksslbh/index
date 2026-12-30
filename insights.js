@@ -11,6 +11,7 @@ function tableLink(url){
 function selectionLink(kind,group){
   const link=new URL(location.href);
   link.search='';link.hash='';
+  preserveAverage(link.searchParams);
   if(sheet!=='web')link.searchParams.set('sheet',sheet);
   if(cohort)link.searchParams.set('study',cohort.plan);
   if(chosen.size||kind==='compare')link.searchParams.set(kind==='compare'?'compare':'products',group.map(e=>e.id).join(','));
@@ -47,14 +48,14 @@ function renderLeaders(){
   const main=speedKeys()[0];
   const topics=[['index','Highest Index'],[main,'Fastest '+({web:'page load',tooling:'clean build',native:'launch',engine:'first result',runtime:'startup',server:'p95 response'})[sheet]],
     ['peak_rss_mib','Lowest peak memory'],[outputKey(),'Smallest output']];
-  box.innerHTML='<div class="lead-head"><h2>Category leaders</h2><span>'+rankAxis('index').length+(cohort.pilot?' frameworks · Preliminary · ':' eligible tools · ')+studyDate(cohort)+'</span></div><div class="lead-grid">'+topics.map(([key,title])=>{
+  box.innerHTML='<div class="lead-head"><h2>Category leaders</h2><span>'+rankAxis('index').length+(cohort.pilot?' frameworks · Preliminary · ':' eligible tools · ')+studyDate(cohort)+'</span></div>'+dashboardReading(plotted('index'))+'<div class="lead-grid">'+topics.map(([key,title])=>{
     const ranked=rankAxis(key);
     if(!ranked.length)return '';
     const value=axisValue(ranked[0],key);
     const tied=ranked.filter(t=>formatted(key,axisValue(t,key))===formatted(key,value));
     const label=tied.length===1?tied[0].name:tied.length+' tied';
     const by=(higher(key)?'-':'')+(key==='index'?key:'metric:'+key);
-    return '<button data-rank="'+by+'"><small>'+title+icon('arrow')+'</small><span>'+logo(ranked[0])+esc(label)+'</span><b>'+withUnit(key,value)+'</b></button>';
+    return '<button data-rank="'+by+'"><small>'+title+icon('arrow')+'</small><span>'+(tied.length===1?logo(ranked[0]):'')+esc(label)+'</span><b>'+withUnit(key,value)+'</b></button>';
   }).join('')+'</div>';
 }
 $('leaders').onclick=event=>{
@@ -84,7 +85,10 @@ function initFacets(first){
   facets.onchange=render;
   facets.hidden=![...facets.querySelectorAll('select')].some(el=>el.value);
   $('advanced').setAttribute('aria-expanded',String(!facets.hidden));
-  $('requirements').href='?sheet='+sheet+(cohort?'&study='+cohort.plan:'')+'#chart-project-requirements';
+  const requirements=new URLSearchParams({sheet});
+  if(cohort)requirements.set('study',cohort.plan);
+  preserveAverage(requirements);
+  $('requirements').href='?'+requirements+'#chart-project-requirements';
 }
 function resetFacets(){
   for(const el of $('facets').querySelectorAll('select')){
@@ -200,7 +204,7 @@ function exportChart(k){
     ctx.fillStyle=paint(e);ctx.fillRect(320,y-10,710*v/max,42);
     label(formatted(k,v),1050,y+20,'bold 26px');
   });
-  const scope=cohort.cells?'   ·   '+'1 configuration':'';
+  const scope=cohort.cells?'   ·   '+scopeLabels().join(' / '):'';
   label('Higher is better   ·   '+studyLabel(cohort)+scope,48,canvas.height-34,'22px','#475360');
   $('save-image').href=canvas.toDataURL('image/png');
   $('copy-chart').onclick=()=>copyLink($('copy-chart'),selectionLink(k,group));
