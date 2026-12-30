@@ -96,6 +96,21 @@ function evidenceDetails(r){
     (rows?'<details class="protocol"><summary>Hardware diagnostics · '+records.length+'</summary>'+
       '<p>Additional measurements have no weight in the Index.</p><dl class="extra-readings">'+rows+'</dl></details>':'');
 }
+// Project background is independent of the build selected for the charts.
+const projectBackground={
+  astro: `<a href="https://astro.build/blog/introducing-astro/">Fred Schott and the Astro team</a> built Astro around a simple idea for content sites. An article can arrive as HTML even when the page also has an interactive search box. Astro calls these interactive regions <a href="https://docs.astro.build/en/concepts/islands/">islands</a>. Developers choose which components need JavaScript in the browser.`,
+  krate: `The <a href="https://github.com/kratejs/krate">kratejs contributors</a> built Krate around a compiler that understands React-style TSX and Next.js-style pages. It generates HTML ahead of time by default. For interactive code, <a href="https://krate.js.org/docs/getting-started/">the compiler can turn state into signals</a> so a change updates the parts of the page that depend on it.`,
+  'next-js': `The team at ZEIT, now Vercel, <a href="https://vercel.com/blog/next">introduced Next.js</a> to make server-rendered React apps easier to build. Its <a href="https://nextjs.org/docs/app">App Router</a> uses folders to define routes and shared layouts. A shop can render product details on the server and leave the cart controls to React in the browser.`,
+  nuxt: `<a href="https://redmonk.com/blog/2025/07/10/rmc-daniel-roe-vercels-nuxtlabs-acquisition/">Sébastien and Alexandre Chopin</a> created Nuxt to give Vue developers a framework for building complete web apps. Nuxt uses the directory structure to make decisions that teams would otherwise configure themselves. For example, it can <a href="https://nuxt.com/docs/4.x/guide/concepts/auto-imports">find and import shared components</a> wherever a page uses them.`,
+  'react-router': `<a href="https://remix.run/blog/rr-governance">Ryan Florence and Michael Jackson</a> created React Router around the relationship between a URL and the React components it displays. Teams can start with navigation alone. In <a href="https://reactrouter.com/start/modes">framework mode</a>, a route can also define how to load a product, handle a form and render the result.`,
+  sveltekit: `<a href="https://svelte.dev/blog/whats-the-deal-with-sveltekit">Rich Harris and the Svelte team</a> built SvelteKit around Svelte’s component compiler. SvelteKit adds routing, data loading and server rendering, with <a href="https://svelte.dev/docs/kit/introduction">Vite handling development and builds</a>. A team can serve a finished HTML page on the first visit and let the browser handle later navigation.`,
+  'vite-react': `This entry pairs <a href="https://vite.dev/team">Evan You’s Vite</a> with <a href="https://react.dev/community/acknowledgements">React, created by Jordan Walke</a>. Vite provides the development server and production build tools. React handles the interface. The benchmark supplies the app and its server code, so the server result depends on those implementation choices too.`
+};
+function projectIntro(e){
+  const paragraph=projectBackground[e.id];
+  return paragraph?'<p class="project-background">'+paragraph+'</p>':'';
+}
+
 function projectSummary(e){
   const facts=[['Stack',esc(e.stack)],['Repo language',display(e,'language')],['License',display(e,'license')],['Created',esc(e.created)]];
   const back=params.get('from')==='all'?'all':sheet;
@@ -104,7 +119,7 @@ function projectSummary(e){
       '<option value="'+profileURL(t)+'" '+(e===t?'selected':'')+'>'+esc(t.name)+'</option>').join('')+'</select></div>'+
     '<div class="identity"><div class="project-name">'+logo(e)+'<div><h1>'+esc(e.name)+'</h1>'+repoLink(e)+'</div></div>'+
     '<div class="repo-facts">'+facts.map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('')+'</div></div>'+
-    '<nav class="workloads" aria-label="Workloads">'+e.tabs.map(k=>'<a href="'+profileURL(e,k)+'" '+(sheet===k?'aria-current="page"':'')+'>'+titles[k]+'</a>').join('')+'</nav>';
+    projectIntro(e)+'<nav class="workloads" aria-label="Workloads">'+e.tabs.map(k=>'<a href="'+profileURL(e,k)+'" '+(sheet===k?'aria-current="page"':'')+'>'+titles[k]+'</a>').join('')+'</nav>';
 }
 function profileResults(e){
   const r=entry(e),group=rankAxis('index');
