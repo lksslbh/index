@@ -1,0 +1,1079 @@
+{
+  "registration": {
+    "created": "2026-12-30T05:01:48+00:00",
+    "scope": "Local exploratory pilots on the same Apple silicon Mac. Unranked.",
+    "status": "Local plan only. No independent preregistration or endorsement.",
+    "operator_disclosure": "The owner of this checkout contributes to Krate.",
+    "suite": "web-1.0.0",
+    "queue": "d30f90c051b3e03b2102408d68fac415690499be0469d49aca102e5bd3966754",
+    "contract": "e9d35d28b184b887ccd9e57343ed6502cfa4c5efc475274f16a9b036f27a52d1",
+    "roster": [
+      "astro",
+      "krate",
+      "next-js",
+      "nuxt",
+      "react-router",
+      "sveltekit",
+      "vite-react"
+    ],
+    "cells": [
+      "standard.content.small.local.mac-arm64.chromium",
+      "standard.commerce.small.local.mac-arm64.chromium",
+      "standard.dashboard.small.local.mac-arm64.chromium",
+      "standard.data.small.local.mac-arm64.chromium",
+      "standard.dynamic.small.local.mac-arm64.chromium",
+      "standard.workspace.small.local.mac-arm64.chromium"
+    ],
+    "order": [
+      "content",
+      "commerce",
+      "dashboard",
+      "data",
+      "dynamic",
+      "workspace"
+    ],
+    "track": "standard",
+    "network": "local",
+    "engine": "chromium",
+    "scale": "small",
+    "device": "mac-arm64",
+    "design": {
+      "entries": 7,
+      "blocks": 14,
+      "turns_per_workload": 98,
+      "mode": "pilot",
+      "planning_target": 2
+    },
+    "rule": "Freeze all six plans before measuring any entrant in this batch. Require an independent successful preflight before each session. Preserve every attempt. A host or instrument failure requires a new, complete study. Never replace a turn. The weight analysis requires at least two qualified pilots and must disclose coverage. Keep the protocol and weights unchanged.",
+    "context": "The earlier four-framework content and dashboard pilots exercise the tooling separately. They cannot replace a failed cell or enter this seven-framework analysis."
+  },
+  "plan_digest": "f5e088ca5ef21f18e7445be3570c226946404169dcf89871d9c9f7f51e2fb9c5",
+  "pinned": {
+    "created": "2026-12-30T05:11:35+00:00",
+    "registration": "a2bbe69ca24a7d1df178ed4d7183bf2e8dacd246bb066ba66ce67c24cade6998",
+    "plans": {
+      "standard.content.small.local.mac-arm64.chromium": "52db77855ff56d0a55b9d6827b8497029844708832f45b181a2700eccddb421b",
+      "standard.commerce.small.local.mac-arm64.chromium": "842faba4e52c7f9ac97d9f6f13fd621680edbaa8b59969c893668ee16af447a4",
+      "standard.dashboard.small.local.mac-arm64.chromium": "55df5a0c3b684f1a076495bcac33a32c180aed02886672e8aa186335ff26180d",
+      "standard.data.small.local.mac-arm64.chromium": "a086c17da438151e5db6eb596b7bbb89aa304407d0600281f2c880995459a4e3",
+      "standard.dynamic.small.local.mac-arm64.chromium": "44c98e369e871b7dfddd6e255c1207b6b92f6a861b7499dffddb96db61f6b435",
+      "standard.workspace.small.local.mac-arm64.chromium": "041749d92a2785aad781e18dc5fd09195cd85be1276e0e912a921e6049d631ec"
+    }
+  },
+  "schedules": {
+    "content": {
+      "seed": 333655861018488,
+      "plan": "52db77855ff56d0a55b9d6827b8497029844708832f45b181a2700eccddb421b",
+      "orders": [
+        [
+          "sveltekit",
+          "react-router",
+          "nuxt",
+          "krate",
+          "astro",
+          "vite-react",
+          "next-js"
+        ],
+        [
+          "krate",
+          "vite-react",
+          "react-router",
+          "next-js",
+          "sveltekit",
+          "astro",
+          "nuxt"
+        ],
+        [
+          "nuxt",
+          "sveltekit",
+          "astro",
+          "react-router",
+          "next-js",
+          "krate",
+          "vite-react"
+        ],
+        [
+          "sveltekit",
+          "nuxt",
+          "react-router",
+          "astro",
+          "krate",
+          "next-js",
+          "vite-react"
+        ],
+        [
+          "krate",
+          "react-router",
+          "vite-react",
+          "sveltekit",
+          "next-js",
+          "nuxt",
+          "astro"
+        ],
+        [
+          "astro",
+          "next-js",
+          "nuxt",
+          "vite-react",
+          "sveltekit",
+          "krate",
+          "react-router"
+        ],
+        [
+          "astro",
+          "nuxt",
+          "next-js",
+          "sveltekit",
+          "vite-react",
+          "react-router",
+          "krate"
+        ],
+        [
+          "vite-react",
+          "next-js",
+          "krate",
+          "astro",
+          "react-router",
+          "nuxt",
+          "sveltekit"
+        ],
+        [
+          "react-router",
+          "krate",
+          "sveltekit",
+          "vite-react",
+          "nuxt",
+          "next-js",
+          "astro"
+        ],
+        [
+          "vite-react",
+          "krate",
+          "next-js",
+          "react-router",
+          "astro",
+          "sveltekit",
+          "nuxt"
+        ],
+        [
+          "nuxt",
+          "astro",
+          "sveltekit",
+          "next-js",
+          "react-router",
+          "vite-react",
+          "krate"
+        ],
+        [
+          "next-js",
+          "astro",
+          "vite-react",
+          "nuxt",
+          "krate",
+          "sveltekit",
+          "react-router"
+        ],
+        [
+          "next-js",
+          "vite-react",
+          "astro",
+          "krate",
+          "nuxt",
+          "react-router",
+          "sveltekit"
+        ],
+        [
+          "react-router",
+          "sveltekit",
+          "krate",
+          "nuxt",
+          "vite-react",
+          "astro",
+          "next-js"
+        ]
+      ],
+      "builds": {
+        "astro": {
+          "version": "7.5.4",
+          "source": "88bfa73a00d08daa853568cdcc4f6c67162129c1064c72a4d55b6a2993501cd7",
+          "lock": "f15ab98b4e91cebefd4a60f19157810d87a43659cf8ba902f6d571ff0382371c"
+        },
+        "krate": {
+          "version": "0.6.0",
+          "source": "f2960ae0e93589e11f45470aa861b2084b2aa7a539a691c9ae8fadadd8819e02",
+          "lock": "37490fd276797521c80e33028776ca123e5e49390e9d542d7d5afd436db09db9"
+        },
+        "next-js": {
+          "version": "16.5.3",
+          "source": "b6f997641cc5c220ad5a0274cde26a5754ea6cb7ae9c2aca7c27cac578d66c02",
+          "lock": "4d4baa7753f0334ae67ad393885af1aefc47969b5e298105591b65f78849cf08"
+        },
+        "nuxt": {
+          "version": "4.7.1",
+          "source": "fdd1dc0539ae75834d0f906451e3ec987afef94ace2d3b8196d4f980d1b741dd",
+          "lock": "550ee3787b18433cf73bb3cb6e633cf4fcf619d0d44aa736065ec070428a9f97"
+        },
+        "react-router": {
+          "version": "8.5.5",
+          "source": "e04b37f61e51dbd6cc0734ba3781aaed03e7e6a8e6a4e09f7bd6bf9bacb4cfa1",
+          "lock": "cb8a1f4a465ff03c2f21bfd5b3358b562c392b9e134020d000a50aa02aa84b50"
+        },
+        "sveltekit": {
+          "version": "3.7.0",
+          "source": "8b9f9d15ec488cbe8ab7fb9840b707f0ec88a01bfb4cafce3cc51060d03f75cd",
+          "lock": "79929b2fdee5b65bdb325433d3cd45266015796064467a06e0704ff3654e4f3a"
+        },
+        "vite-react": {
+          "version": "8.4.6",
+          "source": "0d4bc230081af31a0a47cc1f6bdfd6d2bb10e64a5c4484761a45aeddb1c6a5bc",
+          "lock": "f5f8ed98e14b892a8b8c8c3278ce530c02437f15d609946e44e0ecf35f227e83"
+        }
+      }
+    },
+    "commerce": {
+      "seed": 4135898049642907,
+      "plan": "842faba4e52c7f9ac97d9f6f13fd621680edbaa8b59969c893668ee16af447a4",
+      "orders": [
+        [
+          "vite-react",
+          "astro",
+          "sveltekit",
+          "next-js",
+          "nuxt",
+          "krate",
+          "react-router"
+        ],
+        [
+          "next-js",
+          "krate",
+          "astro",
+          "react-router",
+          "vite-react",
+          "nuxt",
+          "sveltekit"
+        ],
+        [
+          "sveltekit",
+          "nuxt",
+          "vite-react",
+          "react-router",
+          "astro",
+          "krate",
+          "next-js"
+        ],
+        [
+          "react-router",
+          "krate",
+          "nuxt",
+          "next-js",
+          "sveltekit",
+          "astro",
+          "vite-react"
+        ],
+        [
+          "krate",
+          "react-router",
+          "next-js",
+          "nuxt",
+          "astro",
+          "sveltekit",
+          "vite-react"
+        ],
+        [
+          "nuxt",
+          "sveltekit",
+          "react-router",
+          "vite-react",
+          "krate",
+          "astro",
+          "next-js"
+        ],
+        [
+          "vite-react",
+          "sveltekit",
+          "astro",
+          "nuxt",
+          "next-js",
+          "react-router",
+          "krate"
+        ],
+        [
+          "sveltekit",
+          "vite-react",
+          "nuxt",
+          "astro",
+          "react-router",
+          "next-js",
+          "krate"
+        ],
+        [
+          "react-router",
+          "nuxt",
+          "krate",
+          "sveltekit",
+          "next-js",
+          "vite-react",
+          "astro"
+        ],
+        [
+          "next-js",
+          "astro",
+          "krate",
+          "vite-react",
+          "react-router",
+          "sveltekit",
+          "nuxt"
+        ],
+        [
+          "krate",
+          "next-js",
+          "react-router",
+          "astro",
+          "nuxt",
+          "vite-react",
+          "sveltekit"
+        ],
+        [
+          "astro",
+          "next-js",
+          "vite-react",
+          "krate",
+          "sveltekit",
+          "react-router",
+          "nuxt"
+        ],
+        [
+          "astro",
+          "vite-react",
+          "next-js",
+          "sveltekit",
+          "krate",
+          "nuxt",
+          "react-router"
+        ],
+        [
+          "nuxt",
+          "react-router",
+          "sveltekit",
+          "krate",
+          "vite-react",
+          "next-js",
+          "astro"
+        ]
+      ],
+      "builds": {
+        "astro": {
+          "version": "7.5.4",
+          "source": "f0adea8f12f2b572346df8fae96dccb11a40ec17c099ab27df4375f0d8e9ff6d",
+          "lock": "f15ab98b4e91cebefd4a60f19157810d87a43659cf8ba902f6d571ff0382371c"
+        },
+        "krate": {
+          "version": "0.6.0",
+          "source": "f0ce40e437e179e99de4c0fa747356893dfa8e3a4275ea4a742d1a063f499e07",
+          "lock": "37490fd276797521c80e33028776ca123e5e49390e9d542d7d5afd436db09db9"
+        },
+        "next-js": {
+          "version": "16.5.3",
+          "source": "581d957c965bbaec0ea87df043b1765b4124b3eaba2f39a3a523271f95a8f63f",
+          "lock": "4d4baa7753f0334ae67ad393885af1aefc47969b5e298105591b65f78849cf08"
+        },
+        "nuxt": {
+          "version": "4.7.1",
+          "source": "7549b7a97c41d57c0f966d2a44073d271687784a6f7b9594d4613cb548751f1f",
+          "lock": "550ee3787b18433cf73bb3cb6e633cf4fcf619d0d44aa736065ec070428a9f97"
+        },
+        "react-router": {
+          "version": "8.5.5",
+          "source": "adb9c4646ccc60f35ad51e9fc81a2714fa302d4ca36d0c8964b95f81a3a6fc00",
+          "lock": "cb8a1f4a465ff03c2f21bfd5b3358b562c392b9e134020d000a50aa02aa84b50"
+        },
+        "sveltekit": {
+          "version": "3.7.0",
+          "source": "3a2700d2d2d76a0800d3d457bbdde850d0e3bf762b2c95bd4b2a6b2a62f473aa",
+          "lock": "79929b2fdee5b65bdb325433d3cd45266015796064467a06e0704ff3654e4f3a"
+        },
+        "vite-react": {
+          "version": "8.4.6",
+          "source": "311053ac5c79789f31b27419ac52c013e674b6d1771fa57d0d8e136905803d06",
+          "lock": "f5f8ed98e14b892a8b8c8c3278ce530c02437f15d609946e44e0ecf35f227e83"
+        }
+      }
+    },
+    "dashboard": {
+      "seed": 1237297408622840,
+      "plan": "55df5a0c3b684f1a076495bcac33a32c180aed02886672e8aa186335ff26180d",
+      "orders": [
+        [
+          "react-router",
+          "astro",
+          "krate",
+          "next-js",
+          "nuxt",
+          "sveltekit",
+          "vite-react"
+        ],
+        [
+          "next-js",
+          "sveltekit",
+          "astro",
+          "vite-react",
+          "react-router",
+          "nuxt",
+          "krate"
+        ],
+        [
+          "astro",
+          "next-js",
+          "react-router",
+          "sveltekit",
+          "krate",
+          "vite-react",
+          "nuxt"
+        ],
+        [
+          "nuxt",
+          "krate",
+          "vite-react",
+          "react-router",
+          "sveltekit",
+          "astro",
+          "next-js"
+        ],
+        [
+          "astro",
+          "react-router",
+          "next-js",
+          "krate",
+          "sveltekit",
+          "nuxt",
+          "vite-react"
+        ],
+        [
+          "next-js",
+          "astro",
+          "sveltekit",
+          "react-router",
+          "vite-react",
+          "krate",
+          "nuxt"
+        ],
+        [
+          "krate",
+          "react-router",
+          "nuxt",
+          "astro",
+          "vite-react",
+          "next-js",
+          "sveltekit"
+        ],
+        [
+          "vite-react",
+          "nuxt",
+          "sveltekit",
+          "krate",
+          "next-js",
+          "react-router",
+          "astro"
+        ],
+        [
+          "sveltekit",
+          "vite-react",
+          "next-js",
+          "nuxt",
+          "astro",
+          "krate",
+          "react-router"
+        ],
+        [
+          "nuxt",
+          "vite-react",
+          "krate",
+          "sveltekit",
+          "react-router",
+          "next-js",
+          "astro"
+        ],
+        [
+          "krate",
+          "nuxt",
+          "react-router",
+          "vite-react",
+          "astro",
+          "sveltekit",
+          "next-js"
+        ],
+        [
+          "react-router",
+          "krate",
+          "astro",
+          "nuxt",
+          "next-js",
+          "vite-react",
+          "sveltekit"
+        ],
+        [
+          "sveltekit",
+          "next-js",
+          "vite-react",
+          "astro",
+          "nuxt",
+          "react-router",
+          "krate"
+        ],
+        [
+          "vite-react",
+          "sveltekit",
+          "nuxt",
+          "next-js",
+          "krate",
+          "astro",
+          "react-router"
+        ]
+      ],
+      "builds": {
+        "astro": {
+          "version": "7.5.4",
+          "source": "e34d7e0e5891ff99a84c5482841b5a3ce3b4912e9c54a8a3b4e4941c6371ba35",
+          "lock": "f15ab98b4e91cebefd4a60f19157810d87a43659cf8ba902f6d571ff0382371c"
+        },
+        "krate": {
+          "version": "0.6.0",
+          "source": "e2646026ef3ec6e742c4e79505fcec631218b0e1353314712ede0415c6ed1ec7",
+          "lock": "37490fd276797521c80e33028776ca123e5e49390e9d542d7d5afd436db09db9"
+        },
+        "next-js": {
+          "version": "16.5.3",
+          "source": "3393d3580b4f2d456a717f84c34181442e8fdd27d50ac4d8b4e7b9effdd6b381",
+          "lock": "4d4baa7753f0334ae67ad393885af1aefc47969b5e298105591b65f78849cf08"
+        },
+        "nuxt": {
+          "version": "4.7.1",
+          "source": "c7eeac2aaf9456f176a6ec48f18e42ad7ea3181e6050e5c57d3d783827122ab1",
+          "lock": "550ee3787b18433cf73bb3cb6e633cf4fcf619d0d44aa736065ec070428a9f97"
+        },
+        "react-router": {
+          "version": "8.5.5",
+          "source": "01169ad933fc4cdff1ee6aa2df002a600041b37e1d827b98607e1d4e67b6b968",
+          "lock": "cb8a1f4a465ff03c2f21bfd5b3358b562c392b9e134020d000a50aa02aa84b50"
+        },
+        "sveltekit": {
+          "version": "3.7.0",
+          "source": "32094196a13174340aec80927d4abc52b50321ff11f8fd74bfe25f11429a2464",
+          "lock": "79929b2fdee5b65bdb325433d3cd45266015796064467a06e0704ff3654e4f3a"
+        },
+        "vite-react": {
+          "version": "8.4.6",
+          "source": "1cd1cc540c76eae9f6d72d5b564a7d584e67a0a063acffdb7d91d2f764dd029a",
+          "lock": "f5f8ed98e14b892a8b8c8c3278ce530c02437f15d609946e44e0ecf35f227e83"
+        }
+      }
+    },
+    "data": {
+      "seed": 3440199501869426,
+      "plan": "a086c17da438151e5db6eb596b7bbb89aa304407d0600281f2c880995459a4e3",
+      "orders": [
+        [
+          "nuxt",
+          "krate",
+          "react-router",
+          "vite-react",
+          "sveltekit",
+          "next-js",
+          "astro"
+        ],
+        [
+          "next-js",
+          "astro",
+          "vite-react",
+          "sveltekit",
+          "krate",
+          "react-router",
+          "nuxt"
+        ],
+        [
+          "nuxt",
+          "react-router",
+          "krate",
+          "sveltekit",
+          "vite-react",
+          "astro",
+          "next-js"
+        ],
+        [
+          "krate",
+          "nuxt",
+          "vite-react",
+          "react-router",
+          "next-js",
+          "sveltekit",
+          "astro"
+        ],
+        [
+          "astro",
+          "next-js",
+          "sveltekit",
+          "vite-react",
+          "react-router",
+          "krate",
+          "nuxt"
+        ],
+        [
+          "sveltekit",
+          "react-router",
+          "astro",
+          "nuxt",
+          "next-js",
+          "krate",
+          "vite-react"
+        ],
+        [
+          "vite-react",
+          "krate",
+          "next-js",
+          "nuxt",
+          "astro",
+          "react-router",
+          "sveltekit"
+        ],
+        [
+          "vite-react",
+          "next-js",
+          "krate",
+          "astro",
+          "nuxt",
+          "sveltekit",
+          "react-router"
+        ],
+        [
+          "krate",
+          "vite-react",
+          "nuxt",
+          "next-js",
+          "react-router",
+          "astro",
+          "sveltekit"
+        ],
+        [
+          "react-router",
+          "nuxt",
+          "sveltekit",
+          "krate",
+          "astro",
+          "vite-react",
+          "next-js"
+        ],
+        [
+          "sveltekit",
+          "astro",
+          "react-router",
+          "next-js",
+          "nuxt",
+          "vite-react",
+          "krate"
+        ],
+        [
+          "astro",
+          "sveltekit",
+          "next-js",
+          "react-router",
+          "vite-react",
+          "nuxt",
+          "krate"
+        ],
+        [
+          "next-js",
+          "vite-react",
+          "astro",
+          "krate",
+          "sveltekit",
+          "nuxt",
+          "react-router"
+        ],
+        [
+          "react-router",
+          "sveltekit",
+          "nuxt",
+          "astro",
+          "krate",
+          "next-js",
+          "vite-react"
+        ]
+      ],
+      "builds": {
+        "astro": {
+          "version": "7.5.4",
+          "source": "092b992590e5fd0256db956ef6a102157401f5449057986701c51a4059283146",
+          "lock": "f15ab98b4e91cebefd4a60f19157810d87a43659cf8ba902f6d571ff0382371c"
+        },
+        "krate": {
+          "version": "0.6.0",
+          "source": "f805c9c5c49bc66a7c9bbb2194c21f28a9f529e02da5cfe0afca1d72890a9a2c",
+          "lock": "37490fd276797521c80e33028776ca123e5e49390e9d542d7d5afd436db09db9"
+        },
+        "next-js": {
+          "version": "16.5.3",
+          "source": "dae27eb62926886ec9c1076a7ee5f358538e9d8d16d8fa5cff4467863fd0a786",
+          "lock": "4d4baa7753f0334ae67ad393885af1aefc47969b5e298105591b65f78849cf08"
+        },
+        "nuxt": {
+          "version": "4.7.1",
+          "source": "36e462ea3ec6c71ea64a17e2c110a63eb520660ca33d5758ad895cb6337a4ce3",
+          "lock": "550ee3787b18433cf73bb3cb6e633cf4fcf619d0d44aa736065ec070428a9f97"
+        },
+        "react-router": {
+          "version": "8.5.5",
+          "source": "d6dda1ab80e9ccd7547a1d7786cb34df5df963339bdd0c9626ef21449565aa25",
+          "lock": "cb8a1f4a465ff03c2f21bfd5b3358b562c392b9e134020d000a50aa02aa84b50"
+        },
+        "sveltekit": {
+          "version": "3.7.0",
+          "source": "ac106d8006693f96f5cf47c97cb8b76aa6c6368aa33b077507a0f79f3ef2a24f",
+          "lock": "79929b2fdee5b65bdb325433d3cd45266015796064467a06e0704ff3654e4f3a"
+        },
+        "vite-react": {
+          "version": "8.4.6",
+          "source": "dce2a65761ed0b06aaab7a14e13b078043efd6e4ad30ecadb9eb60822888225f",
+          "lock": "f5f8ed98e14b892a8b8c8c3278ce530c02437f15d609946e44e0ecf35f227e83"
+        }
+      }
+    },
+    "dynamic": {
+      "seed": 2502303563259990,
+      "plan": "44c98e369e871b7dfddd6e255c1207b6b92f6a861b7499dffddb96db61f6b435",
+      "orders": [
+        [
+          "next-js",
+          "vite-react",
+          "krate",
+          "react-router",
+          "astro",
+          "nuxt",
+          "sveltekit"
+        ],
+        [
+          "astro",
+          "sveltekit",
+          "krate",
+          "nuxt",
+          "next-js",
+          "react-router",
+          "vite-react"
+        ],
+        [
+          "nuxt",
+          "sveltekit",
+          "react-router",
+          "astro",
+          "vite-react",
+          "krate",
+          "next-js"
+        ],
+        [
+          "sveltekit",
+          "astro",
+          "nuxt",
+          "krate",
+          "react-router",
+          "next-js",
+          "vite-react"
+        ],
+        [
+          "krate",
+          "next-js",
+          "astro",
+          "vite-react",
+          "sveltekit",
+          "react-router",
+          "nuxt"
+        ],
+        [
+          "react-router",
+          "nuxt",
+          "vite-react",
+          "sveltekit",
+          "next-js",
+          "astro",
+          "krate"
+        ],
+        [
+          "vite-react",
+          "react-router",
+          "next-js",
+          "nuxt",
+          "krate",
+          "sveltekit",
+          "astro"
+        ],
+        [
+          "react-router",
+          "vite-react",
+          "nuxt",
+          "next-js",
+          "sveltekit",
+          "krate",
+          "astro"
+        ],
+        [
+          "next-js",
+          "krate",
+          "vite-react",
+          "astro",
+          "react-router",
+          "sveltekit",
+          "nuxt"
+        ],
+        [
+          "vite-react",
+          "next-js",
+          "react-router",
+          "krate",
+          "nuxt",
+          "astro",
+          "sveltekit"
+        ],
+        [
+          "krate",
+          "astro",
+          "next-js",
+          "sveltekit",
+          "vite-react",
+          "nuxt",
+          "react-router"
+        ],
+        [
+          "sveltekit",
+          "nuxt",
+          "astro",
+          "react-router",
+          "krate",
+          "vite-react",
+          "next-js"
+        ],
+        [
+          "astro",
+          "krate",
+          "sveltekit",
+          "next-js",
+          "nuxt",
+          "vite-react",
+          "react-router"
+        ],
+        [
+          "nuxt",
+          "react-router",
+          "sveltekit",
+          "vite-react",
+          "astro",
+          "next-js",
+          "krate"
+        ]
+      ],
+      "builds": {
+        "astro": {
+          "version": "7.5.4",
+          "source": "a14fcd893c513d5289e9ed4386eff2eea5e3774aa4f13ccbb8653e54e80ce6bd",
+          "lock": "f15ab98b4e91cebefd4a60f19157810d87a43659cf8ba902f6d571ff0382371c"
+        },
+        "krate": {
+          "version": "0.6.0",
+          "source": "1610c9e200f65402bea3028eea81ffe6693210bbb546921f7cdc91f7dc881239",
+          "lock": "37490fd276797521c80e33028776ca123e5e49390e9d542d7d5afd436db09db9"
+        },
+        "next-js": {
+          "version": "16.5.3",
+          "source": "042c00a0327d42295a869083d02a5566f9f0c0b5d9ea98ec8070932be3718512",
+          "lock": "4d4baa7753f0334ae67ad393885af1aefc47969b5e298105591b65f78849cf08"
+        },
+        "nuxt": {
+          "version": "4.7.1",
+          "source": "b35f85faa38d5fe6becca78dff6f28b80d50e98c83a745cdc82077ae30abec8d",
+          "lock": "550ee3787b18433cf73bb3cb6e633cf4fcf619d0d44aa736065ec070428a9f97"
+        },
+        "react-router": {
+          "version": "8.5.5",
+          "source": "c07f1f9387c4be5f2612b14d5b4d471120a04c7c7a975547354ec09308b8e0c0",
+          "lock": "cb8a1f4a465ff03c2f21bfd5b3358b562c392b9e134020d000a50aa02aa84b50"
+        },
+        "sveltekit": {
+          "version": "3.7.0",
+          "source": "58b6b46caa58161906f0ab0ea4e849973c46d8028efe7e4fa0e1c76f9456055a",
+          "lock": "79929b2fdee5b65bdb325433d3cd45266015796064467a06e0704ff3654e4f3a"
+        },
+        "vite-react": {
+          "version": "8.4.6",
+          "source": "75531842ffcf337083c8bc4b1168bf4e372a7bdc51562e1eda2c74d4ff55e3ef",
+          "lock": "f5f8ed98e14b892a8b8c8c3278ce530c02437f15d609946e44e0ecf35f227e83"
+        }
+      }
+    },
+    "workspace": {
+      "seed": 3217846013739070,
+      "plan": "041749d92a2785aad781e18dc5fd09195cd85be1276e0e912a921e6049d631ec",
+      "orders": [
+        [
+          "astro",
+          "next-js",
+          "krate",
+          "nuxt",
+          "sveltekit",
+          "vite-react",
+          "react-router"
+        ],
+        [
+          "next-js",
+          "astro",
+          "nuxt",
+          "krate",
+          "vite-react",
+          "sveltekit",
+          "react-router"
+        ],
+        [
+          "vite-react",
+          "nuxt",
+          "react-router",
+          "next-js",
+          "sveltekit",
+          "astro",
+          "krate"
+        ],
+        [
+          "nuxt",
+          "vite-react",
+          "next-js",
+          "react-router",
+          "astro",
+          "sveltekit",
+          "krate"
+        ],
+        [
+          "next-js",
+          "nuxt",
+          "astro",
+          "vite-react",
+          "krate",
+          "react-router",
+          "sveltekit"
+        ],
+        [
+          "sveltekit",
+          "krate",
+          "react-router",
+          "astro",
+          "vite-react",
+          "next-js",
+          "nuxt"
+        ],
+        [
+          "krate",
+          "astro",
+          "sveltekit",
+          "next-js",
+          "react-router",
+          "nuxt",
+          "vite-react"
+        ],
+        [
+          "react-router",
+          "sveltekit",
+          "vite-react",
+          "krate",
+          "nuxt",
+          "astro",
+          "next-js"
+        ],
+        [
+          "react-router",
+          "vite-react",
+          "sveltekit",
+          "nuxt",
+          "krate",
+          "next-js",
+          "astro"
+        ],
+        [
+          "krate",
+          "sveltekit",
+          "astro",
+          "react-router",
+          "next-js",
+          "vite-react",
+          "nuxt"
+        ],
+        [
+          "astro",
+          "krate",
+          "next-js",
+          "sveltekit",
+          "nuxt",
+          "react-router",
+          "vite-react"
+        ],
+        [
+          "vite-react",
+          "react-router",
+          "nuxt",
+          "sveltekit",
+          "next-js",
+          "krate",
+          "astro"
+        ],
+        [
+          "sveltekit",
+          "react-router",
+          "krate",
+          "vite-react",
+          "astro",
+          "nuxt",
+          "next-js"
+        ],
+        [
+          "nuxt",
+          "next-js",
+          "vite-react",
+          "astro",
+          "react-router",
+          "krate",
+          "sveltekit"
+        ]
+      ],
+      "builds": {
+        "astro": {
+          "version": "7.5.4",
+          "source": "e7ce01d55ed6ce7c0393372c5c6651b599caccf6219566199a97033c555b24a9",
+          "lock": "f15ab98b4e91cebefd4a60f19157810d87a43659cf8ba902f6d571ff0382371c"
+        },
+        "krate": {
+          "version": "0.6.0",
+          "source": "ed691c0c062201e0ffdcb95e87178097fd6bdb896a5447519062884fc1a1dcb8",
+          "lock": "37490fd276797521c80e33028776ca123e5e49390e9d542d7d5afd436db09db9"
+        },
+        "next-js": {
+          "version": "16.5.3",
+          "source": "7215f006f73a12ae4cf721ce16e146cc5b675a9e78c41da717fe648615bd14fe",
+          "lock": "4d4baa7753f0334ae67ad393885af1aefc47969b5e298105591b65f78849cf08"
+        },
+        "nuxt": {
+          "version": "4.7.1",
+          "source": "a9aac8b8945ba6f45eb8ba1a34fbe7b83408ab55fea1fe8bdc77202aed2e599f",
+          "lock": "550ee3787b18433cf73bb3cb6e633cf4fcf619d0d44aa736065ec070428a9f97"
+        },
+        "react-router": {
+          "version": "8.5.5",
+          "source": "50a0dd2cf53df3053af56ed2135840e16f891a1ab6a875feafe4437b06cef612",
+          "lock": "cb8a1f4a465ff03c2f21bfd5b3358b562c392b9e134020d000a50aa02aa84b50"
+        },
+        "sveltekit": {
+          "version": "3.7.0",
+          "source": "21c7d582aac6e3c2caf77fe385e43fc1e6c7a0cda2de0d0d524781882c577bff",
+          "lock": "79929b2fdee5b65bdb325433d3cd45266015796064467a06e0704ff3654e4f3a"
+        },
+        "vite-react": {
+          "version": "8.4.6",
+          "source": "6febd9be4b1b5ba8608b27fe647bbfb8a496952d0d6c9d7dcb57881324bba7c8",
+          "lock": "f5f8ed98e14b892a8b8c8c3278ce530c02437f15d609946e44e0ecf35f227e83"
+        }
+      }
+    }
+  }
+}

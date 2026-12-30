@@ -1,0 +1,4376 @@
+{
+  "stage": "Seven-framework pilot controls only",
+  "local_registration": "f5e088ca5ef21f18e7445be3570c226946404169dcf89871d9c9f7f51e2fb9c5",
+  "records": [
+    {
+      "task": "content",
+      "attempt": 1,
+      "preflight": {
+        "measurements": {
+          "at": "2026-12-30T05:11:48.308Z",
+          "idle": [
+            {
+              "at": "2026-12-30T05:11:45.291Z",
+              "cpu_pct": 38.7,
+              "available_mib": 23052,
+              "disk_mib": 415653,
+              "package_energy_uj": null,
+              "plugged_in": true,
+              "low_power": false,
+              "thermal": "nominal"
+            },
+            {
+              "at": "2026-12-30T05:11:46.294Z",
+              "cpu_pct": 35.0,
+              "available_mib": 23069,
+              "disk_mib": 415589,
+              "package_energy_uj": null,
+              "plugged_in": true,
+              "low_power": false,
+              "thermal": "nominal"
+            },
+            {
+              "at": "2026-12-30T05:11:47.303Z",
+              "cpu_pct": 35.4,
+              "available_mib": 23070,
+              "disk_mib": 415588,
+              "package_energy_uj": null,
+              "plugged_in": true,
+              "low_power": false,
+              "thermal": "nominal"
+            }
+          ],
+          "profile": "local",
+          "probes": [
+            {
+              "instrumented": false,
+              "mutations": [
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.8000000715255737
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6000000238418579
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6999999284744263
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6000000238418579
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6000000238418579
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.5
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.5
+                }
+              ]
+            },
+            {
+              "instrumented": true,
+              "ready_ms": 13.800000071525574,
+              "lcp_ms": null,
+              "navigation": "navigate",
+              "resources": [
+                {
+                  "path": "/",
+                  "kind": "document",
+                  "bytes": 1794,
+                  "body": 1494,
+                  "decoded": 1494
+                }
+              ],
+              "requests": 1,
+              "transfer_bytes": 1794,
+              "body_bytes": 1494,
+              "document_ms": 1,
+              "dom_loaded_ms": 6.700000047683716,
+              "fcp_ms": null,
+              "ttfb_ms": 0.8000000715255737,
+              "interactions": [
+                {
+                  "action": "instant",
+                  "start": 46.200000047683716,
+                  "dispatch": 46.60000002384186,
+                  "before": "0",
+                  "click": 46.800000071525574,
+                  "commit": 46.800000071525574,
+                  "revision": 1,
+                  "output": "Updated",
+                  "handlerEnd": 46.800000071525574,
+                  "present": 81.40000009536743,
+                  "settled": 95.40000009536743,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 128.90000009536743,
+                  "dispatch": 129,
+                  "before": "1",
+                  "click": 129.10000002384186,
+                  "handlerEnd": 129.20000004768372,
+                  "commit": 181.30000007152557,
+                  "revision": 2,
+                  "output": "Updated",
+                  "present": 195.80000007152557,
+                  "settled": 212.20000004768372,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "instant",
+                  "start": 246.30000007152557,
+                  "dispatch": 246.60000002384186,
+                  "before": "2",
+                  "click": 246.70000004768372,
+                  "commit": 246.80000007152557,
+                  "revision": 3,
+                  "output": "Updated",
+                  "handlerEnd": 246.80000007152557,
+                  "present": 262.40000009536743,
+                  "settled": 277.90000009536743,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 314.10000002384186,
+                  "dispatch": 314.2000000476837,
+                  "before": "3",
+                  "click": 314.40000009536743,
+                  "handlerEnd": 314.40000009536743,
+                  "commit": 367.2000000476837,
+                  "revision": 4,
+                  "output": "Updated",
+                  "present": 379.5,
+                  "settled": 394.7000000476837,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "instant",
+                  "start": 430.5,
+                  "dispatch": 430.90000009536743,
+                  "before": "4",
+                  "click": 431.5,
+                  "commit": 431.60000002384186,
+                  "revision": 5,
+                  "output": "Updated",
+                  "handlerEnd": 431.60000002384186,
+                  "present": 446.2000000476837,
+                  "settled": 461.7000000476837,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 497.2000000476837,
+                  "dispatch": 497.5,
+                  "before": "5",
+                  "click": 497.8000000715256,
+                  "handlerEnd": 497.8000000715256,
+                  "commit": 550.1000000238419,
+                  "revision": 6,
+                  "output": "Updated",
+                  "present": 563,
+                  "settled": 579,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                }
+              ],
+              "mutations": [
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.399999976158142
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.100000023841858
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.2999999523162842
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.1999999284744263
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.5
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.399999976158142
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.1999999284744263
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.3000000715255737
+                }
+              ]
+            },
+            {
+              "instrumented": true,
+              "ready_ms": 14,
+              "lcp_ms": null,
+              "navigation": "navigate",
+              "resources": [
+                {
+                  "path": "/",
+                  "kind": "document",
+                  "bytes": 1794,
+                  "body": 1494,
+                  "decoded": 1494
+                }
+              ],
+              "requests": 1,
+              "transfer_bytes": 1794,
+              "body_bytes": 1494,
+              "document_ms": 1.100000023841858,
+              "dom_loaded_ms": 6.600000023841858,
+              "fcp_ms": null,
+              "ttfb_ms": 1,
+              "interactions": [
+                {
+                  "action": "instant",
+                  "start": 54.800000071525574,
+                  "dispatch": 55.10000002384186,
+                  "before": "0",
+                  "click": 55.300000071525574,
+                  "commit": 55.300000071525574,
+                  "revision": 1,
+                  "output": "Updated",
+                  "handlerEnd": 55.300000071525574,
+                  "present": 88.20000004768372,
+                  "settled": 103.30000007152557,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 137.89999997615814,
+                  "dispatch": 138.10000002384186,
+                  "before": "1",
+                  "click": 138.30000007152557,
+                  "handlerEnd": 138.30000007152557,
+                  "commit": 188.5,
+                  "revision": 2,
+                  "output": "Updated",
+                  "present": 203.60000002384186,
+                  "settled": 219.89999997615814,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "instant",
+                  "start": 255.39999997615814,
+                  "dispatch": 255.60000002384186,
+                  "before": "2",
+                  "click": 255.80000007152557,
+                  "commit": 255.80000007152557,
+                  "revision": 3,
+                  "output": "Updated",
+                  "handlerEnd": 255.80000007152557,
+                  "present": 270.3000000715256,
+                  "settled": 285.2000000476837,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 322.7000000476837,
+                  "dispatch": 323.10000002384186,
+                  "before": "3",
+                  "click": 323.39999997615814,
+                  "handlerEnd": 323.39999997615814,
+                  "commit": 375.60000002384186,
+                  "revision": 4,
+                  "output": "Updated",
+                  "present": 387.5,
+                  "settled": 403.8000000715256,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "instant",
+                  "start": 437.8000000715256,
+                  "dispatch": 438.10000002384186,
+                  "before": "4",
+                  "click": 438.2000000476837,
+                  "commit": 438.2000000476837,
+                  "revision": 5,
+                  "output": "Updated",
+                  "handlerEnd": 438.2000000476837,
+                  "present": 453.60000002384186,
+                  "settled": 470,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 503.5,
+                  "dispatch": 503.8000000715256,
+                  "before": "5",
+                  "click": 504.10000002384186,
+                  "handlerEnd": 504.10000002384186,
+                  "commit": 555.3000000715256,
+                  "revision": 6,
+                  "output": "Updated",
+                  "present": 571.1000000238419,
+                  "settled": 586.8999999761581,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                }
+              ],
+              "mutations": [
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.8000000715255737
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.7999999523162842
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.399999976158142
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.5
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.2999999523162842
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.399999976158142
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.2999999523162842
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.2000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.100000023841858
+                }
+              ]
+            },
+            {
+              "instrumented": false,
+              "mutations": [
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6999999284744263
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7999999523162842
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7999999523162842
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.8000000715255737
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6999999284744263
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6999999284744263
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6000000238418579
+                }
+              ]
+            }
+          ],
+          "machine": {
+            "device": "mac-arm64",
+            "system": "Darwin",
+            "os": "27.2.1",
+            "architecture": "arm64",
+            "cpu": "Apple M5 Pro",
+            "cores": 18,
+            "ram_mib": 49152,
+            "engine": "chromium",
+            "browser": "161.0.8219.4",
+            "graphics": {
+              "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+              "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+              "compositing": "disabled_software",
+              "rasterization": "disabled_software"
+            },
+            "npm": "12.2.3",
+            "python": "3.14.11",
+            "node": "v26.15.1",
+            "playwright": "1.66.1",
+            "psutil": "7.2.2",
+            "presentation": "headless",
+            "viewport": [
+              1366,
+              768,
+              1
+            ],
+            "locale": "en-US",
+            "zone": "UTC"
+          },
+          "network": {
+            "ping": {
+              "len": 1,
+              "ms": 1.100000023841858
+            },
+            "down": {
+              "len": 524288,
+              "ms": 1.1999999284744263
+            },
+            "up": {
+              "len": 1,
+              "ms": 2.100000023841858
+            }
+          },
+          "frames": [
+            16.699999999999996,
+            16.700000000000003,
+            16.599999999999994,
+            16.700000000000003,
+            16.700000000000003,
+            16.599999999999994,
+            16.700000000000017,
+            16.599999999999994,
+            16.69999999999999,
+            16.700000000000017,
+            16.69999999999999,
+            16.69999999999999,
+            16.600000000000023,
+            16.69999999999999,
+            16.69999999999999,
+            16.600000000000023,
+            16.599999999999966,
+            16.80000000000001,
+            16.600000000000023,
+            16.599999999999966,
+            16.700000000000045,
+            16.599999999999966,
+            16.69999999999999,
+            16.700000000000045,
+            16.69999999999999,
+            16.599999999999966,
+            16.700000000000045,
+            16.69999999999999,
+            16.69999999999999,
+            16.600000000000023
+          ],
+          "stalled": [
+            16.699999999999932,
+            16.700000000000045,
+            16.600000000000023,
+            66.79999999999995,
+            16.600000000000023,
+            16.699999999999932,
+            16.700000000000045,
+            16.600000000000023,
+            16.699999999999932,
+            16.600000000000023,
+            16.700000000000045,
+            16.699999999999932
+          ],
+          "cpu": {
+            "elapsed": 100,
+            "iterations": 1315013,
+            "measured": 102.26387000000003
+          },
+          "retained": [
+            16777216,
+            33554432,
+            50331648
+          ],
+          "memory": [
+            304.1875,
+            320.40625,
+            336.578125,
+            352.796875
+          ]
+        },
+        "checks": {
+          "issues": [
+            "background activity"
+          ],
+          "idle_peak_pct": 38.7,
+          "host_limits": {
+            "idle_cpu_pct": 25,
+            "ready_ms": [
+              0,
+              250
+            ],
+            "frame_ms": [
+              14.166666666666668,
+              19.166666666666668
+            ]
+          },
+          "observer_ms": 0.6500000953674316,
+          "ready_ms": 13.900000035762787,
+          "delay_ms": 52.19999998807907,
+          "visible_delay_ms": 49.59999990463257,
+          "memory_mib": 48.609375,
+          "frame_ms": 16.69999999999999
+        }
+      },
+      "outcome": "Stopped before session"
+    },
+    {
+      "task": "content",
+      "attempt": 1,
+      "preflight": {
+        "measurements": {
+          "at": "2026-12-30T05:24:58.959Z",
+          "idle": [
+            {
+              "at": "2026-12-30T05:24:55.934Z",
+              "cpu_pct": 8.4,
+              "available_mib": 23390,
+              "disk_mib": 414222,
+              "package_energy_uj": null,
+              "plugged_in": true,
+              "low_power": false,
+              "thermal": "nominal"
+            },
+            {
+              "at": "2026-12-30T05:24:56.943Z",
+              "cpu_pct": 9.0,
+              "available_mib": 23378,
+              "disk_mib": 414222,
+              "package_energy_uj": null,
+              "plugged_in": true,
+              "low_power": false,
+              "thermal": "nominal"
+            },
+            {
+              "at": "2026-12-30T05:24:57.951Z",
+              "cpu_pct": 8.9,
+              "available_mib": 23378,
+              "disk_mib": 414222,
+              "package_energy_uj": null,
+              "plugged_in": true,
+              "low_power": false,
+              "thermal": "nominal"
+            }
+          ],
+          "profile": "local",
+          "probes": [
+            {
+              "instrumented": false,
+              "mutations": [
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.5999999046325684
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6000000238418579
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7999999523162842
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6000000238418579
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6000000238418579
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                }
+              ]
+            },
+            {
+              "instrumented": true,
+              "ready_ms": 10.800000071525574,
+              "lcp_ms": null,
+              "navigation": "navigate",
+              "resources": [
+                {
+                  "path": "/",
+                  "kind": "document",
+                  "bytes": 1794,
+                  "body": 1494,
+                  "decoded": 1494
+                }
+              ],
+              "requests": 1,
+              "transfer_bytes": 1794,
+              "body_bytes": 1494,
+              "document_ms": 0.9000000953674316,
+              "dom_loaded_ms": 3.700000047683716,
+              "fcp_ms": null,
+              "ttfb_ms": 0.8000000715255737,
+              "interactions": [
+                {
+                  "action": "instant",
+                  "start": 51.5,
+                  "dispatch": 51.90000009536743,
+                  "before": "0",
+                  "click": 52.40000009536743,
+                  "commit": 52.40000009536743,
+                  "revision": 1,
+                  "output": "Updated",
+                  "handlerEnd": 52.40000009536743,
+                  "present": 85.40000009536743,
+                  "settled": 99.60000002384186,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 133.5,
+                  "dispatch": 133.60000002384186,
+                  "before": "1",
+                  "click": 133.70000004768372,
+                  "handlerEnd": 133.70000004768372,
+                  "commit": 185.70000004768372,
+                  "revision": 2,
+                  "output": "Updated",
+                  "present": 198.20000004768372,
+                  "settled": 215.5,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "instant",
+                  "start": 251.20000004768372,
+                  "dispatch": 251.40000009536743,
+                  "before": "2",
+                  "click": 251.60000002384186,
+                  "commit": 251.60000002384186,
+                  "revision": 3,
+                  "output": "Updated",
+                  "handlerEnd": 251.60000002384186,
+                  "present": 266.7000000476837,
+                  "settled": 282,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 317.2000000476837,
+                  "dispatch": 317.5,
+                  "before": "3",
+                  "click": 317.60000002384186,
+                  "handlerEnd": 317.7000000476837,
+                  "commit": 368.8000000715256,
+                  "revision": 4,
+                  "output": "Updated",
+                  "present": 383.40000009536743,
+                  "settled": 399.90000009536743,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "instant",
+                  "start": 435.8000000715256,
+                  "dispatch": 436.2000000476837,
+                  "before": "4",
+                  "click": 436.5,
+                  "commit": 436.5,
+                  "revision": 5,
+                  "output": "Updated",
+                  "handlerEnd": 436.5,
+                  "present": 450,
+                  "settled": 465.90000009536743,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 502.60000002384186,
+                  "dispatch": 502.90000009536743,
+                  "before": "5",
+                  "click": 503.10000002384186,
+                  "handlerEnd": 503.2000000476837,
+                  "commit": 553.7000000476837,
+                  "revision": 6,
+                  "output": "Updated",
+                  "present": 565.4000000953674,
+                  "settled": 582.7000000476837,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                }
+              ],
+              "mutations": [
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 2
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.899999976158142
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.600000023841858
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.5
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.399999976158142
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.5
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.399999976158142
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.1999999284744263
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.2000000476837158
+                }
+              ]
+            },
+            {
+              "instrumented": true,
+              "ready_ms": 11.700000047683716,
+              "lcp_ms": null,
+              "navigation": "navigate",
+              "resources": [
+                {
+                  "path": "/",
+                  "kind": "document",
+                  "bytes": 1794,
+                  "body": 1494,
+                  "decoded": 1494
+                }
+              ],
+              "requests": 1,
+              "transfer_bytes": 1794,
+              "body_bytes": 1494,
+              "document_ms": 1,
+              "dom_loaded_ms": 4,
+              "fcp_ms": null,
+              "ttfb_ms": 0.8999999761581421,
+              "interactions": [
+                {
+                  "action": "instant",
+                  "start": 50.300000071525574,
+                  "dispatch": 50.700000047683716,
+                  "before": "0",
+                  "click": 51,
+                  "commit": 51,
+                  "revision": 1,
+                  "output": "Updated",
+                  "handlerEnd": 51,
+                  "present": 85.80000007152557,
+                  "settled": 85.80000007152557,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 116.30000007152557,
+                  "dispatch": 116.39999997615814,
+                  "before": "1",
+                  "click": 116.5,
+                  "handlerEnd": 116.60000002384186,
+                  "commit": 168.89999997615814,
+                  "revision": 2,
+                  "output": "Updated",
+                  "present": 181.89999997615814,
+                  "settled": 199,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "instant",
+                  "start": 234.20000004768372,
+                  "dispatch": 234.39999997615814,
+                  "before": "2",
+                  "click": 234.60000002384186,
+                  "commit": 234.70000004768372,
+                  "revision": 3,
+                  "output": "Updated",
+                  "handlerEnd": 234.70000004768372,
+                  "present": 248.5,
+                  "settled": 265.5,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 300.7000000476837,
+                  "dispatch": 300.89999997615814,
+                  "before": "3",
+                  "click": 301.10000002384186,
+                  "handlerEnd": 301.2000000476837,
+                  "commit": 353.3000000715256,
+                  "revision": 4,
+                  "output": "Updated",
+                  "present": 366.2000000476837,
+                  "settled": 382.39999997615814,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "instant",
+                  "start": 416.10000002384186,
+                  "dispatch": 416.3000000715256,
+                  "before": "4",
+                  "click": 416.39999997615814,
+                  "commit": 416.39999997615814,
+                  "revision": 5,
+                  "output": "Updated",
+                  "handlerEnd": 416.39999997615814,
+                  "present": 431.39999997615814,
+                  "settled": 447.2000000476837,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 483.60000002384186,
+                  "dispatch": 483.89999997615814,
+                  "before": "5",
+                  "click": 484,
+                  "handlerEnd": 484,
+                  "commit": 534.8999999761581,
+                  "revision": 6,
+                  "output": "Updated",
+                  "present": 548,
+                  "settled": 565.3000000715256,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                }
+              ],
+              "mutations": [
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.899999976158142
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.5
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.600000023841858
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.600000023841858
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.5
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.2999999523162842
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.2999999523162842
+                }
+              ]
+            },
+            {
+              "instrumented": false,
+              "mutations": [
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6999999284744263
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6999999284744263
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6999999284744263
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.8000000715255737
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7999999523162842
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.8000000715255737
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6999999284744263
+                }
+              ]
+            }
+          ],
+          "machine": {
+            "device": "mac-arm64",
+            "system": "Darwin",
+            "os": "27.2.1",
+            "architecture": "arm64",
+            "cpu": "Apple M5 Pro",
+            "cores": 18,
+            "ram_mib": 49152,
+            "engine": "chromium",
+            "browser": "161.0.8219.4",
+            "graphics": {
+              "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+              "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+              "compositing": "disabled_software",
+              "rasterization": "disabled_software"
+            },
+            "npm": "12.2.3",
+            "python": "3.14.11",
+            "node": "v26.15.1",
+            "playwright": "1.66.1",
+            "psutil": "7.2.2",
+            "presentation": "headless",
+            "viewport": [
+              1366,
+              768,
+              1
+            ],
+            "locale": "en-US",
+            "zone": "UTC"
+          },
+          "network": {
+            "ping": {
+              "len": 1,
+              "ms": 3.5
+            },
+            "down": {
+              "len": 524288,
+              "ms": 1.100000023841858
+            },
+            "up": {
+              "len": 1,
+              "ms": 2.100000023841858
+            }
+          },
+          "frames": [
+            16.6,
+            16.799999999999997,
+            16.599999999999994,
+            16.700000000000003,
+            16.700000000000003,
+            16.599999999999994,
+            16.700000000000017,
+            16.599999999999994,
+            16.69999999999999,
+            16.599999999999994,
+            16.700000000000017,
+            16.69999999999999,
+            16.599999999999994,
+            16.80000000000001,
+            16.600000000000023,
+            16.69999999999999,
+            16.599999999999966,
+            16.700000000000045,
+            16.69999999999999,
+            16.599999999999966,
+            16.700000000000045,
+            16.599999999999966,
+            16.69999999999999,
+            16.600000000000023,
+            16.69999999999999,
+            16.69999999999999,
+            16.700000000000045,
+            16.69999999999999,
+            16.599999999999966,
+            16.700000000000045
+          ],
+          "stalled": [
+            16.700000000000045,
+            16.5,
+            16.799999999999955,
+            66.60000000000002,
+            16.700000000000045,
+            16.600000000000023,
+            16.699999999999932,
+            16.600000000000023,
+            16.799999999999955,
+            16.600000000000023,
+            16.700000000000045,
+            16.699999999999932
+          ],
+          "cpu": {
+            "elapsed": 100,
+            "iterations": 1318482,
+            "measured": 102.32612000000002
+          },
+          "retained": [
+            16777216,
+            33554432,
+            50331648
+          ],
+          "memory": [
+            304.09375,
+            320.5,
+            336.515625,
+            352.75
+          ]
+        },
+        "checks": {
+          "issues": [],
+          "idle_peak_pct": 9.0,
+          "host_limits": {
+            "idle_cpu_pct": 25,
+            "ready_ms": [
+              0,
+              250
+            ],
+            "frame_ms": [
+              14.166666666666668,
+              19.166666666666668
+            ]
+          },
+          "observer_ms": 0.7999999523162842,
+          "ready_ms": 11.250000059604645,
+          "delay_ms": 51.60000002384186,
+          "visible_delay_ms": 48.8500000834465,
+          "memory_mib": 48.65625,
+          "frame_ms": 16.69999999999999
+        }
+      },
+      "outcome": "Completed",
+      "summary": {
+        "status": "experimental",
+        "plan": "52db77855ff56d0a55b9d6827b8497029844708832f45b181a2700eccddb421b",
+        "issues": [],
+        "slots": 98,
+        "summary": "ede66b5a7e39ad60bb904cc815bbcbbd214bc6686fef453bfa446821157c29ab"
+      }
+    },
+    {
+      "task": "commerce",
+      "attempt": 1,
+      "preflight": {
+        "measurements": {
+          "at": "2026-12-30T05:44:26.796Z",
+          "idle": [
+            {
+              "at": "2026-12-30T05:44:23.770Z",
+              "cpu_pct": 7.3,
+              "available_mib": 23493,
+              "disk_mib": 414201,
+              "package_energy_uj": null,
+              "plugged_in": true,
+              "low_power": false,
+              "thermal": "nominal"
+            },
+            {
+              "at": "2026-12-30T05:44:24.778Z",
+              "cpu_pct": 9.5,
+              "available_mib": 23467,
+              "disk_mib": 414201,
+              "package_energy_uj": null,
+              "plugged_in": true,
+              "low_power": false,
+              "thermal": "nominal"
+            },
+            {
+              "at": "2026-12-30T05:44:25.785Z",
+              "cpu_pct": 7.5,
+              "available_mib": 23467,
+              "disk_mib": 414201,
+              "package_energy_uj": null,
+              "plugged_in": true,
+              "low_power": false,
+              "thermal": "nominal"
+            }
+          ],
+          "profile": "local",
+          "probes": [
+            {
+              "instrumented": false,
+              "mutations": [
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6000000238418579
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6000000238418579
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.5999999046325684
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.5
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6999999284744263
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6000000238418579
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6000000238418579
+                }
+              ]
+            },
+            {
+              "instrumented": true,
+              "ready_ms": 10.700000047683716,
+              "lcp_ms": null,
+              "navigation": "navigate",
+              "resources": [
+                {
+                  "path": "/",
+                  "kind": "document",
+                  "bytes": 1794,
+                  "body": 1494,
+                  "decoded": 1494
+                }
+              ],
+              "requests": 1,
+              "transfer_bytes": 1794,
+              "body_bytes": 1494,
+              "document_ms": 1,
+              "dom_loaded_ms": 3.700000047683716,
+              "fcp_ms": null,
+              "ttfb_ms": 0.8000000715255737,
+              "interactions": [
+                {
+                  "action": "instant",
+                  "start": 54.89999997615814,
+                  "dispatch": 55.200000047683716,
+                  "before": "0",
+                  "click": 55.39999997615814,
+                  "commit": 55.5,
+                  "revision": 1,
+                  "output": "Updated",
+                  "handlerEnd": 55.5,
+                  "present": 87.89999997615814,
+                  "settled": 88,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 120.89999997615814,
+                  "dispatch": 121,
+                  "before": "1",
+                  "click": 121.20000004768372,
+                  "handlerEnd": 121.20000004768372,
+                  "commit": 173.20000004768372,
+                  "revision": 2,
+                  "output": "Updated",
+                  "present": 184.89999997615814,
+                  "settled": 202.70000004768372,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "instant",
+                  "start": 238,
+                  "dispatch": 238.39999997615814,
+                  "before": "2",
+                  "click": 238.60000002384186,
+                  "commit": 238.60000002384186,
+                  "revision": 3,
+                  "output": "Updated",
+                  "handlerEnd": 238.70000004768372,
+                  "present": 253.39999997615814,
+                  "settled": 269.5,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 304.8000000715256,
+                  "dispatch": 305.10000002384186,
+                  "before": "3",
+                  "click": 305.39999997615814,
+                  "handlerEnd": 305.39999997615814,
+                  "commit": 358,
+                  "revision": 4,
+                  "output": "Updated",
+                  "present": 370,
+                  "settled": 384.39999997615814,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "instant",
+                  "start": 420.3000000715256,
+                  "dispatch": 420.8000000715256,
+                  "before": "4",
+                  "click": 421,
+                  "commit": 421.10000002384186,
+                  "revision": 5,
+                  "output": "Updated",
+                  "handlerEnd": 421.10000002384186,
+                  "present": 436.3000000715256,
+                  "settled": 451.10000002384186,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 488.60000002384186,
+                  "dispatch": 489,
+                  "before": "5",
+                  "click": 489.2000000476837,
+                  "handlerEnd": 489.2000000476837,
+                  "commit": 540,
+                  "revision": 6,
+                  "output": "Updated",
+                  "present": 553.3999999761581,
+                  "settled": 568.1000000238419,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                }
+              ],
+              "mutations": [
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 2
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 2
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.5
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.399999976158142
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.399999976158142
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.5
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.2000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.100000023841858
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.2000000476837158
+                }
+              ]
+            },
+            {
+              "instrumented": true,
+              "ready_ms": 11.700000047683716,
+              "lcp_ms": null,
+              "navigation": "navigate",
+              "resources": [
+                {
+                  "path": "/",
+                  "kind": "document",
+                  "bytes": 1794,
+                  "body": 1494,
+                  "decoded": 1494
+                }
+              ],
+              "requests": 1,
+              "transfer_bytes": 1794,
+              "body_bytes": 1494,
+              "document_ms": 0.8999999761581421,
+              "dom_loaded_ms": 3.8000000715255737,
+              "fcp_ms": null,
+              "ttfb_ms": 0.8000000715255737,
+              "interactions": [
+                {
+                  "action": "instant",
+                  "start": 51.60000002384186,
+                  "dispatch": 51.89999997615814,
+                  "before": "0",
+                  "click": 52.200000047683716,
+                  "commit": 52.200000047683716,
+                  "revision": 1,
+                  "output": "Updated",
+                  "handlerEnd": 52.300000071525574,
+                  "present": 85.60000002384186,
+                  "settled": 98.39999997615814,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 134.30000007152557,
+                  "dispatch": 134.5,
+                  "before": "1",
+                  "click": 134.60000002384186,
+                  "handlerEnd": 134.70000004768372,
+                  "commit": 187.30000007152557,
+                  "revision": 2,
+                  "output": "Updated",
+                  "present": 200.30000007152557,
+                  "settled": 215.10000002384186,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "instant",
+                  "start": 252.5,
+                  "dispatch": 252.89999997615814,
+                  "before": "2",
+                  "click": 253.20000004768372,
+                  "commit": 253.30000007152557,
+                  "revision": 3,
+                  "output": "Updated",
+                  "handlerEnd": 253.30000007152557,
+                  "present": 267,
+                  "settled": 282.39999997615814,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 318.10000002384186,
+                  "dispatch": 318.39999997615814,
+                  "before": "3",
+                  "click": 318.7000000476837,
+                  "handlerEnd": 318.7000000476837,
+                  "commit": 371.5,
+                  "revision": 4,
+                  "output": "Updated",
+                  "present": 384,
+                  "settled": 399.60000002384186,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "instant",
+                  "start": 435.39999997615814,
+                  "dispatch": 435.60000002384186,
+                  "before": "4",
+                  "click": 435.7000000476837,
+                  "commit": 435.8000000715256,
+                  "revision": 5,
+                  "output": "Updated",
+                  "handlerEnd": 435.8000000715256,
+                  "present": 448.60000002384186,
+                  "settled": 466.60000002384186,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 502.3000000715256,
+                  "dispatch": 502.60000002384186,
+                  "before": "5",
+                  "click": 502.89999997615814,
+                  "handlerEnd": 502.89999997615814,
+                  "commit": 555.6000000238419,
+                  "revision": 6,
+                  "output": "Updated",
+                  "present": 567.7000000476837,
+                  "settled": 583.7000000476837,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                }
+              ],
+              "mutations": [
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.7999999523162842
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.8000000715255737
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.8000000715255737
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.600000023841858
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.5
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.3000000715255737
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.399999976158142
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.2999999523162842
+                }
+              ]
+            },
+            {
+              "instrumented": false,
+              "mutations": [
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7999999523162842
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7999999523162842
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7999999523162842
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7999999523162842
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6000000238418579
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6999999284744263
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.8000000715255737
+                }
+              ]
+            }
+          ],
+          "machine": {
+            "device": "mac-arm64",
+            "system": "Darwin",
+            "os": "27.2.1",
+            "architecture": "arm64",
+            "cpu": "Apple M5 Pro",
+            "cores": 18,
+            "ram_mib": 49152,
+            "engine": "chromium",
+            "browser": "161.0.8219.4",
+            "graphics": {
+              "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+              "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+              "compositing": "disabled_software",
+              "rasterization": "disabled_software"
+            },
+            "npm": "12.2.3",
+            "python": "3.14.11",
+            "node": "v26.15.1",
+            "playwright": "1.66.1",
+            "psutil": "7.2.2",
+            "presentation": "headless",
+            "viewport": [
+              1366,
+              768,
+              1
+            ],
+            "locale": "en-US",
+            "zone": "UTC"
+          },
+          "network": {
+            "ping": {
+              "len": 1,
+              "ms": 1.2000000476837158
+            },
+            "down": {
+              "len": 524288,
+              "ms": 1.100000023841858
+            },
+            "up": {
+              "len": 1,
+              "ms": 2
+            }
+          },
+          "frames": [
+            16.700000000000003,
+            16.699999999999996,
+            16.700000000000003,
+            16.599999999999994,
+            16.60000000000001,
+            16.799999999999997,
+            16.5,
+            16.80000000000001,
+            16.599999999999994,
+            16.599999999999994,
+            16.69999999999999,
+            16.700000000000017,
+            16.69999999999999,
+            16.599999999999994,
+            16.80000000000001,
+            16.600000000000023,
+            16.599999999999966,
+            16.80000000000001,
+            16.600000000000023,
+            16.599999999999966,
+            16.69999999999999,
+            16.700000000000045,
+            16.69999999999999,
+            16.599999999999966,
+            16.700000000000045,
+            16.69999999999999,
+            16.599999999999966,
+            16.700000000000045,
+            16.69999999999999,
+            16.599999999999966
+          ],
+          "stalled": [
+            16.600000000000023,
+            16.699999999999932,
+            16.700000000000045,
+            66.60000000000002,
+            16.699999999999932,
+            16.600000000000023,
+            16.799999999999955,
+            16.600000000000023,
+            16.600000000000023,
+            16.700000000000045,
+            16.699999999999932,
+            16.700000000000045
+          ],
+          "cpu": {
+            "elapsed": 100,
+            "iterations": 1342281,
+            "measured": 102.14695199999998
+          },
+          "retained": [
+            16777216,
+            33554432,
+            50331648
+          ],
+          "memory": [
+            303.875,
+            320.125,
+            336.296875,
+            352.546875
+          ]
+        },
+        "checks": {
+          "issues": [],
+          "idle_peak_pct": 9.5,
+          "host_limits": {
+            "idle_cpu_pct": 25,
+            "ready_ms": [
+              0,
+              250
+            ],
+            "frame_ms": [
+              14.166666666666668,
+              19.166666666666668
+            ]
+          },
+          "observer_ms": 0.800000011920929,
+          "ready_ms": 11.200000047683716,
+          "delay_ms": 52.60000002384186,
+          "visible_delay_ms": 49.299999952316284,
+          "memory_mib": 48.671875,
+          "frame_ms": 16.69999999999999
+        }
+      },
+      "outcome": "Completed",
+      "summary": {
+        "status": "experimental",
+        "plan": "842faba4e52c7f9ac97d9f6f13fd621680edbaa8b59969c893668ee16af447a4",
+        "issues": [],
+        "slots": 98,
+        "summary": "d58bc61f85d91d477239c7f2b9f580d5d3bfb3368c25be8a124690801c1be95d"
+      }
+    },
+    {
+      "task": "dashboard",
+      "attempt": 1,
+      "preflight": {
+        "measurements": {
+          "at": "2026-12-30T06:03:57.892Z",
+          "idle": [
+            {
+              "at": "2026-12-30T06:03:54.873Z",
+              "cpu_pct": 7.6,
+              "available_mib": 23544,
+              "disk_mib": 415156,
+              "package_energy_uj": null,
+              "plugged_in": true,
+              "low_power": false,
+              "thermal": "nominal"
+            },
+            {
+              "at": "2026-12-30T06:03:55.881Z",
+              "cpu_pct": 9.3,
+              "available_mib": 23518,
+              "disk_mib": 415156,
+              "package_energy_uj": null,
+              "plugged_in": true,
+              "low_power": false,
+              "thermal": "nominal"
+            },
+            {
+              "at": "2026-12-30T06:03:56.892Z",
+              "cpu_pct": 8.0,
+              "available_mib": 23518,
+              "disk_mib": 415156,
+              "package_energy_uj": null,
+              "plugged_in": true,
+              "low_power": false,
+              "thermal": "nominal"
+            }
+          ],
+          "profile": "local",
+          "probes": [
+            {
+              "instrumented": false,
+              "mutations": [
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7999999523162842
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.5
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.5999999046325684
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.5999999046325684
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6999999284744263
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                }
+              ]
+            },
+            {
+              "instrumented": true,
+              "ready_ms": 10.800000071525574,
+              "lcp_ms": null,
+              "navigation": "navigate",
+              "resources": [
+                {
+                  "path": "/",
+                  "kind": "document",
+                  "bytes": 1794,
+                  "body": 1494,
+                  "decoded": 1494
+                }
+              ],
+              "requests": 1,
+              "transfer_bytes": 1794,
+              "body_bytes": 1494,
+              "document_ms": 1,
+              "dom_loaded_ms": 3.700000047683716,
+              "fcp_ms": null,
+              "ttfb_ms": 1,
+              "interactions": [
+                {
+                  "action": "instant",
+                  "start": 54.90000009536743,
+                  "dispatch": 55.300000071525574,
+                  "before": "0",
+                  "click": 55.5,
+                  "commit": 55.5,
+                  "revision": 1,
+                  "output": "Updated",
+                  "handlerEnd": 55.5,
+                  "present": 88.60000002384186,
+                  "settled": 88.70000004768372,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 120.80000007152557,
+                  "dispatch": 120.90000009536743,
+                  "before": "1",
+                  "click": 121,
+                  "handlerEnd": 121,
+                  "commit": 172.90000009536743,
+                  "revision": 2,
+                  "output": "Updated",
+                  "present": 186.5,
+                  "settled": 202.90000009536743,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "instant",
+                  "start": 237.40000009536743,
+                  "dispatch": 237.5,
+                  "before": "2",
+                  "click": 237.70000004768372,
+                  "commit": 237.80000007152557,
+                  "revision": 3,
+                  "output": "Updated",
+                  "handlerEnd": 237.80000007152557,
+                  "present": 253.10000002384186,
+                  "settled": 269.5,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 304.90000009536743,
+                  "dispatch": 305.10000002384186,
+                  "before": "3",
+                  "click": 305.60000002384186,
+                  "handlerEnd": 305.60000002384186,
+                  "commit": 356.90000009536743,
+                  "revision": 4,
+                  "output": "Updated",
+                  "present": 370.3000000715256,
+                  "settled": 386.5,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "instant",
+                  "start": 422.90000009536743,
+                  "dispatch": 423.40000009536743,
+                  "before": "4",
+                  "click": 423.7000000476837,
+                  "commit": 423.8000000715256,
+                  "revision": 5,
+                  "output": "Updated",
+                  "handlerEnd": 423.8000000715256,
+                  "present": 436.90000009536743,
+                  "settled": 453,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 489.10000002384186,
+                  "dispatch": 489.5,
+                  "before": "5",
+                  "click": 489.8000000715256,
+                  "handlerEnd": 489.8000000715256,
+                  "commit": 542,
+                  "revision": 6,
+                  "output": "Updated",
+                  "present": 553.8000000715256,
+                  "settled": 570,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                }
+              ],
+              "mutations": [
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.8000000715255737
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.8000000715255737
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.399999976158142
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.600000023841858
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.399999976158142
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.399999976158142
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.2999999523162842
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.2000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.100000023841858
+                }
+              ]
+            },
+            {
+              "instrumented": true,
+              "ready_ms": 14.699999928474426,
+              "lcp_ms": null,
+              "navigation": "navigate",
+              "resources": [
+                {
+                  "path": "/",
+                  "kind": "document",
+                  "bytes": 1794,
+                  "body": 1494,
+                  "decoded": 1494
+                }
+              ],
+              "requests": 1,
+              "transfer_bytes": 1794,
+              "body_bytes": 1494,
+              "document_ms": 0.8999999761581421,
+              "dom_loaded_ms": 7,
+              "fcp_ms": null,
+              "ttfb_ms": 0.7999999523162842,
+              "interactions": [
+                {
+                  "action": "instant",
+                  "start": 51.299999952316284,
+                  "dispatch": 51.699999928474426,
+                  "before": "0",
+                  "click": 52,
+                  "commit": 52,
+                  "revision": 1,
+                  "output": "Updated",
+                  "handlerEnd": 52,
+                  "present": 91.69999992847443,
+                  "settled": 99.79999995231628,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 134.5,
+                  "dispatch": 134.69999992847443,
+                  "before": "1",
+                  "click": 134.89999997615814,
+                  "handlerEnd": 134.89999997615814,
+                  "commit": 186.69999992847443,
+                  "revision": 2,
+                  "output": "Updated",
+                  "present": 200.09999990463257,
+                  "settled": 216.5,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "instant",
+                  "start": 251.39999997615814,
+                  "dispatch": 251.59999990463257,
+                  "before": "2",
+                  "click": 251.89999997615814,
+                  "commit": 251.89999997615814,
+                  "revision": 3,
+                  "output": "Updated",
+                  "handlerEnd": 251.89999997615814,
+                  "present": 266.7999999523163,
+                  "settled": 283.1999999284744,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 319.5,
+                  "dispatch": 319.7999999523163,
+                  "before": "3",
+                  "click": 320.09999990463257,
+                  "handlerEnd": 320.09999990463257,
+                  "commit": 372,
+                  "revision": 4,
+                  "output": "Updated",
+                  "present": 384.09999990463257,
+                  "settled": 400.09999990463257,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "instant",
+                  "start": 434.89999997615814,
+                  "dispatch": 435.1999999284744,
+                  "before": "4",
+                  "click": 435.2999999523163,
+                  "commit": 435.2999999523163,
+                  "revision": 5,
+                  "output": "Updated",
+                  "handlerEnd": 435.2999999523163,
+                  "present": 450.1999999284744,
+                  "settled": 466.5,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 501.89999997615814,
+                  "dispatch": 502.09999990463257,
+                  "before": "5",
+                  "click": 502.2999999523163,
+                  "handlerEnd": 502.39999997615814,
+                  "commit": 553.5999999046326,
+                  "revision": 6,
+                  "output": "Updated",
+                  "present": 567.5,
+                  "settled": 583.3999999761581,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                }
+              ],
+              "mutations": [
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.899999976158142
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.5
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.5
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.5
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.5
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.399999976158142
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.100000023841858
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.8999999761581421
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.8999999761581421
+                }
+              ]
+            },
+            {
+              "instrumented": false,
+              "mutations": [
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6999999284744263
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6999999284744263
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.5999999046325684
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7999999523162842
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7999999523162842
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7999999523162842
+                }
+              ]
+            }
+          ],
+          "machine": {
+            "device": "mac-arm64",
+            "system": "Darwin",
+            "os": "27.2.1",
+            "architecture": "arm64",
+            "cpu": "Apple M5 Pro",
+            "cores": 18,
+            "ram_mib": 49152,
+            "engine": "chromium",
+            "browser": "161.0.8219.4",
+            "graphics": {
+              "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+              "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+              "compositing": "disabled_software",
+              "rasterization": "disabled_software"
+            },
+            "npm": "12.2.3",
+            "python": "3.14.11",
+            "node": "v26.15.1",
+            "playwright": "1.66.1",
+            "psutil": "7.2.2",
+            "presentation": "headless",
+            "viewport": [
+              1366,
+              768,
+              1
+            ],
+            "locale": "en-US",
+            "zone": "UTC"
+          },
+          "network": {
+            "ping": {
+              "len": 1,
+              "ms": 1.1999999284744263
+            },
+            "down": {
+              "len": 524288,
+              "ms": 1.100000023841858
+            },
+            "up": {
+              "len": 1,
+              "ms": 2
+            }
+          },
+          "frames": [
+            16.8,
+            16.599999999999994,
+            16.60000000000001,
+            16.799999999999997,
+            16.599999999999994,
+            16.599999999999994,
+            16.700000000000017,
+            16.69999999999999,
+            16.700000000000017,
+            16.69999999999999,
+            16.599999999999994,
+            16.700000000000017,
+            16.69999999999999,
+            16.600000000000023,
+            16.69999999999999,
+            16.599999999999966,
+            16.700000000000045,
+            16.599999999999966,
+            16.69999999999999,
+            16.700000000000045,
+            16.69999999999999,
+            16.599999999999966,
+            16.700000000000045,
+            16.599999999999966,
+            16.69999999999999,
+            16.700000000000045,
+            16.599999999999966,
+            16.69999999999999,
+            16.700000000000045,
+            16.699999999999932
+          ],
+          "stalled": [
+            16.600000000000023,
+            16.799999999999955,
+            16.600000000000023,
+            66.70000000000005,
+            16.600000000000023,
+            16.699999999999932,
+            16.700000000000045,
+            16.600000000000023,
+            16.699999999999932,
+            16.700000000000045,
+            16.699999999999932,
+            16.600000000000023
+          ],
+          "cpu": {
+            "elapsed": 100,
+            "iterations": 1329612,
+            "measured": 102.247282
+          },
+          "retained": [
+            16777216,
+            33554432,
+            50331648
+          ],
+          "memory": [
+            304.390625,
+            320.609375,
+            336.78125,
+            353.0
+          ]
+        },
+        "checks": {
+          "issues": [],
+          "idle_peak_pct": 9.3,
+          "host_limits": {
+            "idle_cpu_pct": 25,
+            "ready_ms": [
+              0,
+              250
+            ],
+            "frame_ms": [
+              14.166666666666668,
+              19.166666666666668
+            ]
+          },
+          "observer_ms": 0.6999999284744263,
+          "ready_ms": 12.75,
+          "delay_ms": 51.85000002384186,
+          "visible_delay_ms": 49.44999998807907,
+          "memory_mib": 48.609375,
+          "frame_ms": 16.69999999999999
+        }
+      },
+      "outcome": "Completed",
+      "summary": {
+        "status": "experimental",
+        "plan": "55df5a0c3b684f1a076495bcac33a32c180aed02886672e8aa186335ff26180d",
+        "issues": [],
+        "slots": 98,
+        "summary": "3eb21b37d31d6f7d9ae0b58f4a072b83260698f0802c82f7f2145febe2b5d37b"
+      }
+    },
+    {
+      "task": "data",
+      "attempt": 1,
+      "preflight": {
+        "measurements": {
+          "at": "2026-12-30T06:23:24.800Z",
+          "idle": [
+            {
+              "at": "2026-12-30T06:23:21.771Z",
+              "cpu_pct": 9.2,
+              "available_mib": 23615,
+              "disk_mib": 415152,
+              "package_energy_uj": null,
+              "plugged_in": true,
+              "low_power": false,
+              "thermal": "nominal"
+            },
+            {
+              "at": "2026-12-30T06:23:22.781Z",
+              "cpu_pct": 8.3,
+              "available_mib": 23615,
+              "disk_mib": 415152,
+              "package_energy_uj": null,
+              "plugged_in": true,
+              "low_power": false,
+              "thermal": "nominal"
+            },
+            {
+              "at": "2026-12-30T06:23:23.790Z",
+              "cpu_pct": 7.9,
+              "available_mib": 23615,
+              "disk_mib": 415152,
+              "package_energy_uj": null,
+              "plugged_in": true,
+              "low_power": false,
+              "thermal": "nominal"
+            }
+          ],
+          "profile": "local",
+          "probes": [
+            {
+              "instrumented": false,
+              "mutations": [
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6000000238418579
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6000000238418579
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6000000238418579
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.5999999046325684
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.5999999046325684
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6999999284744263
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6000000238418579
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6000000238418579
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6000000238418579
+                }
+              ]
+            },
+            {
+              "instrumented": true,
+              "ready_ms": 10.299999952316284,
+              "lcp_ms": null,
+              "navigation": "navigate",
+              "resources": [
+                {
+                  "path": "/",
+                  "kind": "document",
+                  "bytes": 1794,
+                  "body": 1494,
+                  "decoded": 1494
+                }
+              ],
+              "requests": 1,
+              "transfer_bytes": 1794,
+              "body_bytes": 1494,
+              "document_ms": 0.8999999761581421,
+              "dom_loaded_ms": 3.5,
+              "fcp_ms": null,
+              "ttfb_ms": 0.7000000476837158,
+              "interactions": [
+                {
+                  "action": "instant",
+                  "start": 46.89999997615814,
+                  "dispatch": 47.200000047683716,
+                  "before": "0",
+                  "click": 47.5,
+                  "commit": 47.5,
+                  "revision": 1,
+                  "output": "Updated",
+                  "handlerEnd": 47.5,
+                  "present": 85.39999997615814,
+                  "settled": 95.20000004768372,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 129.89999997615814,
+                  "dispatch": 130,
+                  "before": "1",
+                  "click": 130.20000004768372,
+                  "handlerEnd": 130.20000004768372,
+                  "commit": 181.20000004768372,
+                  "revision": 2,
+                  "output": "Updated",
+                  "present": 195.60000002384186,
+                  "settled": 212,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "instant",
+                  "start": 246.79999995231628,
+                  "dispatch": 247,
+                  "before": "2",
+                  "click": 247.20000004768372,
+                  "commit": 247.29999995231628,
+                  "revision": 3,
+                  "output": "Updated",
+                  "handlerEnd": 247.29999995231628,
+                  "present": 262.2000000476837,
+                  "settled": 278.5,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 314.39999997615814,
+                  "dispatch": 314.60000002384186,
+                  "before": "3",
+                  "click": 314.89999997615814,
+                  "handlerEnd": 315,
+                  "commit": 367.10000002384186,
+                  "revision": 4,
+                  "output": "Updated",
+                  "present": 379.2999999523163,
+                  "settled": 395.5,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "instant",
+                  "start": 431.2000000476837,
+                  "dispatch": 431.39999997615814,
+                  "before": "4",
+                  "click": 431.7000000476837,
+                  "commit": 431.7999999523163,
+                  "revision": 5,
+                  "output": "Updated",
+                  "handlerEnd": 431.7999999523163,
+                  "present": 445.7999999523163,
+                  "settled": 462.10000002384186,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 498.5,
+                  "dispatch": 498.89999997615814,
+                  "before": "5",
+                  "click": 499.10000002384186,
+                  "handlerEnd": 499.2000000476837,
+                  "commit": 551.2000000476837,
+                  "revision": 6,
+                  "output": "Updated",
+                  "present": 562.6000000238419,
+                  "settled": 578.7000000476837,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                }
+              ],
+              "mutations": [
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.899999976158142
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.9000000953674316
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.5999999046325684
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.5
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.399999976158142
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.4000000953674316
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.3000000715255737
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.100000023841858
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.0999999046325684
+                }
+              ]
+            },
+            {
+              "instrumented": true,
+              "ready_ms": 11.600000023841858,
+              "lcp_ms": null,
+              "navigation": "navigate",
+              "resources": [
+                {
+                  "path": "/",
+                  "kind": "document",
+                  "bytes": 1794,
+                  "body": 1494,
+                  "decoded": 1494
+                }
+              ],
+              "requests": 1,
+              "transfer_bytes": 1794,
+              "body_bytes": 1494,
+              "document_ms": 0.8999999761581421,
+              "dom_loaded_ms": 3.799999952316284,
+              "fcp_ms": null,
+              "ttfb_ms": 0.7999999523162842,
+              "interactions": [
+                {
+                  "action": "instant",
+                  "start": 53.200000047683716,
+                  "dispatch": 53.60000002384186,
+                  "before": "0",
+                  "click": 53.700000047683716,
+                  "commit": 53.89999997615814,
+                  "revision": 1,
+                  "output": "Updated",
+                  "handlerEnd": 53.89999997615814,
+                  "present": 89.39999997615814,
+                  "settled": 101.70000004768372,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 136.20000004768372,
+                  "dispatch": 136.39999997615814,
+                  "before": "1",
+                  "click": 136.5,
+                  "handlerEnd": 136.5,
+                  "commit": 187.70000004768372,
+                  "revision": 2,
+                  "output": "Updated",
+                  "present": 202.10000002384186,
+                  "settled": 218.5,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "instant",
+                  "start": 253.70000004768372,
+                  "dispatch": 254,
+                  "before": "2",
+                  "click": 254.20000004768372,
+                  "commit": 254.29999995231628,
+                  "revision": 3,
+                  "output": "Updated",
+                  "handlerEnd": 254.29999995231628,
+                  "present": 268.7999999523163,
+                  "settled": 285.10000002384186,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 321.39999997615814,
+                  "dispatch": 321.7999999523163,
+                  "before": "3",
+                  "click": 322,
+                  "handlerEnd": 322.10000002384186,
+                  "commit": 374,
+                  "revision": 4,
+                  "output": "Updated",
+                  "present": 386,
+                  "settled": 402,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "instant",
+                  "start": 436.7999999523163,
+                  "dispatch": 437.10000002384186,
+                  "before": "4",
+                  "click": 437.2999999523163,
+                  "commit": 437.2999999523163,
+                  "revision": 5,
+                  "output": "Updated",
+                  "handlerEnd": 437.2999999523163,
+                  "present": 452.10000002384186,
+                  "settled": 468.5,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 504.60000002384186,
+                  "dispatch": 505,
+                  "before": "5",
+                  "click": 505.39999997615814,
+                  "handlerEnd": 505.39999997615814,
+                  "commit": 557,
+                  "revision": 6,
+                  "output": "Updated",
+                  "present": 569.3999999761581,
+                  "settled": 585.3999999761581,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                }
+              ],
+              "mutations": [
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.8000000715255737
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.5999999046325684
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.600000023841858
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.4000000953674316
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.600000023841858
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.8000000715255737
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.399999976158142
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.2000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.2000000476837158
+                }
+              ]
+            },
+            {
+              "instrumented": false,
+              "mutations": [
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7999999523162842
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7999999523162842
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7999999523162842
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.8000000715255737
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.8000000715255737
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6000000238418579
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6999999284744263
+                }
+              ]
+            }
+          ],
+          "machine": {
+            "device": "mac-arm64",
+            "system": "Darwin",
+            "os": "27.2.1",
+            "architecture": "arm64",
+            "cpu": "Apple M5 Pro",
+            "cores": 18,
+            "ram_mib": 49152,
+            "engine": "chromium",
+            "browser": "161.0.8219.4",
+            "graphics": {
+              "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+              "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+              "compositing": "disabled_software",
+              "rasterization": "disabled_software"
+            },
+            "npm": "12.2.3",
+            "python": "3.14.11",
+            "node": "v26.15.1",
+            "playwright": "1.66.1",
+            "psutil": "7.2.2",
+            "presentation": "headless",
+            "viewport": [
+              1366,
+              768,
+              1
+            ],
+            "locale": "en-US",
+            "zone": "UTC"
+          },
+          "network": {
+            "ping": {
+              "len": 1,
+              "ms": 1
+            },
+            "down": {
+              "len": 524288,
+              "ms": 1
+            },
+            "up": {
+              "len": 1,
+              "ms": 2.100000023841858
+            }
+          },
+          "frames": [
+            16.699999999999996,
+            16.700000000000003,
+            16.700000000000003,
+            16.599999999999994,
+            16.700000000000003,
+            16.599999999999994,
+            16.700000000000017,
+            16.69999999999999,
+            16.599999999999994,
+            16.700000000000017,
+            16.599999999999994,
+            16.69999999999999,
+            16.700000000000017,
+            16.599999999999966,
+            16.700000000000045,
+            16.69999999999999,
+            16.69999999999999,
+            16.69999999999999,
+            16.5,
+            16.69999999999999,
+            16.700000000000045,
+            16.69999999999999,
+            16.69999999999999,
+            16.600000000000023,
+            16.69999999999999,
+            16.69999999999999,
+            16.600000000000023,
+            16.599999999999966,
+            16.80000000000001,
+            16.700000000000045
+          ],
+          "stalled": [
+            16.600000000000023,
+            16.700000000000045,
+            16.600000000000023,
+            66.79999999999995,
+            16.600000000000023,
+            16.699999999999932,
+            16.600000000000023,
+            16.700000000000045,
+            16.699999999999932,
+            16.700000000000045,
+            16.600000000000023,
+            16.699999999999932
+          ],
+          "cpu": {
+            "elapsed": 100,
+            "iterations": 1309407,
+            "measured": 102.34766400000002
+          },
+          "retained": [
+            16777216,
+            33554432,
+            50331648
+          ],
+          "memory": [
+            304.46875,
+            320.84375,
+            336.859375,
+            353.09375
+          ]
+        },
+        "checks": {
+          "issues": [],
+          "idle_peak_pct": 9.2,
+          "host_limits": {
+            "idle_cpu_pct": 25,
+            "ready_ms": [
+              0,
+              250
+            ],
+            "frame_ms": [
+              14.166666666666668,
+              19.166666666666668
+            ]
+          },
+          "observer_ms": 0.8000000715255737,
+          "ready_ms": 10.949999988079071,
+          "delay_ms": 51.750000059604645,
+          "visible_delay_ms": 49.49999988079071,
+          "memory_mib": 48.625,
+          "frame_ms": 16.69999999999999
+        }
+      },
+      "outcome": "Completed",
+      "summary": {
+        "status": "experimental",
+        "plan": "a086c17da438151e5db6eb596b7bbb89aa304407d0600281f2c880995459a4e3",
+        "issues": [],
+        "slots": 98,
+        "summary": "8637b7c3565e943276506d8fa91032b1cdd36a10ee3ec436f32416165457359d"
+      }
+    },
+    {
+      "task": "dynamic",
+      "attempt": 1,
+      "preflight": {
+        "measurements": {
+          "at": "2026-12-30T06:42:51.627Z",
+          "idle": [
+            {
+              "at": "2026-12-30T06:42:48.605Z",
+              "cpu_pct": 7.5,
+              "available_mib": 23670,
+              "disk_mib": 415129,
+              "package_energy_uj": null,
+              "plugged_in": true,
+              "low_power": false,
+              "thermal": "nominal"
+            },
+            {
+              "at": "2026-12-30T06:42:49.616Z",
+              "cpu_pct": 9.5,
+              "available_mib": 23664,
+              "disk_mib": 415129,
+              "package_energy_uj": null,
+              "plugged_in": true,
+              "low_power": false,
+              "thermal": "nominal"
+            },
+            {
+              "at": "2026-12-30T06:42:50.623Z",
+              "cpu_pct": 8.3,
+              "available_mib": 23672,
+              "disk_mib": 415129,
+              "package_energy_uj": null,
+              "plugged_in": true,
+              "low_power": false,
+              "thermal": "nominal"
+            }
+          ],
+          "profile": "local",
+          "probes": [
+            {
+              "instrumented": false,
+              "mutations": [
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6000000238418579
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.5999999046325684
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6000000238418579
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.5
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6000000238418579
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6000000238418579
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6000000238418579
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6000000238418579
+                }
+              ]
+            },
+            {
+              "instrumented": true,
+              "ready_ms": 10.700000047683716,
+              "lcp_ms": 12,
+              "navigation": "navigate",
+              "resources": [
+                {
+                  "path": "/",
+                  "kind": "document",
+                  "bytes": 1794,
+                  "body": 1494,
+                  "decoded": 1494
+                }
+              ],
+              "requests": 1,
+              "transfer_bytes": 1794,
+              "body_bytes": 1494,
+              "document_ms": 0.9000000953674316,
+              "dom_loaded_ms": 3.8000000715255737,
+              "fcp_ms": 12,
+              "ttfb_ms": 0.9000000953674316,
+              "interactions": [
+                {
+                  "action": "instant",
+                  "start": 47.40000009536743,
+                  "dispatch": 47.800000071525574,
+                  "before": "0",
+                  "click": 48.10000002384186,
+                  "commit": 48.200000047683716,
+                  "revision": 1,
+                  "output": "Updated",
+                  "handlerEnd": 48.200000047683716,
+                  "present": 84.30000007152557,
+                  "settled": 84.30000007152557,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 113.30000007152557,
+                  "dispatch": 113.40000009536743,
+                  "before": "1",
+                  "click": 113.5,
+                  "handlerEnd": 113.60000002384186,
+                  "commit": 165.5,
+                  "revision": 2,
+                  "output": "Updated",
+                  "present": 179.30000007152557,
+                  "settled": 195.70000004768372,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "instant",
+                  "start": 230.90000009536743,
+                  "dispatch": 231.30000007152557,
+                  "before": "2",
+                  "click": 231.40000009536743,
+                  "commit": 231.60000002384186,
+                  "revision": 3,
+                  "output": "Updated",
+                  "handlerEnd": 231.60000002384186,
+                  "present": 246.10000002384186,
+                  "settled": 262.3000000715256,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 297.60000002384186,
+                  "dispatch": 298,
+                  "before": "3",
+                  "click": 298.2000000476837,
+                  "handlerEnd": 298.2000000476837,
+                  "commit": 350.2000000476837,
+                  "revision": 4,
+                  "output": "Updated",
+                  "present": 363.10000002384186,
+                  "settled": 379.3000000715256,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "instant",
+                  "start": 415.3000000715256,
+                  "dispatch": 415.60000002384186,
+                  "before": "4",
+                  "click": 415.90000009536743,
+                  "commit": 416,
+                  "revision": 5,
+                  "output": "Updated",
+                  "handlerEnd": 416,
+                  "present": 429.5,
+                  "settled": 445.7000000476837,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 481.7000000476837,
+                  "dispatch": 482.10000002384186,
+                  "before": "5",
+                  "click": 482.3000000715256,
+                  "handlerEnd": 482.3000000715256,
+                  "commit": 533.3000000715256,
+                  "revision": 6,
+                  "output": "Updated",
+                  "present": 546.4000000953674,
+                  "settled": 562.5,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                }
+              ],
+              "mutations": [
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 2
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.6999999284744263
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.5
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.399999976158142
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.3000000715255737
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.0999999046325684
+                }
+              ]
+            },
+            {
+              "instrumented": true,
+              "ready_ms": 12,
+              "lcp_ms": 12,
+              "navigation": "navigate",
+              "resources": [
+                {
+                  "path": "/",
+                  "kind": "document",
+                  "bytes": 1794,
+                  "body": 1494,
+                  "decoded": 1494
+                }
+              ],
+              "requests": 1,
+              "transfer_bytes": 1794,
+              "body_bytes": 1494,
+              "document_ms": 1,
+              "dom_loaded_ms": 4,
+              "fcp_ms": 12,
+              "ttfb_ms": 0.8999999761581421,
+              "interactions": [
+                {
+                  "action": "instant",
+                  "start": 48,
+                  "dispatch": 48.5,
+                  "before": "0",
+                  "click": 48.800000071525574,
+                  "commit": 48.800000071525574,
+                  "revision": 1,
+                  "output": "Updated",
+                  "handlerEnd": 48.800000071525574,
+                  "present": 87,
+                  "settled": 96.70000004768372,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 131.30000007152557,
+                  "dispatch": 131.5,
+                  "before": "1",
+                  "click": 131.70000004768372,
+                  "handlerEnd": 131.70000004768372,
+                  "commit": 182.89999997615814,
+                  "revision": 2,
+                  "output": "Updated",
+                  "present": 197.10000002384186,
+                  "settled": 213.5,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "instant",
+                  "start": 248.80000007152557,
+                  "dispatch": 249.10000002384186,
+                  "before": "2",
+                  "click": 249.39999997615814,
+                  "commit": 249.39999997615814,
+                  "revision": 3,
+                  "output": "Updated",
+                  "handlerEnd": 249.39999997615814,
+                  "present": 263.89999997615814,
+                  "settled": 280.2000000476837,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 315.7000000476837,
+                  "dispatch": 316,
+                  "before": "3",
+                  "click": 316.2000000476837,
+                  "handlerEnd": 316.2000000476837,
+                  "commit": 368.10000002384186,
+                  "revision": 4,
+                  "output": "Updated",
+                  "present": 381.10000002384186,
+                  "settled": 397,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "instant",
+                  "start": 431.89999997615814,
+                  "dispatch": 432.10000002384186,
+                  "before": "4",
+                  "click": 432.3000000715256,
+                  "commit": 432.3000000715256,
+                  "revision": 5,
+                  "output": "Updated",
+                  "handlerEnd": 432.3000000715256,
+                  "present": 447.10000002384186,
+                  "settled": 463.5,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 499.7000000476837,
+                  "dispatch": 500.10000002384186,
+                  "before": "5",
+                  "click": 500.39999997615814,
+                  "handlerEnd": 500.39999997615814,
+                  "commit": 551.1000000238419,
+                  "revision": 6,
+                  "output": "Updated",
+                  "present": 564.3999999761581,
+                  "settled": 580.5,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                }
+              ],
+              "mutations": [
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.899999976158142
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.399999976158142
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.5
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.5
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.600000023841858
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.3000000715255737
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.3000000715255737
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.1999999284744263
+                }
+              ]
+            },
+            {
+              "instrumented": false,
+              "mutations": [
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7999999523162842
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6999999284744263
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.5999999046325684
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.8000000715255737
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                }
+              ]
+            }
+          ],
+          "machine": {
+            "device": "mac-arm64",
+            "system": "Darwin",
+            "os": "27.2.1",
+            "architecture": "arm64",
+            "cpu": "Apple M5 Pro",
+            "cores": 18,
+            "ram_mib": 49152,
+            "engine": "chromium",
+            "browser": "161.0.8219.4",
+            "graphics": {
+              "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+              "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+              "compositing": "disabled_software",
+              "rasterization": "disabled_software"
+            },
+            "npm": "12.2.3",
+            "python": "3.14.11",
+            "node": "v26.15.1",
+            "playwright": "1.66.1",
+            "psutil": "7.2.2",
+            "presentation": "headless",
+            "viewport": [
+              1366,
+              768,
+              1
+            ],
+            "locale": "en-US",
+            "zone": "UTC"
+          },
+          "network": {
+            "ping": {
+              "len": 1,
+              "ms": 1.100000023841858
+            },
+            "down": {
+              "len": 524288,
+              "ms": 1.100000023841858
+            },
+            "up": {
+              "len": 1,
+              "ms": 2
+            }
+          },
+          "frames": [
+            16.7,
+            16.6,
+            16.800000000000004,
+            16.599999999999994,
+            16.599999999999994,
+            16.700000000000003,
+            16.700000000000003,
+            16.69999999999999,
+            16.600000000000023,
+            16.69999999999999,
+            16.69999999999999,
+            16.700000000000017,
+            16.599999999999994,
+            16.69999999999999,
+            16.600000000000023,
+            16.69999999999999,
+            16.600000000000023,
+            16.69999999999999,
+            16.69999999999999,
+            16.600000000000023,
+            16.69999999999999,
+            16.69999999999999,
+            16.600000000000023,
+            16.69999999999999,
+            16.69999999999999,
+            16.69999999999999,
+            16.600000000000023,
+            16.69999999999999,
+            16.600000000000023,
+            16.699999999999932
+          ],
+          "stalled": [
+            16.600000000000023,
+            16.699999999999932,
+            16.600000000000023,
+            66.70000000000005,
+            16.699999999999932,
+            16.700000000000045,
+            16.600000000000023,
+            16.699999999999932,
+            16.600000000000023,
+            16.800000000000068,
+            16.59999999999991,
+            16.700000000000045
+          ],
+          "cpu": {
+            "elapsed": 100,
+            "iterations": 1323376,
+            "measured": 102.33908000000001
+          },
+          "retained": [
+            16777216,
+            33554432,
+            50331648
+          ],
+          "memory": [
+            303.953125,
+            320.15625,
+            336.328125,
+            352.546875
+          ]
+        },
+        "checks": {
+          "issues": [],
+          "idle_peak_pct": 9.5,
+          "host_limits": {
+            "idle_cpu_pct": 25,
+            "ready_ms": [
+              0,
+              250
+            ],
+            "frame_ms": [
+              14.166666666666668,
+              19.166666666666668
+            ]
+          },
+          "observer_ms": 0.8500000238418579,
+          "ready_ms": 11.350000023841858,
+          "delay_ms": 51.5,
+          "visible_delay_ms": 49.89999997615814,
+          "memory_mib": 48.59375,
+          "frame_ms": 16.69999999999999
+        }
+      },
+      "outcome": "Completed",
+      "summary": {
+        "status": "experimental",
+        "plan": "44c98e369e871b7dfddd6e255c1207b6b92f6a861b7499dffddb96db61f6b435",
+        "issues": [],
+        "slots": 98,
+        "summary": "857a814521184148cf9ee38d1555474555e7054acdd10217649b5cbcc90ec6ae"
+      }
+    },
+    {
+      "task": "workspace",
+      "attempt": 1,
+      "preflight": {
+        "measurements": {
+          "at": "2026-12-30T07:09:06.084Z",
+          "idle": [
+            {
+              "at": "2026-12-30T07:09:03.058Z",
+              "cpu_pct": 8.2,
+              "available_mib": 23368,
+              "disk_mib": 415032,
+              "package_energy_uj": null,
+              "plugged_in": true,
+              "low_power": false,
+              "thermal": "nominal"
+            },
+            {
+              "at": "2026-12-30T07:09:04.067Z",
+              "cpu_pct": 9.0,
+              "available_mib": 23388,
+              "disk_mib": 415032,
+              "package_energy_uj": null,
+              "plugged_in": true,
+              "low_power": false,
+              "thermal": "nominal"
+            },
+            {
+              "at": "2026-12-30T07:09:05.076Z",
+              "cpu_pct": 9.4,
+              "available_mib": 23400,
+              "disk_mib": 415032,
+              "package_energy_uj": null,
+              "plugged_in": true,
+              "low_power": false,
+              "thermal": "nominal"
+            }
+          ],
+          "profile": "local",
+          "probes": [
+            {
+              "instrumented": false,
+              "mutations": [
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6999999284744263
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6000000238418579
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6000000238418579
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6000000238418579
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6999999284744263
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.5
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6999999284744263
+                }
+              ]
+            },
+            {
+              "instrumented": true,
+              "ready_ms": 12.399999976158142,
+              "lcp_ms": null,
+              "navigation": "navigate",
+              "resources": [
+                {
+                  "path": "/",
+                  "kind": "document",
+                  "bytes": 1794,
+                  "body": 1494,
+                  "decoded": 1494
+                }
+              ],
+              "requests": 1,
+              "transfer_bytes": 1794,
+              "body_bytes": 1494,
+              "document_ms": 0.8999999761581421,
+              "dom_loaded_ms": 4.899999976158142,
+              "fcp_ms": null,
+              "ttfb_ms": 0.8000000715255737,
+              "interactions": [
+                {
+                  "action": "instant",
+                  "start": 44.200000047683716,
+                  "dispatch": 44.60000002384186,
+                  "before": "0",
+                  "click": 44.700000047683716,
+                  "commit": 44.800000071525574,
+                  "revision": 1,
+                  "output": "Updated",
+                  "handlerEnd": 44.800000071525574,
+                  "present": 78.5,
+                  "settled": 78.70000004768372,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 110.20000004768372,
+                  "dispatch": 110.39999997615814,
+                  "before": "1",
+                  "click": 110.5,
+                  "handlerEnd": 110.5,
+                  "commit": 163,
+                  "revision": 2,
+                  "output": "Updated",
+                  "present": 175.80000007152557,
+                  "settled": 192.20000004768372,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "instant",
+                  "start": 226.80000007152557,
+                  "dispatch": 227,
+                  "before": "2",
+                  "click": 227.30000007152557,
+                  "commit": 227.30000007152557,
+                  "revision": 3,
+                  "output": "Updated",
+                  "handlerEnd": 227.30000007152557,
+                  "present": 242.39999997615814,
+                  "settled": 258.8000000715256,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 294.2000000476837,
+                  "dispatch": 294.5,
+                  "before": "3",
+                  "click": 294.7000000476837,
+                  "handlerEnd": 294.7000000476837,
+                  "commit": 347,
+                  "revision": 4,
+                  "output": "Updated",
+                  "present": 359.60000002384186,
+                  "settled": 375.8000000715256,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "instant",
+                  "start": 411.8000000715256,
+                  "dispatch": 412.10000002384186,
+                  "before": "4",
+                  "click": 412.39999997615814,
+                  "commit": 412.39999997615814,
+                  "revision": 5,
+                  "output": "Updated",
+                  "handlerEnd": 412.39999997615814,
+                  "present": 426.10000002384186,
+                  "settled": 442.2000000476837,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 478.39999997615814,
+                  "dispatch": 478.7000000476837,
+                  "before": "5",
+                  "click": 479.10000002384186,
+                  "handlerEnd": 479.10000002384186,
+                  "commit": 529.8999999761581,
+                  "revision": 6,
+                  "output": "Updated",
+                  "present": 543.1000000238419,
+                  "settled": 558.8999999761581,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                }
+              ],
+              "mutations": [
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 2
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.8000000715255737
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.5
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.600000023841858
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.5
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.1999999284744263
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.2999999523162842
+                }
+              ]
+            },
+            {
+              "instrumented": true,
+              "ready_ms": 11.800000071525574,
+              "lcp_ms": null,
+              "navigation": "navigate",
+              "resources": [
+                {
+                  "path": "/",
+                  "kind": "document",
+                  "bytes": 1794,
+                  "body": 1494,
+                  "decoded": 1494
+                }
+              ],
+              "requests": 1,
+              "transfer_bytes": 1794,
+              "body_bytes": 1494,
+              "document_ms": 0.9000000953674316,
+              "dom_loaded_ms": 3.8000000715255737,
+              "fcp_ms": null,
+              "ttfb_ms": 0.8000000715255737,
+              "interactions": [
+                {
+                  "action": "instant",
+                  "start": 49.40000009536743,
+                  "dispatch": 49.800000071525574,
+                  "before": "0",
+                  "click": 50.10000002384186,
+                  "commit": 50.10000002384186,
+                  "revision": 1,
+                  "output": "Updated",
+                  "handlerEnd": 50.10000002384186,
+                  "present": 83.60000002384186,
+                  "settled": 98.10000002384186,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 132.60000002384186,
+                  "dispatch": 132.70000004768372,
+                  "before": "1",
+                  "click": 132.90000009536743,
+                  "handlerEnd": 132.90000009536743,
+                  "commit": 184.10000002384186,
+                  "revision": 2,
+                  "output": "Updated",
+                  "present": 198.5,
+                  "settled": 214.80000007152557,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "instant",
+                  "start": 250.10000002384186,
+                  "dispatch": 250.5,
+                  "before": "2",
+                  "click": 250.70000004768372,
+                  "commit": 250.80000007152557,
+                  "revision": 3,
+                  "output": "Updated",
+                  "handlerEnd": 250.80000007152557,
+                  "present": 265.3000000715256,
+                  "settled": 281.40000009536743,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 316.40000009536743,
+                  "dispatch": 316.7000000476837,
+                  "before": "3",
+                  "click": 316.8000000715256,
+                  "handlerEnd": 316.8000000715256,
+                  "commit": 368.90000009536743,
+                  "revision": 4,
+                  "output": "Updated",
+                  "present": 382.3000000715256,
+                  "settled": 398.3000000715256,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "instant",
+                  "start": 435.2000000476837,
+                  "dispatch": 435.60000002384186,
+                  "before": "4",
+                  "click": 435.90000009536743,
+                  "commit": 436,
+                  "revision": 5,
+                  "output": "Updated",
+                  "handlerEnd": 436,
+                  "present": 448.7000000476837,
+                  "settled": 464.8000000715256,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                },
+                {
+                  "action": "delay",
+                  "start": 501,
+                  "dispatch": 501.40000009536743,
+                  "before": "5",
+                  "click": 501.7000000476837,
+                  "handlerEnd": 501.7000000476837,
+                  "commit": 553.4000000953674,
+                  "revision": 6,
+                  "output": "Updated",
+                  "present": 565.9000000953674,
+                  "settled": 581.7000000476837,
+                  "confirmed": true,
+                  "rowCount": 0,
+                  "edges": [],
+                  "detail": ""
+                }
+              ],
+              "mutations": [
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 2
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.600000023841858
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.399999976158142
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.399999976158142
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.4000000953674316
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.3000000715255737
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.2000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.2000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 1.1999999284744263
+                }
+              ]
+            },
+            {
+              "instrumented": false,
+              "mutations": [
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.8999999761581421
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7000000476837158
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.8000000715255737
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7999999523162842
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.7999999523162842
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.6999999284744263
+                },
+                {
+                  "count": 500,
+                  "height": 9000,
+                  "elapsed": 0.8000000715255737
+                }
+              ]
+            }
+          ],
+          "machine": {
+            "device": "mac-arm64",
+            "system": "Darwin",
+            "os": "27.2.1",
+            "architecture": "arm64",
+            "cpu": "Apple M5 Pro",
+            "cores": 18,
+            "ram_mib": 49152,
+            "engine": "chromium",
+            "browser": "161.0.8219.4",
+            "graphics": {
+              "api": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+              "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+              "compositing": "disabled_software",
+              "rasterization": "disabled_software"
+            },
+            "npm": "12.2.3",
+            "python": "3.14.11",
+            "node": "v26.15.1",
+            "playwright": "1.66.1",
+            "psutil": "7.2.2",
+            "presentation": "headless",
+            "viewport": [
+              1366,
+              768,
+              1
+            ],
+            "locale": "en-US",
+            "zone": "UTC"
+          },
+          "network": {
+            "ping": {
+              "len": 1,
+              "ms": 4.900000095367432
+            },
+            "down": {
+              "len": 524288,
+              "ms": 1.2999999523162842
+            },
+            "up": {
+              "len": 1,
+              "ms": 2.399999976158142
+            }
+          },
+          "frames": [
+            16.699999999999996,
+            16.700000000000003,
+            16.700000000000003,
+            16.599999999999994,
+            16.700000000000003,
+            16.69999999999999,
+            16.600000000000023,
+            16.69999999999999,
+            16.69999999999999,
+            16.600000000000023,
+            16.69999999999999,
+            16.599999999999994,
+            16.700000000000017,
+            16.69999999999999,
+            16.69999999999999,
+            16.600000000000023,
+            16.69999999999999,
+            16.600000000000023,
+            16.799999999999955,
+            16.5,
+            16.80000000000001,
+            16.600000000000023,
+            16.69999999999999,
+            16.69999999999999,
+            16.600000000000023,
+            16.69999999999999,
+            16.600000000000023,
+            16.69999999999999,
+            16.69999999999999,
+            16.700000000000045
+          ],
+          "stalled": [
+            16.700000000000045,
+            16.600000000000023,
+            16.699999999999932,
+            66.70000000000005,
+            16.600000000000023,
+            16.699999999999932,
+            16.700000000000045,
+            16.600000000000023,
+            16.699999999999932,
+            16.700000000000045,
+            16.700000000000045,
+            16.59999999999991
+          ],
+          "cpu": {
+            "elapsed": 100,
+            "iterations": 1323455,
+            "measured": 102.73729599999999
+          },
+          "retained": [
+            16777216,
+            33554432,
+            50331648
+          ],
+          "memory": [
+            305.140625,
+            321.546875,
+            337.578125,
+            353.8125
+          ]
+        },
+        "checks": {
+          "issues": [],
+          "idle_peak_pct": 9.4,
+          "host_limits": {
+            "idle_cpu_pct": 25,
+            "ready_ms": [
+              0,
+              250
+            ],
+            "frame_ms": [
+              14.166666666666668,
+              19.166666666666668
+            ]
+          },
+          "observer_ms": 0.75,
+          "ready_ms": 12.100000023841858,
+          "delay_ms": 51.800000071525574,
+          "visible_delay_ms": 50.1000000834465,
+          "memory_mib": 48.671875,
+          "frame_ms": 16.69999999999999
+        }
+      },
+      "outcome": "Completed",
+      "summary": {
+        "status": "experimental",
+        "plan": "041749d92a2785aad781e18dc5fd09195cd85be1276e0e912a921e6049d631ec",
+        "issues": [],
+        "slots": 98,
+        "summary": "dc8ea02ac6fcf97fd524f7f8d46ab29a047bb76a03ebb7e0190d00549bd0d691"
+      }
+    }
+  ]
+}

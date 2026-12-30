@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Web Analysis</title>
+<script>
+const link=new URL('../',location.href);
+const app=new URLSearchParams(location.search).get('app');
+if(['content','commerce','dashboard','data','dynamic','workspace'].includes(app)) link.searchParams.set('study','pilot-'+app);
+if(location.hash==='#method')link.search='?page=methodology';
+if(['#evidence','#archive'].includes(location.hash))link.search='?page=evidence';
+if(location.hash==='#archive')link.hash='archive';
+location.replace(link);
+</script></head><body><a href="../">Web framework benchmarks</a> · <a href="../?page=evidence">Evidence</a></body></html>

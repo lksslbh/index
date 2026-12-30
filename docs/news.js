@@ -1,8 +1,40 @@
 'use strict';
 
 // The first two framework stories also appear beside the homepage changelog.
-const posts=[
-  {
+const posts=[{
+    slug:'six-app-pilot',category:'Framework news',date:'2026-12-30',
+    title:'Seven frameworks take on six apps',
+    summary:'Explore 588 measured turns, from filtering documentation to editing a notebook for five minutes.',
+    cover:'pilot',label:'Six-app pilot',symbol:'code',decoration:'mesh',
+    sections:[
+      ['Six workloads on one Mac','All seven frameworks ran the same small apps in Chromium. Each framework ran 14 times per app. The results include each turn, the run order and the controls.'],
+      ['A logarithmic scale','The pilot gives each reference cost 100 points. Halving the adjusted cost adds 25 points, with no ceiling. The earlier static catalogue retains its own 0–100 scale.'],
+      ['What remains open','One session per app can help plan a larger experiment. More days and independent machines are needed to establish reliable differences. The site owner contributes to Krate.']
+    ],
+    href:'?study=pilot-all',action:'Explore the six apps'
+  },{
+    slug:'catalogue-comparison',category:'Framework news',date:db.study.date,
+    title:'Five more frameworks join the catalogue test',
+    summary:'Astro, Nuxt, React Router, SvelteKit and Vite + React ran alongside Krate and Next.js on one Mac.',
+    cover:'catalogue',label:'Web frameworks',symbol:'code',decoration:'mesh',
+    sections:[
+      ['One catalogue, seven builds','Each static export served the same 100 products. Automated checks compared the catalogue and cart screenshots, opened every product page and checked the checkout total after changes.'],
+      ['A fresh comparison','We repeated the measurements for Krate and Next.js in the same seven rounds as the new entries. Each implementation ran once in every position. The leaderboard uses only the results from those rounds.'],
+      ['What the numbers describe','These results cover the selected production builds on a local connection in Chromium. Other rendering modes, networks, browsers and devices can change the order.']
+    ],
+    href:'?study='+cataloguePlan+'&view=table#analysis',action:'Compare measurements'
+  },{
+    slug:'paired-comparisons',category:'Framework news',date:db.study.date,
+    title:'How close are two frameworks?',
+    summary:'The static catalogue profiles show how much the gaps between frameworks varied across matched rounds.',
+    cover:'catalogue',label:'Paired results',symbol:'info',decoration:'orbit',
+    sections:[
+      ['Compare runs from the same round','For each pair, we subtract one score from the other in each round. The interval estimates how much the average difference varies when we resample those rounds.'],
+      ['Read the margin','A difference entirely within two Index points counts as a practical tie. If the interval overlaps a two-point boundary, the result is unresolved. The leaderboard still sorts by the mean.'],
+      ['Look beyond the Index','For a memory-constrained project, expand the paired comparison in a profile and check Memory. In the detailed charts, look at both typical and peak browser memory.']
+    ],
+    href:'?page=methodology&study='+cataloguePlan+'#scoring',action:'Read the scoring method'
+  },{
     slug:'project-requirements', category:'Guides', date:'2026-12-29',
     title:'How to shortlist frameworks before you know your limits',
     summary:'Start with a project preset, then identify the constraint that rules a tool in or out.',
@@ -13,44 +45,7 @@ const posts=[
       ['Check the shortlist','Open a profile and check the raw results for the tasks your users repeat. A page can load quickly and still respond slowly when someone filters the catalogue. Wait for measured results in the same environment before making a choice.']
     ],
     href:'?sheet=web#chart-project-requirements', action:'Try project requirements'
-  },
-  {
-    slug:'reading-the-index', category:'Guides', date:'2026-12-29',
-    title:'Why the fastest tool can finish second',
-    summary:'How to read uncapped points and spot trade-offs between speed, memory and release size.',
-    cover:'scores', label:'Inside the Index', symbol:'bars',
-    sections:[
-      ['Start with the reference','Each measurement has a fixed reference worth 100 points. Halving the time needed for the same operation adds 25 points to its timing score. Repeating that improvement adds another 25. The scale stays open even as tools get faster.'],
-      ['Follow the weights','On the web sheet, Speed accounts for a quarter of the Index. The other three quarters cover memory, CPU, output size, rendering, I/O, energy and sustained performance. A lead in page load time can be outweighed by a larger memory footprint or a heavier release.'],
-      ['Read the measurements','Open the Index breakdown and check cold page load, interaction latency, release size and peak memory against your project’s limits. A small difference in points alone cannot establish whether a difference is repeatable.']
-    ],
-    href:'?page=methodology#scoring', action:'Read the scoring methodology'
-  },
-  {
-    slug:'nextjs-17-webpack', category:'Framework news', date:'2026-12-16',
-    title:'Next.js 17 will drop webpack',
-    summary:'Turbopack will become the only bundler. Teams on Next.js 16 get extended support through late 2028.',
-    cover:'next', label:'Next.js', image:'nextdotjs', decoration:'mesh',
-    sections:[
-      ['Who needs to plan a migration?','The Next.js team has announced that version 17 will remove webpack support. If your project still uses webpack, check which parts of the build rely on it before scheduling the upgrade. The longer support window for version 16 gives teams time to test those dependencies.'],
-      ['What to check first','Inventory custom loaders and plugins. Pick one route that exercises each of them and compare the production output, including images, styles and lazy chunks. Verify that development edits still reach the browser.'],
-      ['How to compare the builds','Record the bundler alongside the framework version. Keep the route set, assets and build machine fixed, and separate clean builds from incremental edits. That makes it easier to tell which part of the development cycle changed.']
-    ],
-    href:'https://nextjs.org/blog/deprecating-webpack-support-as-nextjs-moves-to-turbopack', action:'Read the Next.js announcement', tool:'next-js'
-  },
-  {
-    slug:'astro-7-5', category:'Framework news', date:'2026-12-10',
-    title:'Astro builds can move between machines',
-    summary:'Astro 7.5 makes build output portable and adds a Rust image service for processing assets.',
-    cover:'astro', label:'Astro 7.5', image:'astro', decoration:'orbit',
-    sections:[
-      ['Build once, deploy elsewhere','Astro 7.5 lets teams move build output between directories and machines. This matters when a CI runner creates the files and a different machine serves them. The release also adds a Rust image service and a configurable route prefix for server islands.'],
-      ['A useful deployment check','Try deploying the same artifact under a different absolute path. Open a nested page directly, load its images and exercise a server island. Look for missing files and references to the original build directory.'],
-      ['Keep image processing comparable','If you change the image service, compare builds with the same source images, target dimensions, output formats and cache state. Record the resulting file sizes as well as build time.']
-    ],
-    href:'https://astro.build/blog/astro-750/', action:'Read the Astro release notes', tool:'astro'
-  }
-];
+  }];
 const postURL=post=>'?page=news&amp;post='+post.slug;
 function postTime(post){
   const date=new Date(post.date+'T00:00:00Z').toLocaleDateString('en-GB',{dateStyle:'medium',timeZone:'UTC'});
@@ -61,11 +56,33 @@ function cover(post){
   return '<div class="cover '+post.cover+'-cover" aria-hidden="true">'+mark+'<b>'+esc(post.label)+'</b>'+
     (post.decoration?'<span class="'+post.decoration+'"></span>':'')+'</div>';
 }
+const versionsPanel=document.querySelector('.updates');
+versionsPanel.insertAdjacentHTML('beforeend',db.tools.filter(e=>db.study.versions[e.id]).sort((a,b)=>a.name.localeCompare(b.name)).map(e=>
+  '<a href="?tool='+e.id+'&amp;study='+(usePilot?'pilot-'+pilotKey:cataloguePlan)+'">'+logo(e)+'<span><b>'+esc(e.name)+'</b><small>'+esc(db.study.versions[e.id])+'</small></span>'+icon('right')+'</a>'
+).join(''));
+// Cite recorded lab updates rather than generating headlines from popularity.
 function renderHomeStories(){
-  const stories=posts.filter(post=>post.category==='Framework news').slice(0,2);
-  document.querySelector('.news-grid').insertAdjacentHTML('afterbegin',stories.map(post=>
-    '<a class="story" href="'+postURL(post)+'">'+cover(post)+'<div class="copy"><small>'+esc(post.label)+' '+postTime(post)+'</small>'+
-    '<h3>'+esc(post.title)+'</h3><p>'+esc(post.summary)+'</p><span>Read story '+icon('arrow')+'</span></div></a>').join(''));
+  if(sheet==='all')return;
+  const lab={
+    tooling:['Guide builds checked','Five tools preserved 1,000 guides across clean builds, warm builds and edits.'],
+    server:['HTTP middleware checked','Express, Fastify and Hono passed all nine HTTP checks twice, including CORS and response headers.'],
+    runtime:['CLI checks completed','Bun, Deno, Node and Opon returned the expected results for launch, JSON, search and sorting.'],
+    engine:['Engine checks expanded','QuickJS and QuickJS-NG returned errors for two internationalisation checks in the Linux builds.'],
+    native:['Desktop input recorded','The Krate CPU and WebView fixtures captured input on a virtual Linux display. Physical display timing is still open.']
+  };
+  const report=sheet==='web'?posts[0]:null;
+  const run=sheet==='server'?52832091206:sheet==='engine'?52830898947:testRuns[sheet]?.[1];
+  const story=report?[report.title,report.summary]:lab[sheet];
+  const link=report?'?page=news&post='+report.slug:'https://github.com/kratejs/index/actions/runs/'+run;
+  const total=members(sheet),qualified=total.filter(e=>qualityReadings[e.id]?.result.score!=null).length;
+  $('news-heading').querySelector('a').textContent='News & updates';
+  const updates=[
+    [story[0],story[1],link],
+    ['Compatibility checklist',breadthData.groups[sheet].features.length+' features and '+breadthData.groups[sheet].platforms.length+' environments are tracked. See who supplies each feature.','#analysis-features'],
+    ['Source review',qualified+' of '+total.length+' products met the scoring thresholds for the six code structure checks.','#analysis-quality']
+  ];
+  document.querySelector('.news-grid').innerHTML=updates.map(([title,text,url])=>
+    '<a class="lab-update" href="'+esc(url)+'"><strong>'+esc(title)+' '+icon('arrow')+'</strong><span>'+esc(text)+'</span></a>').join('');
 }
 function newsRow(post){
   return '<a class="news-row" href="'+postURL(post)+'">'+cover(post)+'<div><small>'+post.category+' · '+postTime(post)+'</small>'+
@@ -77,18 +94,16 @@ function renderNews(){
   $('news-link').setAttribute('aria-current','page');
   main.id='journal';
   document.title=(post?.title||'News')+' | Web Analysis';
-  const crumb='<a class="text" href="?">Web Analysis</a> / ';
   if(post){
     const project=db.tools.find(e=>e.id===post.tool);
-    main.innerHTML='<article><div class="guide-title">'+crumb+'<a class="text" href="?page=news">News</a></div>'+
-      '<div class="byline">'+post.category+' · '+postTime(post)+'</div><h1>'+esc(post.title)+'</h1><p class="lead">'+esc(post.summary)+'</p>'+
+    main.innerHTML='<article><div class="byline">'+post.category+' · '+postTime(post)+'</div><h1>'+esc(post.title)+'</h1><p class="lead">'+esc(post.summary)+'</p>'+
       cover(post)+post.sections.map(([title,copy])=>'<h2>'+esc(title)+'</h2><p>'+esc(copy)+'</p>').join('')+
       '<div class="article-links"><a class="text" href="'+post.href+'">'+esc(post.action)+icon(project?'external':'arrow')+'</a>'+
       (project?'<a class="text" href="'+profileURL(project,'web')+'">View '+esc(project.name)+' profile '+icon('arrow')+'</a>':'')+
       '</div><a class="text" href="?page=news">All news '+icon('arrow')+'</a></article>';
   }else{
     const categories=['All posts',...new Set(posts.map(p=>p.category))];
-    main.innerHTML='<div class="guide-title">'+crumb+'News<h1>News</h1><p>Framework releases, migration notes and guides to choosing your stack.</p></div>'+
+    main.innerHTML='<div class="guide-title"><h1>News</h1><p>Benchmark results and guides to choosing a web framework.</p></div>'+
       '<div class="journal-layout"><section aria-label="Latest posts"><div class="post-filter" role="group" aria-label="Filter posts">'+
       categories.map((c,i)=>'<button aria-pressed="'+(i===0)+'">'+esc(c)+'</button>').join('')+
       '</div><div id="feed">'+posts.map(newsRow).join('')+'</div></section></div>';

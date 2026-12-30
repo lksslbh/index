@@ -1,0 +1,2700 @@
+{
+  "study": "Single-Mac static catalogue comparison",
+  "workload": "Field Supply, 100 product static catalogue, identical content and cart transaction",
+  "hardware": "Apple M5 Pro",
+  "os": "macOS 27.2.1",
+  "browser": "Chromium 161.0.8219.4 headless",
+  "network": "Loopback HTTP, no compression or throttle",
+  "cache": "Fresh Chromium per visit, repeat in same context. Service workers disabled.",
+  "limits": "1366x768 DPR 1, en-US, UTC, standard 60 Hz headless, no CPU throttle",
+  "clock": "Chromium performance time and macOS process counters, 10 ms polling",
+  "sponsor": "Personal comparison. Lukas contributes to Krate.",
+  "versions": {
+    "krate": "0.6.0",
+    "next-js": "16.5.3",
+    "astro": "7.5.4",
+    "nuxt": "4.7.1",
+    "sveltekit": "3.7.0",
+    "react-router": "8.5.5",
+    "vite-react": "8.4.6"
+  },
+  "date": "2026-12-29",
+  "blocks": 7,
+  "seed": 421,
+  "order": [
+    [
+      "krate",
+      "nuxt",
+      "next-js",
+      "astro",
+      "vite-react",
+      "sveltekit",
+      "react-router"
+    ],
+    [
+      "nuxt",
+      "next-js",
+      "astro",
+      "vite-react",
+      "sveltekit",
+      "react-router",
+      "krate"
+    ],
+    [
+      "next-js",
+      "astro",
+      "vite-react",
+      "sveltekit",
+      "react-router",
+      "krate",
+      "nuxt"
+    ],
+    [
+      "astro",
+      "vite-react",
+      "sveltekit",
+      "react-router",
+      "krate",
+      "nuxt",
+      "next-js"
+    ],
+    [
+      "vite-react",
+      "sveltekit",
+      "react-router",
+      "krate",
+      "nuxt",
+      "next-js",
+      "astro"
+    ],
+    [
+      "sveltekit",
+      "react-router",
+      "krate",
+      "nuxt",
+      "next-js",
+      "astro",
+      "vite-react"
+    ],
+    [
+      "react-router",
+      "krate",
+      "nuxt",
+      "next-js",
+      "astro",
+      "vite-react",
+      "sveltekit"
+    ]
+  ],
+  "plan_digest": "812652c3e1747d480d406a7c6bf5f950632b84bf2fa0073002b0c0047aa701e5",
+  "artifacts": {
+    "krate": "c72b34ff8408177da71ddaefa49fd5dc8ad2f2cc8c9986538a7f4858afdd909a",
+    "next-js": "341bcfde219d7917e369245392c300fa35ba5584b92f95315b640e256093c81c",
+    "astro": "e213be5d71b9b12532feab87e89427f7a162672f4ebefe353f82ebf6d6069b26",
+    "nuxt": "e4b8d5f9d16e8b6595483ccba33def7f01f2902a8880851cff9fd66c0a2b0724",
+    "sveltekit": "2f27348ae228e983655990554e36bc266be90f0cbec6fb466e45c409bd70540e",
+    "react-router": "33dc2e73eadc272c6dc3a512c5de11334b21ef2d2895f3a43b6288d54acbd94e",
+    "vite-react": "019e62d8c17a1b7cb27f920782066a550ee1850b61bb0d3b5cab7ef65dd08c0d"
+  },
+  "source_digest": "14b6279a7c9efaf9b22752b62f32732764449063972a4477b29b636d8c3532df",
+  "inputs_sha256": {
+    "protocol": "27b5bf4d83b333322a233e7e695ffc4d84a5687348fc725321d865d8c1ac1b06",
+    "fixture": "2def64d0d781bd1008de671639aa4a0f091cbe8cbe757700c7f89a9de2845a0f",
+    "harness": "48cba6bf864d681cf8cb93834b6b988b216e7d8edd9b9ef0f88e0b3061739f92"
+  },
+  "actions": [
+    {
+      "click": "#trail",
+      "after": "#group:text-is(\"Trail\")"
+    },
+    {
+      "click": "#add1",
+      "after": "#count:text-is(\"1\")"
+    },
+    {
+      "click": "#add3",
+      "after": "#count:text-is(\"2\")"
+    },
+    {
+      "click": "#basket",
+      "after": "#total:text-is(\"Total £44\")"
+    },
+    {
+      "click": "#plus1",
+      "after": "#total:text-is(\"Total £65\")"
+    },
+    {
+      "click": "#remove3",
+      "after": "#total:text-is(\"Total £42\")"
+    }
+  ],
+  "viewport": [
+    1366,
+    768
+  ],
+  "observations_per_slot": {
+    "fresh_visits": 5,
+    "clicks": 30,
+    "repeat_loads": 5,
+    "scroll_frame_intervals": 660
+  },
+  "measurements": [
+    {
+      "block": 1,
+      "tool": "astro",
+      "metrics": {
+        "cold_lcp_ms": 28,
+        "interaction_p95_ms": 98.79999995231628,
+        "repeat_load_ms": 422.39999997615814,
+        "median_rss_mib": 325.734375,
+        "peak_rss_mib": 334.078125,
+        "cpu_ms_per_visit": 228.07355619999998,
+        "production_kib": 284.615234375,
+        "loaded_js_kib": 69.0234375,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 244.669921875,
+        "slowdown_pct": 0.0
+      },
+      "failed": [],
+      "axes": {
+        "speed": 65.40540258860867,
+        "memory": 48.741207132764934,
+        "cpu": 76.68134929584348,
+        "output": 68.84289524848124,
+        "graphics": 49.95004995004886,
+        "io": 50.53658152932618,
+        "stability": 85.71428571428571
+      },
+      "index": 62.87976538162035
+    },
+    {
+      "block": 1,
+      "tool": "krate",
+      "metrics": {
+        "cold_lcp_ms": 24,
+        "interaction_p95_ms": 98.5,
+        "repeat_load_ms": 388.5,
+        "median_rss_mib": 318.25,
+        "peak_rss_mib": 324.953125,
+        "cpu_ms_per_visit": 221.3135714,
+        "production_kib": 168.0625,
+        "loaded_js_kib": 18.884765625,
+        "frame_p95_ms": 16.799999999999272,
+        "total_transfer_kib": 75.447265625,
+        "slowdown_pct": 0.0
+      },
+      "failed": [],
+      "axes": {
+        "speed": 66.25443882450124,
+        "memory": 49.37212884512115,
+        "cpu": 77.2150232513471,
+        "output": 85.10715653565913,
+        "graphics": 49.80079681275008,
+        "io": 76.65356420702284,
+        "stability": 85.71428571428571
+      },
+      "index": 67.24719433741149
+    },
+    {
+      "block": 1,
+      "tool": "next-js",
+      "metrics": {
+        "cold_lcp_ms": 24,
+        "interaction_p95_ms": 98.59999990463257,
+        "repeat_load_ms": 635.3999999761581,
+        "median_rss_mib": 333.28125,
+        "peak_rss_mib": 343.65625,
+        "cpu_ms_per_visit": 299.223232,
+        "production_kib": 1977.2373046875,
+        "loaded_js_kib": 135.2431640625,
+        "frame_p95_ms": 16.799999999999272,
+        "total_transfer_kib": 478.626953125,
+        "slowdown_pct": 0.0
+      },
+      "failed": [],
+      "axes": {
+        "speed": 62.21370996337718,
+        "memory": 48.107462139840294,
+        "cpu": 71.48145190898708,
+        "output": 40.211551153636435,
+        "graphics": 49.80079681275008,
+        "io": 34.3540570090435,
+        "stability": 85.71428571428571
+      },
+      "index": 55.69722862699721
+    },
+    {
+      "block": 1,
+      "tool": "nuxt",
+      "metrics": {
+        "cold_lcp_ms": 28,
+        "interaction_p95_ms": 131.10000002384186,
+        "repeat_load_ms": 445,
+        "median_rss_mib": 327.0,
+        "peak_rss_mib": 336.296875,
+        "cpu_ms_per_visit": 306.2485534,
+        "production_kib": 424.20703125,
+        "loaded_js_kib": 65.7841796875,
+        "frame_p95_ms": 16.799999999999272,
+        "total_transfer_kib": 202.7275390625,
+        "slowdown_pct": 0.0
+      },
+      "failed": [],
+      "axes": {
+        "speed": 62.62828460473712,
+        "memory": 48.611078915587626,
+        "cpu": 71.00601440691166,
+        "output": 66.38192269433665,
+        "graphics": 49.80079681275008,
+        "io": 55.197888502086364,
+        "stability": 85.71428571428571
+      },
+      "index": 61.06649041219228
+    },
+    {
+      "block": 1,
+      "tool": "react-router",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 98.69999992847443,
+        "repeat_load_ms": 180.5,
+        "median_rss_mib": 329.40625,
+        "peak_rss_mib": 337.78125,
+        "cpu_ms_per_visit": 193.90945019999998,
+        "production_kib": 542.6298828125,
+        "loaded_js_kib": 108.1005859375,
+        "frame_p95_ms": 16.799999999999272,
+        "total_transfer_kib": 363.421875,
+        "slowdown_pct": 67.61710808933906
+      },
+      "failed": [],
+      "axes": {
+        "speed": 72.42415248107368,
+        "memory": 48.46601499720919,
+        "cpu": 79.4567741472539,
+        "output": 58.021882253070814,
+        "graphics": 49.80079681275008,
+        "io": 40.78503059385076,
+        "stability": 8.041051380356635
+      },
+      "index": 58.7814982734151
+    },
+    {
+      "block": 1,
+      "tool": "sveltekit",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 100.0,
+        "repeat_load_ms": 810.0999999046326,
+        "median_rss_mib": 319.515625,
+        "peak_rss_mib": 327.0625,
+        "cpu_ms_per_visit": 189.03864860000004,
+        "production_kib": 363.548828125,
+        "loaded_js_kib": 38.927734375,
+        "frame_p95_ms": 16.799999999999272,
+        "total_transfer_kib": 127.556640625,
+        "slowdown_pct": 0.0
+      },
+      "failed": [],
+      "axes": {
+        "speed": 60.36477836683281,
+        "memory": 49.24277108654688,
+        "cpu": 79.86891712265142,
+        "output": 73.73686927076864,
+        "graphics": 49.80079681275008,
+        "io": 66.1297875296527,
+        "stability": 85.71428571428571
+      },
+      "index": 63.73989485421318
+    },
+    {
+      "block": 1,
+      "tool": "vite-react",
+      "metrics": {
+        "cold_lcp_ms": 16,
+        "interaction_p95_ms": 98.60000002384186,
+        "repeat_load_ms": 192.80000007152557,
+        "median_rss_mib": 321.3125,
+        "peak_rss_mib": 329.0625,
+        "cpu_ms_per_visit": 169.6464438,
+        "production_kib": 278.2099609375,
+        "loaded_js_kib": 67.90625,
+        "frame_p95_ms": 16.799999999999272,
+        "total_transfer_kib": 237.3974609375,
+        "slowdown_pct": 0.0
+      },
+      "failed": [],
+      "axes": {
+        "speed": 72.08468245765354,
+        "memory": 49.09781173367544,
+        "cpu": 81.55307999680647,
+        "output": 69.19413213714141,
+        "graphics": 49.80079681275008,
+        "io": 51.28755664550837,
+        "stability": 85.71428571428571
+      },
+      "index": 65.56103850579512
+    },
+    {
+      "block": 2,
+      "tool": "astro",
+      "metrics": {
+        "cold_lcp_ms": 24,
+        "interaction_p95_ms": 98.80000007152557,
+        "repeat_load_ms": 106.20000004768372,
+        "median_rss_mib": 324.671875,
+        "peak_rss_mib": 333.515625,
+        "cpu_ms_per_visit": 178.97507520000002,
+        "production_kib": 284.615234375,
+        "loaded_js_kib": 69.0234375,
+        "frame_p95_ms": 16.799999999999727,
+        "total_transfer_kib": 244.669921875,
+        "slowdown_pct": 0.817160319214616
+      },
+      "failed": [],
+      "axes": {
+        "speed": 75.65940365931161,
+        "memory": 48.80242944428692,
+        "cpu": 80.73413593346751,
+        "output": 68.84289524848124,
+        "graphics": 49.800796812749404,
+        "io": 50.53658152932618,
+        "stability": 76.7542145099925
+      },
+      "index": 65.74369575180891
+    },
+    {
+      "block": 2,
+      "tool": "krate",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 98.0,
+        "repeat_load_ms": 105.40000009536743,
+        "median_rss_mib": 317.453125,
+        "peak_rss_mib": 324.296875,
+        "cpu_ms_per_visit": 145.735956,
+        "production_kib": 168.0625,
+        "loaded_js_kib": 18.884765625,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 75.447265625,
+        "slowdown_pct": 0.0
+      },
+      "failed": [],
+      "axes": {
+        "speed": 75.89649922539756,
+        "memory": 49.42819526663029,
+        "cpu": 83.73003171037158,
+        "output": 85.10715653565913,
+        "graphics": 49.95004995004886,
+        "io": 76.65356420702284,
+        "stability": 85.71428571428571
+      },
+      "index": 70.84077851331618
+    },
+    {
+      "block": 2,
+      "tool": "next-js",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 82.39999997615814,
+        "repeat_load_ms": 120.70000004768372,
+        "median_rss_mib": 332.1875,
+        "peak_rss_mib": 343.984375,
+        "cpu_ms_per_visit": 203.56990180000003,
+        "production_kib": 1977.2373046875,
+        "loaded_js_kib": 135.2431640625,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 478.626953125,
+        "slowdown_pct": 16.988809822771735
+      },
+      "failed": [],
+      "axes": {
+        "speed": 76.56114764145609,
+        "memory": 48.13596058426179,
+        "cpu": 78.65181132335107,
+        "output": 40.211551153636435,
+        "graphics": 49.95004995004886,
+        "io": 34.3540570090435,
+        "stability": 25.011661872046737
+      },
+      "index": 57.43186772402516
+    },
+    {
+      "block": 2,
+      "tool": "nuxt",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 83.60000002384186,
+        "repeat_load_ms": 213.09999990463257,
+        "median_rss_mib": 326.46875,
+        "peak_rss_mib": 336.015625,
+        "cpu_ms_per_visit": 181.7424436,
+        "production_kib": 424.20703125,
+        "loaded_js_kib": 65.7841796875,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 202.7275390625,
+        "slowdown_pct": 0.9193055113244197
+      },
+      "failed": [],
+      "axes": {
+        "speed": 72.58255277904874,
+        "memory": 48.64151584182321,
+        "cpu": 80.49434746175172,
+        "output": 66.38192269433665,
+        "graphics": 49.95004995004886,
+        "io": 55.197888502086364,
+        "stability": 75.76421936772286
+      },
+      "index": 64.68262344740572
+    },
+    {
+      "block": 2,
+      "tool": "react-router",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 98.89999997615814,
+        "repeat_load_ms": 198,
+        "median_rss_mib": 329.609375,
+        "peak_rss_mib": 337.984375,
+        "cpu_ms_per_visit": 184.7110032,
+        "production_kib": 542.6298828125,
+        "loaded_js_kib": 108.1005859375,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 363.421875,
+        "slowdown_pct": 0.0
+      },
+      "failed": [],
+      "axes": {
+        "speed": 71.7351228880269,
+        "memory": 48.450946872953054,
+        "cpu": 80.23870452282699,
+        "output": 58.021882253070814,
+        "graphics": 49.95004995004886,
+        "io": 40.78503059385076,
+        "stability": 85.71428571428571
+      },
+      "index": 62.82424097199338
+    },
+    {
+      "block": 2,
+      "tool": "sveltekit",
+      "metrics": {
+        "cold_lcp_ms": 16,
+        "interaction_p95_ms": 65.40000009536743,
+        "repeat_load_ms": 105.39999997615814,
+        "median_rss_mib": 318.7890625,
+        "peak_rss_mib": 326.46875,
+        "cpu_ms_per_visit": 160.5712756,
+        "production_kib": 363.548828125,
+        "loaded_js_kib": 38.927734375,
+        "frame_p95_ms": 16.799999999999272,
+        "total_transfer_kib": 127.556640625,
+        "slowdown_pct": 0.0
+      },
+      "failed": [],
+      "axes": {
+        "speed": 79.34330681977845,
+        "memory": 49.29345061375393,
+        "cpu": 82.3658751486318,
+        "output": 73.73686927076864,
+        "graphics": 49.80079681275008,
+        "io": 66.1297875296527,
+        "stability": 85.71428571428571
+      },
+      "index": 69.13917035166041
+    },
+    {
+      "block": 2,
+      "tool": "vite-react",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 98.39999997615814,
+        "repeat_load_ms": 101.80000007152557,
+        "median_rss_mib": 321.328125,
+        "peak_rss_mib": 329.421875,
+        "cpu_ms_per_visit": 176.4325924,
+        "production_kib": 278.2099609375,
+        "loaded_js_kib": 67.90625,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 237.3974609375,
+        "slowdown_pct": 0.0
+      },
+      "failed": [],
+      "axes": {
+        "speed": 76.0518248561099,
+        "memory": 49.08364806834494,
+        "cpu": 80.95570105722028,
+        "output": 69.19413213714141,
+        "graphics": 49.95004995004886,
+        "io": 51.28755664550837,
+        "stability": 85.71428571428571
+      },
+      "index": 66.52342938931085
+    },
+    {
+      "block": 3,
+      "tool": "astro",
+      "metrics": {
+        "cold_lcp_ms": 24,
+        "interaction_p95_ms": 66.19999992847443,
+        "repeat_load_ms": 82.5,
+        "median_rss_mib": 325.0625,
+        "peak_rss_mib": 333.484375,
+        "cpu_ms_per_visit": 162.0345006,
+        "production_kib": 284.615234375,
+        "loaded_js_kib": 69.0234375,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 244.669921875,
+        "slowdown_pct": 21.052631655742626
+      },
+      "failed": [],
+      "axes": {
+        "speed": 80.24209205028579,
+        "memory": 48.78877601774671,
+        "cpu": 82.23373123567119,
+        "output": 68.84289524848124,
+        "graphics": 49.95004995004886,
+        "io": 50.53658152932618,
+        "stability": 21.38836767127959
+      },
+      "index": 64.28528909871456
+    },
+    {
+      "block": 3,
+      "tool": "krate",
+      "metrics": {
+        "cold_lcp_ms": 16,
+        "interaction_p95_ms": 65.70000004768372,
+        "repeat_load_ms": 74.5,
+        "median_rss_mib": 317.296875,
+        "peak_rss_mib": 324.5625,
+        "cpu_ms_per_visit": 141.31732499999998,
+        "production_kib": 168.0625,
+        "loaded_js_kib": 18.884765625,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 75.447265625,
+        "slowdown_pct": 0.0
+      },
+      "failed": [],
+      "axes": {
+        "speed": 81.02482979649865,
+        "memory": 49.42411681100747,
+        "cpu": 84.14511633104405,
+        "output": 85.10715653565913,
+        "graphics": 49.95004995004886,
+        "io": 76.65356420702284,
+        "stability": 85.71428571428571
+      },
+      "index": 72.25502024463363
+    },
+    {
+      "block": 3,
+      "tool": "next-js",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 66.29999995231628,
+        "repeat_load_ms": 139,
+        "median_rss_mib": 332.453125,
+        "peak_rss_mib": 343.625,
+        "cpu_ms_per_visit": 190.23655979999998,
+        "production_kib": 1977.2373046875,
+        "loaded_js_kib": 135.2431640625,
+        "frame_p95_ms": 16.799999999999272,
+        "total_transfer_kib": 478.626953125,
+        "slowdown_pct": 0.0
+      },
+      "failed": [],
+      "axes": {
+        "speed": 77.4610031755788,
+        "memory": 48.13916367382011,
+        "cpu": 79.76715989001048,
+        "output": 40.211551153636435,
+        "graphics": 49.80079681275008,
+        "io": 34.3540570090435,
+        "stability": 85.71428571428571
+      },
+      "index": 61.02461789752339
+    },
+    {
+      "block": 3,
+      "tool": "nuxt",
+      "metrics": {
+        "cold_lcp_ms": 16,
+        "interaction_p95_ms": 49.799999952316284,
+        "repeat_load_ms": 79.29999995231628,
+        "median_rss_mib": 326.03125,
+        "peak_rss_mib": 335.4375,
+        "cpu_ms_per_visit": 160.223209,
+        "production_kib": 424.20703125,
+        "loaded_js_kib": 65.7841796875,
+        "frame_p95_ms": 16.799999999999272,
+        "total_transfer_kib": 202.7275390625,
+        "slowdown_pct": 0.0
+      },
+      "failed": [],
+      "axes": {
+        "speed": 82.87863657007027,
+        "memory": 48.679462597492105,
+        "cpu": 82.39737160997836,
+        "output": 66.38192269433665,
+        "graphics": 49.80079681275008,
+        "io": 55.197888502086364,
+        "stability": 85.71428571428571
+      },
+      "index": 68.20856231553353
+    },
+    {
+      "block": 3,
+      "tool": "react-router",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 65.60000002384186,
+        "repeat_load_ms": 96.89999997615814,
+        "median_rss_mib": 329.234375,
+        "peak_rss_mib": 337.671875,
+        "cpu_ms_per_visit": 174.2758146,
+        "production_kib": 542.6298828125,
+        "loaded_js_kib": 108.1005859375,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 363.421875,
+        "slowdown_pct": 0.0
+      },
+      "failed": [],
+      "axes": {
+        "speed": 79.64159449886094,
+        "memory": 48.47646804993729,
+        "cpu": 81.14460945021898,
+        "output": 58.021882253070814,
+        "graphics": 49.95004995004886,
+        "io": 40.78503059385076,
+        "stability": 85.71428571428571
+      },
+      "index": 65.0533018953767
+    },
+    {
+      "block": 3,
+      "tool": "sveltekit",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 83,
+        "repeat_load_ms": 185.59999990463257,
+        "median_rss_mib": 318.796875,
+        "peak_rss_mib": 327.015625,
+        "cpu_ms_per_visit": 164.8181308,
+        "production_kib": 363.548828125,
+        "loaded_js_kib": 38.927734375,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 127.556640625,
+        "slowdown_pct": 0.0
+      },
+      "failed": [],
+      "axes": {
+        "speed": 73.66334512317653,
+        "memory": 49.272362213512636,
+        "cpu": 81.98350849738098,
+        "output": 73.73686927076864,
+        "graphics": 49.95004995004886,
+        "io": 66.1297875296527,
+        "stability": 85.71428571428571
+      },
+      "index": 67.59534110096938
+    },
+    {
+      "block": 3,
+      "tool": "vite-react",
+      "metrics": {
+        "cold_lcp_ms": 16,
+        "interaction_p95_ms": 65.79999995231628,
+        "repeat_load_ms": 68.10000002384186,
+        "median_rss_mib": 320.875,
+        "peak_rss_mib": 328.875,
+        "cpu_ms_per_visit": 154.225324,
+        "production_kib": 278.2099609375,
+        "loaded_js_kib": 67.90625,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 237.3974609375,
+        "slowdown_pct": 0.10183301811945711
+      },
+      "failed": [],
+      "axes": {
+        "speed": 81.39688475891953,
+        "memory": 49.12170876592863,
+        "cpu": 82.94392781239999,
+        "output": 69.19413213714141,
+        "graphics": 49.95004995004886,
+        "io": 51.28755664550837,
+        "stability": 84.48523056923099
+      },
+      "index": 68.18728030640914
+    },
+    {
+      "block": 4,
+      "tool": "astro",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 81.39999997615814,
+        "repeat_load_ms": 71.70000004768372,
+        "median_rss_mib": 324.96875,
+        "peak_rss_mib": 333.59375,
+        "cpu_ms_per_visit": 160.8359852,
+        "production_kib": 284.615234375,
+        "loaded_js_kib": 69.0234375,
+        "frame_p95_ms": 16.799999999999272,
+        "total_transfer_kib": 244.669921875,
+        "slowdown_pct": 0.40774729434891466
+      },
+      "failed": [],
+      "axes": {
+        "speed": 79.3218893690107,
+        "memory": 48.7882519791581,
+        "cpu": 82.34193775680878,
+        "output": 68.84289524848124,
+        "graphics": 49.80079681275008,
+        "io": 50.53658152932618,
+        "stability": 80.99628350682492
+      },
+      "index": 67.18165328627406
+    },
+    {
+      "block": 4,
+      "tool": "krate",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 66.20000004768372,
+        "repeat_load_ms": 81,
+        "median_rss_mib": 317.578125,
+        "peak_rss_mib": 324.4375,
+        "cpu_ms_per_visit": 138.59002420000002,
+        "production_kib": 168.0625,
+        "loaded_js_kib": 18.884765625,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 75.447265625,
+        "slowdown_pct": 0.8221993337391487
+      },
+      "failed": [],
+      "axes": {
+        "speed": 80.45592351663777,
+        "memory": 49.417950063821124,
+        "cpu": 84.4033783380842,
+        "output": 85.10715653565913,
+        "graphics": 49.95004995004886,
+        "io": 76.65356420702284,
+        "stability": 76.7047698991825
+      },
+      "index": 71.67060297189506
+    },
+    {
+      "block": 4,
+      "tool": "next-js",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 65.39999997615814,
+        "repeat_load_ms": 103.39999997615814,
+        "median_rss_mib": 332.453125,
+        "peak_rss_mib": 344.375,
+        "cpu_ms_per_visit": 188.081207,
+        "production_kib": 1977.2373046875,
+        "loaded_js_kib": 135.2431640625,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 478.626953125,
+        "slowdown_pct": 0.0
+      },
+      "failed": [],
+      "axes": {
+        "speed": 79.31946068478487,
+        "memory": 48.111993035044456,
+        "cpu": 79.95043439773333,
+        "output": 40.211551153636435,
+        "graphics": 49.95004995004886,
+        "io": 34.3540570090435,
+        "stability": 85.71428571428571
+      },
+      "index": 61.552614465349386
+    },
+    {
+      "block": 4,
+      "tool": "nuxt",
+      "metrics": {
+        "cold_lcp_ms": 28,
+        "interaction_p95_ms": 81.39999997615814,
+        "repeat_load_ms": 95.40000009536743,
+        "median_rss_mib": 325.921875,
+        "peak_rss_mib": 335.5,
+        "cpu_ms_per_visit": 160.44775880000003,
+        "production_kib": 424.20703125,
+        "loaded_js_kib": 65.7841796875,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 202.7275390625,
+        "slowdown_pct": 0.0
+      },
+      "failed": [],
+      "axes": {
+        "speed": 77.7152967591151,
+        "memory": 48.68127785443522,
+        "cpu": 82.377049396939,
+        "output": 66.38192269433665,
+        "graphics": 49.95004995004886,
+        "io": 55.197888502086364,
+        "stability": 85.71428571428571
+      },
+      "index": 66.86267292650595
+    },
+    {
+      "block": 4,
+      "tool": "react-router",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 65.70000004768372,
+        "repeat_load_ms": 88.20000004768372,
+        "median_rss_mib": 328.78125,
+        "peak_rss_mib": 337.6875,
+        "cpu_ms_per_visit": 171.95904880000003,
+        "production_kib": 542.6298828125,
+        "loaded_js_kib": 108.1005859375,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 363.421875,
+        "slowdown_pct": 0.8163264819553984
+      },
+      "failed": [],
+      "axes": {
+        "speed": 80.10762653085901,
+        "memory": 48.49283950119524,
+        "cpu": 81.34851553072582,
+        "output": 58.021882253070814,
+        "graphics": 49.95004995004886,
+        "io": 40.78503059385076,
+        "stability": 76.7624025666209
+      },
+      "index": 64.74043247742291
+    },
+    {
+      "block": 4,
+      "tool": "sveltekit",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 65.70000004768372,
+        "repeat_load_ms": 97.60000002384186,
+        "median_rss_mib": 318.875,
+        "peak_rss_mib": 326.4375,
+        "cpu_ms_per_visit": 155.37543399999998,
+        "production_kib": 363.548828125,
+        "loaded_js_kib": 38.927734375,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 127.556640625,
+        "slowdown_pct": 0.7389162861703991
+      },
+      "failed": [],
+      "axes": {
+        "speed": 79.59169931003439,
+        "memory": 49.29131035921782,
+        "cpu": 82.83856307945726,
+        "output": 73.73686927076864,
+        "graphics": 49.95004995004886,
+        "io": 66.1297875296527,
+        "stability": 77.5302352181031
+      },
+      "index": 68.86369250976708
+    },
+    {
+      "block": 4,
+      "tool": "vite-react",
+      "metrics": {
+        "cold_lcp_ms": 16,
+        "interaction_p95_ms": 65.59999990463257,
+        "repeat_load_ms": 65.79999995231628,
+        "median_rss_mib": 320.84375,
+        "peak_rss_mib": 329.59375,
+        "cpu_ms_per_visit": 155.78894340000002,
+        "production_kib": 278.2099609375,
+        "loaded_js_kib": 67.90625,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 237.3974609375,
+        "slowdown_pct": 0.20366603648613868
+      },
+      "failed": [],
+      "axes": {
+        "speed": 81.56181196284408,
+        "memory": 49.09578300356931,
+        "cpu": 82.80074574379044,
+        "output": 69.19413213714141,
+        "graphics": 49.95004995004886,
+        "io": 51.28755664550837,
+        "stability": 83.2909239491442
+      },
+      "index": 68.13975820873912
+    },
+    {
+      "block": 5,
+      "tool": "astro",
+      "metrics": {
+        "cold_lcp_ms": 24,
+        "interaction_p95_ms": 65.5,
+        "repeat_load_ms": 96.5,
+        "median_rss_mib": 325.3828125,
+        "peak_rss_mib": 333.65625,
+        "cpu_ms_per_visit": 173.03904040000003,
+        "production_kib": 284.615234375,
+        "loaded_js_kib": 69.0234375,
+        "frame_p95_ms": 16.799999999999272,
+        "total_transfer_kib": 244.669921875,
+        "slowdown_pct": 0.20325208127487393
+      },
+      "failed": [],
+      "axes": {
+        "speed": 79.54771945283652,
+        "memory": 48.770230445455184,
+        "cpu": 81.25333460164228,
+        "output": 68.84289524848124,
+        "graphics": 49.80079681275008,
+        "io": 50.53658152932618,
+        "stability": 83.29571049716873
+      },
+      "index": 67.18642601307205
+    },
+    {
+      "block": 5,
+      "tool": "krate",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 83.30000007152557,
+        "repeat_load_ms": 87.20000004768372,
+        "median_rss_mib": 317.515625,
+        "peak_rss_mib": 324.6875,
+        "cpu_ms_per_visit": 152.8265312,
+        "production_kib": 168.0625,
+        "loaded_js_kib": 18.884765625,
+        "frame_p95_ms": 16.799999999999272,
+        "total_transfer_kib": 75.447265625,
+        "slowdown_pct": 0.10162604051431323
+      },
+      "failed": [],
+      "axes": {
+        "speed": 78.23213186699934,
+        "memory": 49.41082140484603,
+        "cpu": 83.07243685042471,
+        "output": 85.10715653565913,
+        "graphics": 49.80079681275008,
+        "io": 76.65356420702284,
+        "stability": 84.48769289977241
+      },
+      "index": 71.26766188657514
+    },
+    {
+      "block": 5,
+      "tool": "next-js",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 65.90000009536743,
+        "repeat_load_ms": 104.39999997615814,
+        "median_rss_mib": 332.8125,
+        "peak_rss_mib": 343.734375,
+        "cpu_ms_per_visit": 198.12961600000003,
+        "production_kib": 1977.2373046875,
+        "loaded_js_kib": 135.2431640625,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 478.626953125,
+        "slowdown_pct": 0.9155646945193885
+      },
+      "failed": [],
+      "axes": {
+        "speed": 79.20621076011092,
+        "memory": 48.121921749146765,
+        "cpu": 79.10310861969741,
+        "output": 40.211551153636435,
+        "graphics": 49.95004995004886,
+        "io": 34.3540570090435,
+        "stability": 75.80002478097747
+      },
+      "index": 60.869310621434835
+    },
+    {
+      "block": 5,
+      "tool": "nuxt",
+      "metrics": {
+        "cold_lcp_ms": 16,
+        "interaction_p95_ms": 81.89999997615814,
+        "repeat_load_ms": 97.19999992847443,
+        "median_rss_mib": 325.921875,
+        "peak_rss_mib": 335.703125,
+        "cpu_ms_per_visit": 169.1778932,
+        "production_kib": 424.20703125,
+        "loaded_js_kib": 65.7841796875,
+        "frame_p95_ms": 16.799999999999272,
+        "total_transfer_kib": 202.7275390625,
+        "slowdown_pct": 0.0
+      },
+      "failed": [],
+      "axes": {
+        "speed": 77.95032697668738,
+        "memory": 48.673746372819444,
+        "cpu": 81.59465164996203,
+        "output": 66.38192269433665,
+        "graphics": 49.80079681275008,
+        "io": 55.197888502086364,
+        "stability": 85.71428571428571
+      },
+      "index": 66.78369006576226
+    },
+    {
+      "block": 5,
+      "tool": "react-router",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 99.0,
+        "repeat_load_ms": 185.5,
+        "median_rss_mib": 329.375,
+        "peak_rss_mib": 339.125,
+        "cpu_ms_per_visit": 203.77964060000002,
+        "production_kib": 542.6298828125,
+        "loaded_js_kib": 108.1005859375,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 363.421875,
+        "slowdown_pct": 0.0
+      },
+      "failed": [],
+      "axes": {
+        "speed": 72.20271638888559,
+        "memory": 48.41775110732635,
+        "cpu": 78.63451557093344,
+        "output": 58.021882253070814,
+        "graphics": 49.95004995004886,
+        "io": 40.78503059385076,
+        "stability": 85.71428571428571
+      },
+      "index": 62.68701031863055
+    },
+    {
+      "block": 5,
+      "tool": "sveltekit",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 82.19999992847443,
+        "repeat_load_ms": 137.60000002384186,
+        "median_rss_mib": 318.84375,
+        "peak_rss_mib": 326.46875,
+        "cpu_ms_per_visit": 165.7581068,
+        "production_kib": 363.548828125,
+        "loaded_js_kib": 38.927734375,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 127.556640625,
+        "slowdown_pct": 21.11111099337355
+      },
+      "failed": [],
+      "axes": {
+        "speed": 75.77623988366499,
+        "memory": 49.291332058815144,
+        "cpu": 81.89935687501358,
+        "output": 73.73686927076864,
+        "graphics": 49.95004995004886,
+        "io": 66.1297875296527,
+        "stability": 21.34387360718095
+      },
+      "index": 64.7541561646244
+    },
+    {
+      "block": 5,
+      "tool": "vite-react",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 82.60000002384186,
+        "repeat_load_ms": 64.69999992847443,
+        "median_rss_mib": 320.890625,
+        "peak_rss_mib": 329.015625,
+        "cpu_ms_per_visit": 166.9501818,
+        "production_kib": 278.2099609375,
+        "loaded_js_kib": 67.90625,
+        "frame_p95_ms": 16.799999999999727,
+        "total_transfer_kib": 237.3974609375,
+        "slowdown_pct": 0.0
+      },
+      "failed": [],
+      "axes": {
+        "speed": 79.62692241269026,
+        "memory": 49.11579587552028,
+        "cpu": 81.79288415950015,
+        "output": 69.19413213714141,
+        "graphics": 49.800796812749404,
+        "io": 51.28755664550837,
+        "stability": 85.71428571428571
+      },
+      "index": 67.58748844425
+    },
+    {
+      "block": 6,
+      "tool": "astro",
+      "metrics": {
+        "cold_lcp_ms": 28,
+        "interaction_p95_ms": 65.30000007152557,
+        "repeat_load_ms": 96.79999995231628,
+        "median_rss_mib": 325.140625,
+        "peak_rss_mib": 333.296875,
+        "cpu_ms_per_visit": 173.86423340000002,
+        "production_kib": 284.615234375,
+        "loaded_js_kib": 69.0234375,
+        "frame_p95_ms": 16.799999999999272,
+        "total_transfer_kib": 244.669921875,
+        "slowdown_pct": 0.0
+      },
+      "failed": [],
+      "axes": {
+        "speed": 79.42921007839635,
+        "memory": 48.79280968032258,
+        "cpu": 81.180759345976,
+        "output": 68.84289524848124,
+        "graphics": 49.80079681275008,
+        "io": 50.53658152932618,
+        "stability": 85.71428571428571
+      },
+      "index": 67.27582704030294
+    },
+    {
+      "block": 6,
+      "tool": "krate",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 66.59999990463257,
+        "repeat_load_ms": 85.5,
+        "median_rss_mib": 317.53125,
+        "peak_rss_mib": 324.703125,
+        "cpu_ms_per_visit": 153.0607928,
+        "production_kib": 168.0625,
+        "loaded_js_kib": 18.884765625,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 75.447265625,
+        "slowdown_pct": 0.0
+      },
+      "failed": [],
+      "axes": {
+        "speed": 80.1508382389516,
+        "memory": 49.40961605790956,
+        "cpu": 83.05088715839109,
+        "output": 85.10715653565913,
+        "graphics": 49.95004995004886,
+        "io": 76.65356420702284,
+        "stability": 85.71428571428571
+      },
+      "index": 71.8491966489449
+    },
+    {
+      "block": 6,
+      "tool": "next-js",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 65.5,
+        "repeat_load_ms": 127.89999997615814,
+        "median_rss_mib": 332.671875,
+        "peak_rss_mib": 342.75,
+        "cpu_ms_per_visit": 203.541042,
+        "production_kib": 1977.2373046875,
+        "loaded_js_kib": 135.2431640625,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 478.626953125,
+        "slowdown_pct": 0.0
+      },
+      "failed": [],
+      "axes": {
+        "speed": 78.07803430533448,
+        "memory": 48.16285062552943,
+        "cpu": 78.65419179303663,
+        "output": 40.211551153636435,
+        "graphics": 49.95004995004886,
+        "io": 34.3540570090435,
+        "stability": 85.71428571428571
+      },
+      "index": 61.03196028906506
+    },
+    {
+      "block": 6,
+      "tool": "nuxt",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 82.60000002384186,
+        "repeat_load_ms": 102.69999992847443,
+        "median_rss_mib": 326.078125,
+        "peak_rss_mib": 335.6875,
+        "cpu_ms_per_visit": 175.1201722,
+        "production_kib": 424.20703125,
+        "loaded_js_kib": 65.7841796875,
+        "frame_p95_ms": 16.799999999999272,
+        "total_transfer_kib": 202.7275390625,
+        "slowdown_pct": 0.0
+      },
+      "failed": [],
+      "axes": {
+        "speed": 77.45801618560748,
+        "memory": 48.66842105428794,
+        "cpu": 81.07054872843685,
+        "output": 66.38192269433665,
+        "graphics": 49.80079681275008,
+        "io": 55.197888502086364,
+        "stability": 85.71428571428571
+      },
+      "index": 66.57026038186221
+    },
+    {
+      "block": 6,
+      "tool": "react-router",
+      "metrics": {
+        "cold_lcp_ms": 32,
+        "interaction_p95_ms": 66.0,
+        "repeat_load_ms": 106.60000002384186,
+        "median_rss_mib": 329.15625,
+        "peak_rss_mib": 337.65625,
+        "cpu_ms_per_visit": 188.84571480000002,
+        "production_kib": 542.6298828125,
+        "loaded_js_kib": 108.1005859375,
+        "frame_p95_ms": 16.799999999999272,
+        "total_transfer_kib": 363.421875,
+        "slowdown_pct": 20.8845208906379
+      },
+      "failed": [],
+      "axes": {
+        "speed": 78.69931541919715,
+        "memory": 48.47996419192449,
+        "cpu": 79.88533027066866,
+        "output": 58.021882253070814,
+        "graphics": 49.80079681275008,
+        "io": 40.78503059385076,
+        "stability": 21.51731429609921
+      },
+      "index": 61.21273736580802
+    },
+    {
+      "block": 6,
+      "tool": "sveltekit",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 65.20000004768372,
+        "repeat_load_ms": 137,
+        "median_rss_mib": 318.625,
+        "peak_rss_mib": 326.640625,
+        "cpu_ms_per_visit": 169.93869080000002,
+        "production_kib": 363.548828125,
+        "loaded_js_kib": 38.927734375,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 127.556640625,
+        "slowdown_pct": 0.0
+      },
+      "failed": [],
+      "axes": {
+        "speed": 77.68659967902664,
+        "memory": 49.2932725944451,
+        "cpu": 81.52717213663256,
+        "output": 73.73686927076864,
+        "graphics": 49.95004995004886,
+        "io": 66.1297875296527,
+        "stability": 85.71428571428571
+      },
+      "index": 68.58644137574491
+    },
+    {
+      "block": 6,
+      "tool": "vite-react",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 66.20000004768372,
+        "repeat_load_ms": 93.60000002384186,
+        "median_rss_mib": 320.890625,
+        "peak_rss_mib": 328.640625,
+        "cpu_ms_per_visit": 170.407525,
+        "production_kib": 278.2099609375,
+        "loaded_js_kib": 67.90625,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 237.3974609375,
+        "slowdown_pct": 0.8188331135371874
+      },
+      "failed": [],
+      "axes": {
+        "speed": 79.74832151113458,
+        "memory": 49.12996564787502,
+        "cpu": 81.4856440901002,
+        "output": 69.19413213714141,
+        "graphics": 49.95004995004886,
+        "io": 51.28755664550837,
+        "stability": 76.73779338776092
+      },
+      "index": 67.11717098748763
+    },
+    {
+      "block": 7,
+      "tool": "astro",
+      "metrics": {
+        "cold_lcp_ms": 24,
+        "interaction_p95_ms": 65.30000007152557,
+        "repeat_load_ms": 95.60000002384186,
+        "median_rss_mib": 325.015625,
+        "peak_rss_mib": 333.140625,
+        "cpu_ms_per_visit": 169.5648534,
+        "production_kib": 284.615234375,
+        "loaded_js_kib": 69.0234375,
+        "frame_p95_ms": 16.799999999999272,
+        "total_transfer_kib": 244.669921875,
+        "slowdown_pct": 0.0
+      },
+      "failed": [],
+      "axes": {
+        "speed": 79.62085597577068,
+        "memory": 48.80338029635662,
+        "cpu": 81.56031597194578,
+        "output": 68.84289524848124,
+        "graphics": 49.80079681275008,
+        "io": 50.53658152932618,
+        "stability": 85.71428571428571
+      },
+      "index": 67.38841555761437
+    },
+    {
+      "block": 7,
+      "tool": "krate",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 65.39999997615814,
+        "repeat_load_ms": 105.5,
+        "median_rss_mib": 317.59375,
+        "peak_rss_mib": 324.171875,
+        "cpu_ms_per_visit": 153.9061972,
+        "production_kib": 168.0625,
+        "loaded_js_kib": 18.884765625,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 75.447265625,
+        "slowdown_pct": 0.3061224006951191
+      },
+      "failed": [],
+      "axes": {
+        "speed": 79.20942750459722,
+        "memory": 49.42750769104978,
+        "cpu": 82.9732114154378,
+        "output": 85.10715653565913,
+        "graphics": 49.95004995004886,
+        "io": 76.65356420702284,
+        "stability": 82.12290557066424
+      },
+      "index": 71.40393904306636
+    },
+    {
+      "block": 7,
+      "tool": "next-js",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 98.79999995231628,
+        "repeat_load_ms": 103.70000004768372,
+        "median_rss_mib": 332.578125,
+        "peak_rss_mib": 343.53125,
+        "cpu_ms_per_visit": 195.24615,
+        "production_kib": 1977.2373046875,
+        "loaded_js_kib": 135.2431640625,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 478.626953125,
+        "slowdown_pct": 1.3265306852301872
+      },
+      "failed": [],
+      "axes": {
+        "speed": 75.91779172540788,
+        "memory": 48.13794434658961,
+        "cpu": 79.34441203489695,
+        "output": 40.211551153636435,
+        "graphics": 49.95004995004886,
+        "io": 34.3540570090435,
+        "stability": 72.05882289778806
+      },
+      "index": 59.84850554662775
+    },
+    {
+      "block": 7,
+      "tool": "nuxt",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 82.30000007152557,
+        "repeat_load_ms": 95.60000002384186,
+        "median_rss_mib": 325.984375,
+        "peak_rss_mib": 335.921875,
+        "cpu_ms_per_visit": 173.04333420000003,
+        "production_kib": 424.20703125,
+        "loaded_js_kib": 65.7841796875,
+        "frame_p95_ms": 16.799999999999272,
+        "total_transfer_kib": 202.7275390625,
+        "slowdown_pct": 0.0
+      },
+      "failed": [],
+      "axes": {
+        "speed": 77.86803369310698,
+        "memory": 48.66327811402758,
+        "cpu": 81.25295662852315,
+        "output": 66.38192269433665,
+        "graphics": 49.80079681275008,
+        "io": 55.197888502086364,
+        "stability": 85.71428571428571
+      },
+      "index": 66.70587824905773
+    },
+    {
+      "block": 7,
+      "tool": "react-router",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 66.40000009536743,
+        "repeat_load_ms": 115.89999997615814,
+        "median_rss_mib": 329.3359375,
+        "peak_rss_mib": 337.875,
+        "cpu_ms_per_visit": 190.8357742,
+        "production_kib": 542.6298828125,
+        "loaded_js_kib": 108.1005859375,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 363.421875,
+        "slowdown_pct": 0.20283992605116818
+      },
+      "failed": [],
+      "axes": {
+        "speed": 78.55659179806133,
+        "memory": 48.465186855908,
+        "cpu": 79.71635651692037,
+        "output": 58.021882253070814,
+        "graphics": 49.95004995004886,
+        "io": 40.78503059385076,
+        "stability": 83.30047677860024
+      },
+      "index": 64.41284368402425
+    },
+    {
+      "block": 7,
+      "tool": "sveltekit",
+      "metrics": {
+        "cold_lcp_ms": 24,
+        "interaction_p95_ms": 99.0,
+        "repeat_load_ms": 253.89999997615814,
+        "median_rss_mib": 319.03125,
+        "peak_rss_mib": 327.03125,
+        "cpu_ms_per_visit": 188.47097519999997,
+        "production_kib": 363.548828125,
+        "loaded_js_kib": 38.927734375,
+        "frame_p95_ms": 16.799999999999272,
+        "total_transfer_kib": 127.556640625,
+        "slowdown_pct": 0.0
+      },
+      "failed": [],
+      "axes": {
+        "speed": 69.69297974148468,
+        "memory": 49.262692368231775,
+        "cpu": 79.91722917591197,
+        "output": 73.73686927076864,
+        "graphics": 49.80079681275008,
+        "io": 66.1297875296527,
+        "stability": 85.71428571428571
+      },
+      "index": 66.20650686262267
+    },
+    {
+      "block": 7,
+      "tool": "vite-react",
+      "metrics": {
+        "cold_lcp_ms": 20,
+        "interaction_p95_ms": 98.80000007152557,
+        "repeat_load_ms": 130.20000004768372,
+        "median_rss_mib": 321.265625,
+        "peak_rss_mib": 329.40625,
+        "cpu_ms_per_visit": 178.6912926,
+        "production_kib": 278.2099609375,
+        "loaded_js_kib": 67.90625,
+        "frame_p95_ms": 16.700000000000728,
+        "total_transfer_kib": 237.3974609375,
+        "slowdown_pct": 0.0
+      },
+      "failed": [],
+      "axes": {
+        "speed": 74.59475183226088,
+        "memory": 49.086637950043254,
+        "cpu": 80.758806072174,
+        "output": 69.19413213714141,
+        "graphics": 49.95004995004886,
+        "io": 51.28755664550837,
+        "stability": 85.71428571428571
+      },
+      "index": 66.10952988680607
+    }
+  ],
+  "collection_version": "0.7.0",
+  "review": "Automated checks only, no independent human review",
+  "checks": [
+    "complete-catalogue",
+    "cart-roundtrip",
+    "deep-link"
+  ],
+  "supporting_unverified": [
+    "restore-back",
+    "cache-refresh",
+    "zoom-200"
+  ],
+  "scoring_version": "0.8.0",
+  "configurations": {
+    "krate": {
+      "toolchain": "Node.js v26.15.1 · @krate/core 0.6.0, @krate/runtime 0.6.0",
+      "architecture": "Krate compiler",
+      "rendering": "Static",
+      "deployment": "Local HTTP"
+    },
+    "next-js": {
+      "toolchain": "Node.js v26.15.1 · next 16.5.3, react 19.3.1, react-dom 19.3.1",
+      "architecture": "App Router · React",
+      "rendering": "Static",
+      "deployment": "Local HTTP"
+    },
+    "astro": {
+      "toolchain": "Node.js v26.15.1 · @astrojs/react 7.1.11, astro 7.5.4, react 19.3.1, react-dom 19.3.1",
+      "architecture": "React island · client:load",
+      "rendering": "Static",
+      "deployment": "Local HTTP"
+    },
+    "nuxt": {
+      "toolchain": "Node.js v26.15.1 · nuxt 4.7.1, vue 3.5.48, vue-router 5.7.7",
+      "architecture": "Vue pages",
+      "rendering": "Static",
+      "deployment": "Local HTTP"
+    },
+    "sveltekit": {
+      "toolchain": "Node.js v26.15.1 · @sveltejs/adapter-static 4.0.2, @sveltejs/kit 3.7.0, @sveltejs/vite-plugin-svelte 7.4.0, svelte 5.63.0, vite 8.4.6",
+      "architecture": "Svelte · adapter-static",
+      "rendering": "Static",
+      "deployment": "Local HTTP"
+    },
+    "react-router": {
+      "toolchain": "Node.js v26.15.1 · @react-router/dev 8.5.5, react 19.3.1, react-dom 19.3.1, react-router 8.5.5, vite 8.4.6",
+      "architecture": "Framework mode · React",
+      "rendering": "Static",
+      "deployment": "Local HTTP"
+    },
+    "vite-react": {
+      "toolchain": "Node.js v26.15.1 · react 19.3.1, react-dom 19.3.1, vite 8.4.6",
+      "architecture": "React · build-time prerender",
+      "rendering": "Static",
+      "deployment": "Local HTTP"
+    }
+  },
+  "version": "0.8.0",
+  "original_scoring_version": "0.7.0",
+  "scoring": {
+    "curve": "bounded-ratio",
+    "minimum": 0,
+    "reference": 50,
+    "maximum": 100
+  },
+  "weights": {
+    "speed": 26.31578947368421,
+    "memory": 21.05263157894737,
+    "cpu": 15.789473684210526,
+    "output": 15.789473684210526,
+    "graphics": 10.526315789473685,
+    "io": 5.2631578947368425,
+    "stability": 5.2631578947368425
+  },
+  "summary": {
+    "index": {
+      "krate": 70.93348480654896,
+      "next-js": 59.636586453003254,
+      "astro": 65.99158173277246,
+      "nuxt": 65.84002539975995,
+      "sveltekit": 66.98360045994315,
+      "react-router": 62.81600928381013,
+      "vite-react": 67.03224224697114
+    },
+    "speed": {
+      "krate": 77.3177269962262,
+      "next-js": 75.53676546515003,
+      "astro": 77.03236759631719,
+      "nuxt": 75.58302108119615,
+      "sveltekit": 73.73127841771407,
+      "react-router": 76.19530285785208,
+      "vite-react": 77.86645711308753
+    },
+    "memory": {
+      "krate": 49.4129051629122,
+      "next-js": 48.13104230774749,
+      "astro": 48.783869285155866,
+      "nuxt": 48.65982582149616,
+      "sveltekit": 49.278170184931895,
+      "react-router": 48.4641673680648,
+      "vite-react": 49.10447872070812
+    },
+    "cpu": {
+      "krate": 82.65572643644293,
+      "next-js": 78.136081423959,
+      "astro": 80.85508059162214,
+      "nuxt": 80.02756284035753,
+      "sveltekit": 81.48580314795423,
+      "react-router": 80.06068657279259,
+      "vite-react": 81.7558269902845
+    },
+    "output": {
+      "krate": 85.10715653565913,
+      "next-js": 40.211551153636435,
+      "astro": 68.84289524848124,
+      "nuxt": 66.38192269433665,
+      "sveltekit": 73.73686927076864,
+      "react-router": 58.021882253070814,
+      "vite-react": 69.19413213714141
+    },
+    "graphics": {
+      "krate": 49.90740619653492,
+      "next-js": 49.90740619653492,
+      "astro": 49.84344056626392,
+      "nuxt": 49.843440566264015,
+      "sveltekit": 49.88608431977795,
+      "react-router": 49.90740619653492,
+      "vite-react": 49.90740619653482
+    },
+    "io": {
+      "krate": 76.65356420702284,
+      "next-js": 34.3540570090435,
+      "astro": 50.53658152932618,
+      "nuxt": 55.197888502086364,
+      "sveltekit": 66.1297875296527,
+      "react-router": 40.78503059385076,
+      "vite-react": 51.28755664550837
+    },
+    "stability": {
+      "krate": 83.73893017525171,
+      "next-js": 73.67537891542216,
+      "astro": 74.22534761830326,
+      "nuxt": 84.29284766477673,
+      "sveltekit": 75.34936248524465,
+      "react-router": 63.82344316636202,
+      "vite-react": 83.91015582332557
+    }
+  },
+  "definitions": {
+    "cold_lcp_ms": {
+      "name": "cold_lcp_ms",
+      "reference": 1000,
+      "source": "cold_ms",
+      "stat": "median",
+      "count": 5,
+      "offset": 0
+    },
+    "interaction_p95_ms": {
+      "name": "interaction_p95_ms",
+      "reference": 100,
+      "source": "warm_ms",
+      "stat": "p95",
+      "count": 30,
+      "offset": 0
+    },
+    "repeat_load_ms": {
+      "name": "repeat_load_ms",
+      "reference": 400,
+      "source": "repeat_ms",
+      "stat": "median",
+      "count": 5,
+      "offset": 0
+    },
+    "median_rss_mib": {
+      "name": "median_rss_mib",
+      "reference": 256,
+      "source": "rss_mib",
+      "stat": "median",
+      "count": "2+",
+      "offset": 0
+    },
+    "peak_rss_mib": {
+      "name": "peak_rss_mib",
+      "reference": 384,
+      "source": "rss_mib",
+      "stat": "max",
+      "count": "2+",
+      "offset": 0
+    },
+    "cpu_ms_per_visit": {
+      "name": "cpu_ms_per_visit",
+      "reference": 750,
+      "source": "cpu_ms",
+      "stat": "per_unit",
+      "count": 1,
+      "offset": 0
+    },
+    "production_kib": {
+      "name": "production_kib",
+      "reference": 1500,
+      "source": "release_bytes",
+      "stat": "kib",
+      "count": 1,
+      "offset": 0
+    },
+    "loaded_js_kib": {
+      "name": "loaded_js_kib",
+      "reference": 80,
+      "source": "js_bytes",
+      "stat": "kib",
+      "count": 5,
+      "offset": 1
+    },
+    "frame_p95_ms": {
+      "name": "frame_p95_ms",
+      "reference": 16.666666666666668,
+      "source": "frames_ms",
+      "stat": "p95",
+      "count": 660,
+      "offset": 0
+    },
+    "total_transfer_kib": {
+      "name": "total_transfer_kib",
+      "reference": 250,
+      "source": "traffic_bytes",
+      "stat": "kib",
+      "count": 5,
+      "offset": 1
+    },
+    "slowdown_pct": {
+      "name": "slowdown_pct",
+      "reference": 5,
+      "source": "warm_ms",
+      "stat": "slowdown",
+      "count": 30,
+      "offset": 1
+    }
+  },
+  "pairs": [
+    {
+      "a": "krate",
+      "b": "next-js",
+      "delta": 11.296898353545709,
+      "low": 10.621417314597384,
+      "high": 12.097998602058029,
+      "verdict": "above +2",
+      "categories": {
+        "speed": {
+          "delta": 1.7809615310761728,
+          "low": 0.4109682591347905,
+          "high": 3.1014305012495953
+        },
+        "memory": {
+          "delta": 1.2818628551647109,
+          "low": 1.2669113056811503,
+          "high": 1.2938754602469729
+        },
+        "cpu": {
+          "delta": 4.5196450124839345,
+          "low": 4.0712626383703565,
+          "high": 5.011309003744616
+        },
+        "output": {
+          "delta": 44.895605382022694,
+          "low": 44.895605382022694,
+          "high": 44.895605382022694
+        },
+        "graphics": {
+          "delta": 0.0,
+          "low": -0.06396563027090504,
+          "high": 0.06396563027090504
+        },
+        "io": {
+          "delta": 42.29950719797934,
+          "low": 42.29950719797934,
+          "high": 42.29950719797934
+        },
+        "stability": {
+          "delta": 10.063551259829552,
+          "low": -2.574147375743775,
+          "high": 28.69423175976972
+        }
+      }
+    },
+    {
+      "a": "krate",
+      "b": "astro",
+      "delta": 4.941903073776502,
+      "low": 4.25541990291749,
+      "high": 6.009344492001369,
+      "verdict": "above +2",
+      "categories": {
+        "speed": {
+          "delta": 0.28535939990901227,
+          "low": -0.3556173829276596,
+          "high": 0.8344054904212003
+        },
+        "memory": {
+          "delta": 0.629035877756337,
+          "low": 0.6236216039601804,
+          "high": 0.6342373292276429
+        },
+        "cpu": {
+          "delta": 1.8006458448207923,
+          "low": 1.2850377575258338,
+          "high": 2.285885418682085
+        },
+        "output": {
+          "delta": 16.264261287177888,
+          "low": 16.264261287177888,
+          "high": 16.264261287177888
+        },
+        "graphics": {
+          "delta": 0.06396563027099944,
+          "low": -0.021321876756968346,
+          "high": 0.14925313729877843
+        },
+        "io": {
+          "delta": 26.11698267769666,
+          "low": 26.11698267769666,
+          "high": 26.11698267769666
+        },
+        "stability": {
+          "delta": 9.51358255694845,
+          "low": -2.0819721571320144,
+          "high": 28.505489656041966
+        }
+      }
+    },
+    {
+      "a": "krate",
+      "b": "nuxt",
+      "delta": 5.093459406789011,
+      "low": 4.565093693955268,
+      "high": 5.673258554566822,
+      "verdict": "above +2",
+      "categories": {
+        "speed": {
+          "delta": 1.7347059150300481,
+          "low": 0.3401078077422243,
+          "high": 2.9575498083944916
+        },
+        "memory": {
+          "delta": 0.7530793414160399,
+          "low": 0.7419370141565115,
+          "high": 0.7667210037884199
+        },
+        "cpu": {
+          "delta": 2.6281635960854004,
+          "low": 1.7462817874659666,
+          "high": 3.9081484615788185
+        },
+        "output": {
+          "delta": 18.725233841322478,
+          "low": 18.725233841322478,
+          "high": 18.725233841322478
+        },
+        "graphics": {
+          "delta": 0.06396563027090707,
+          "low": 0.021321876756968346,
+          "high": 0.1279312605418101
+        },
+        "io": {
+          "delta": 21.455675704936475,
+          "low": 21.455675704936475,
+          "high": 21.455675704936475
+        },
+        "stability": {
+          "delta": -0.5539174895250198,
+          "low": -4.374275369847301,
+          "high": 3.5760322973648266
+        }
+      }
+    },
+    {
+      "a": "krate",
+      "b": "sveltekit",
+      "delta": 3.9498843466058164,
+      "low": 2.874823727705084,
+      "high": 5.001484502495127,
+      "verdict": "above +2",
+      "categories": {
+        "speed": {
+          "delta": 3.586448578512133,
+          "low": 0.5456023829929738,
+          "high": 6.367714635769665
+        },
+        "memory": {
+          "delta": 0.1347349779803082,
+          "low": 0.1235141468443471,
+          "high": 0.1478827453903518
+        },
+        "cpu": {
+          "delta": 1.1699232884887039,
+          "low": -0.24257456921029277,
+          "high": 2.1758496644473206
+        },
+        "output": {
+          "delta": 11.370287264890493,
+          "low": 11.370287264890493,
+          "high": 11.370287264890493
+        },
+        "graphics": {
+          "delta": 0.021321876756971392,
+          "low": -0.04264375351393669,
+          "high": 0.08528750702787338
+        },
+        "io": {
+          "delta": 10.523776677370137,
+          "low": 10.523776677370137,
+          "high": 10.523776677370137
+        },
+        "stability": {
+          "delta": 8.389567690007055,
+          "low": -1.6570865356835713,
+          "high": 26.943713222693397
+        }
+      }
+    },
+    {
+      "a": "krate",
+      "b": "react-router",
+      "delta": 8.117475522738832,
+      "low": 7.329827259783791,
+      "high": 9.112496859028337,
+      "verdict": "above +2",
+      "categories": {
+        "speed": {
+          "delta": 1.1224241383741145,
+          "low": -1.709056663199186,
+          "high": 3.4147987386517764
+        },
+        "memory": {
+          "delta": 0.9487377948474034,
+          "low": 0.927326404641771,
+          "high": 0.96888262162424
+        },
+        "cpu": {
+          "delta": 2.5950398636503422,
+          "low": 0.8605633085702554,
+          "high": 3.6767413409091136
+        },
+        "output": {
+          "delta": 27.085274282588315,
+          "low": 27.085274282588315,
+          "high": 27.085274282588315
+        },
+        "graphics": {
+          "delta": 0.0,
+          "low": -0.06396563027090504,
+          "high": 0.06396563027090504
+        },
+        "io": {
+          "delta": 35.868533613172076,
+          "low": 35.868533613172076,
+          "high": 35.868533613172076
+        },
+        "stability": {
+          "delta": 19.91548700888969,
+          "low": -0.6799009197601842,
+          "high": 45.68675512614235
+        }
+      }
+    },
+    {
+      "a": "krate",
+      "b": "vite-react",
+      "delta": 3.901242559577832,
+      "low": 3.0455514979703957,
+      "high": 4.613278448413392,
+      "verdict": "above +2",
+      "categories": {
+        "speed": {
+          "delta": -0.5487301168613357,
+          "low": -2.77933095639498,
+          "high": 1.6499715593948545
+        },
+        "memory": {
+          "delta": 0.30842644220408033,
+          "low": 0.2888321260024743,
+          "high": 0.327969098667496
+        },
+        "cpu": {
+          "delta": 0.8998994461584289,
+          "low": -0.9706793230760614,
+          "high": 2.094535107551102
+        },
+        "output": {
+          "delta": 15.91302439851772,
+          "low": 15.91302439851772,
+          "high": 15.91302439851772
+        },
+        "graphics": {
+          "delta": 9.947598300641403e-14,
+          "low": 0.0,
+          "high": 2.8929239955946937e-13
+        },
+        "io": {
+          "delta": 25.366007561514472,
+          "low": 25.366007561514472,
+          "high": 25.366007561514472
+        },
+        "stability": {
+          "delta": -0.17122564807385743,
+          "low": -3.258322002313276,
+          "high": 3.500263185428957
+        }
+      }
+    },
+    {
+      "a": "next-js",
+      "b": "astro",
+      "delta": -6.354995279769207,
+      "low": -7.390159941571874,
+      "high": -5.233545802185078,
+      "verdict": "below -2",
+      "categories": {
+        "speed": {
+          "delta": -1.4956021311671606,
+          "low": -2.68209410240205,
+          "high": -0.2863650961172368
+        },
+        "memory": {
+          "delta": -0.6528269774083739,
+          "low": -0.6642960715337439,
+          "high": -0.6406424081132585
+        },
+        "cpu": {
+          "delta": -2.718999167663142,
+          "low": -3.5893100526726096,
+          "high": -2.221906807776581
+        },
+        "output": {
+          "delta": -28.631344094844806,
+          "low": -28.631344094844806,
+          "high": -28.631344094844806
+        },
+        "graphics": {
+          "delta": 0.06396563027099944,
+          "low": -0.021321876756968346,
+          "high": 0.1492531372989713
+        },
+        "io": {
+          "delta": -16.182524520282676,
+          "low": -16.182524520282676,
+          "high": -16.182524520282676
+        },
+        "stability": {
+          "delta": -0.5499687028811024,
+          "low": -23.246191947146933,
+          "high": 24.149846012514136
+        }
+      }
+    },
+    {
+      "a": "next-js",
+      "b": "nuxt",
+      "delta": -6.203438946756698,
+      "low": -6.818437537069705,
+      "high": -5.6272776378095895,
+      "verdict": "below -2",
+      "categories": {
+        "speed": {
+          "delta": -0.046255616046124715,
+          "low": -2.172306794720537,
+          "high": 1.8449186227707355
+        },
+        "memory": {
+          "delta": -0.5287835137486709,
+          "low": -0.5467501212796303,
+          "high": -0.5112149296387695
+        },
+        "cpu": {
+          "delta": -1.891481416398534,
+          "low": -2.4393041144765397,
+          "high": -1.0450837842497975
+        },
+        "output": {
+          "delta": -26.170371540700216,
+          "low": -26.170371540700216,
+          "high": -26.170371540700216
+        },
+        "graphics": {
+          "delta": 0.06396563027090707,
+          "low": 0.021321876756968346,
+          "high": 0.1279312605418101
+        },
+        "io": {
+          "delta": -20.843831493042863,
+          "low": -20.843831493042863,
+          "high": -20.843831493042863
+        },
+        "stability": {
+          "delta": -10.617468749354572,
+          "low": -25.118199462404892,
+          "high": 0.0
+        }
+      }
+    },
+    {
+      "a": "next-js",
+      "b": "sveltekit",
+      "delta": -7.347014006939893,
+      "low": -9.057768096282905,
+      "high": -5.876212170189745,
+      "verdict": "below -2",
+      "categories": {
+        "speed": {
+          "delta": 1.8054870474359603,
+          "low": -0.2708507825831613,
+          "high": 3.7403127718264364
+        },
+        "memory": {
+          "delta": -1.1471278771844027,
+          "low": -1.1622605704568747,
+          "high": -1.1335427822317266
+        },
+        "cpu": {
+          "delta": -3.3497217239952306,
+          "low": -5.238495050500676,
+          "high": -1.9398966126210777
+        },
+        "output": {
+          "delta": -33.5253181171322,
+          "low": -33.5253181171322,
+          "high": -33.5253181171322
+        },
+        "graphics": {
+          "delta": 0.021321876756971392,
+          "low": -0.04264375351393669,
+          "high": 0.08528750702787338
+        },
+        "io": {
+          "delta": -31.7757305206092,
+          "low": -31.7757305206092,
+          "high": -31.7757305206092
+        },
+        "stability": {
+          "delta": -1.6739835698224965,
+          "low": -25.627890478692763,
+          "high": 22.445997264706726
+        }
+      }
+    },
+    {
+      "a": "next-js",
+      "b": "react-router",
+      "delta": -3.179422830806876,
+      "low": -4.359915181901541,
+      "high": -1.9045690806952698,
+      "verdict": "unresolved",
+      "categories": {
+        "speed": {
+          "delta": -0.6585373927020584,
+          "low": -4.487551434524291,
+          "high": 2.8669999951557292
+        },
+        "memory": {
+          "delta": -0.3331250603173075,
+          "low": -0.35467385438401877,
+          "high": -0.31535865343088126
+        },
+        "cpu": {
+          "delta": -1.9246051488335922,
+          "low": -4.124254104109743,
+          "high": -0.5474326431675942
+        },
+        "output": {
+          "delta": -17.81033109943438,
+          "low": -17.81033109943438,
+          "high": -17.81033109943438
+        },
+        "graphics": {
+          "delta": 0.0,
+          "low": -0.06396563027090504,
+          "high": 0.06396563027090504
+        },
+        "io": {
+          "delta": -6.430973584807262,
+          "low": -6.430973584807262,
+          "high": -6.430973584807262
+        },
+        "stability": {
+          "delta": 9.85193574906014,
+          "low": -21.78220334741523,
+          "high": 42.451644674536674
+        }
+      }
+    },
+    {
+      "a": "next-js",
+      "b": "vite-react",
+      "delta": -7.395655793967877,
+      "low": -8.513637123262951,
+      "high": -6.454246533474665,
+      "verdict": "below -2",
+      "categories": {
+        "speed": {
+          "delta": -2.3296916479375085,
+          "low": -5.3300121614784794,
+          "high": -0.17006680160950996
+        },
+        "memory": {
+          "delta": -0.9734364129606305,
+          "low": -0.9862690253210715,
+          "high": -0.9592201285347538
+        },
+        "cpu": {
+          "delta": -3.6197455663255056,
+          "low": -5.919533541776957,
+          "high": -2.22957153405057
+        },
+        "output": {
+          "delta": -28.982580983504974,
+          "low": -28.982580983504974,
+          "high": -28.982580983504974
+        },
+        "graphics": {
+          "delta": 9.947598300641403e-14,
+          "low": -0.06396563027090504,
+          "high": 0.06396563027119433
+        },
+        "io": {
+          "delta": -16.933499636464866,
+          "low": -16.933499636464866,
+          "high": -16.933499636464866
+        },
+        "stability": {
+          "delta": -10.23477690790341,
+          "low": -29.03631907305447,
+          "high": 2.6063244559029783
+        }
+      }
+    },
+    {
+      "a": "astro",
+      "b": "nuxt",
+      "delta": 0.15155633301250862,
+      "low": -1.2772766830900935,
+      "high": 1.1173421772543222,
+      "verdict": "within ±2",
+      "categories": {
+        "speed": {
+          "delta": 1.4493465151210358,
+          "low": 0.026984725159975045,
+          "high": 2.4546928004991093
+        },
+        "memory": {
+          "delta": 0.12404346365970298,
+          "low": 0.1097724803788641,
+          "high": 0.1398171438399071
+        },
+        "cpu": {
+          "delta": 0.8275177512646081,
+          "low": -0.10521617238976384,
+          "high": 2.482057209642353
+        },
+        "output": {
+          "delta": 2.4609725541445897,
+          "low": 2.4609725541445897,
+          "high": 2.4609725541445897
+        },
+        "graphics": {
+          "delta": -9.237055564881302e-14,
+          "low": -0.08528750702806624,
+          "high": 0.08528750702787338
+        },
+        "io": {
+          "delta": -4.661306972760187,
+          "low": -4.661306972760187,
+          "high": -4.661306972760187
+        },
+        "stability": {
+          "delta": -10.06750004647347,
+          "low": -28.242250905211304,
+          "high": 0.07877288709884615
+        }
+      }
+    },
+    {
+      "a": "astro",
+      "b": "sveltekit",
+      "delta": -0.992018727170686,
+      "low": -2.3549640830950387,
+      "high": 0.48948197608582483,
+      "verdict": "unresolved",
+      "categories": {
+        "speed": {
+          "delta": 3.301089178603121,
+          "low": 0.19687761924739025,
+          "high": 6.223994359015377
+        },
+        "memory": {
+          "delta": -0.49430089977602876,
+          "low": -0.50690583702238,
+          "high": -0.48028112204243356
+        },
+        "cpu": {
+          "delta": -0.6307225563320884,
+          "low": -1.683894010086139,
+          "high": 0.36504412102849976
+        },
+        "output": {
+          "delta": -4.893974022287395,
+          "low": -4.893974022287395,
+          "high": -4.893974022287395
+        },
+        "graphics": {
+          "delta": -0.04264375351402805,
+          "low": -0.1066093837850346,
+          "high": 0.04264375351384026
+        },
+        "io": {
+          "delta": -15.593206000326525,
+          "low": -15.593206000326525,
+          "high": -15.593206000326525
+        },
+        "stability": {
+          "delta": -1.124014866941394,
+          "low": -27.412255284759265,
+          "high": 25.2707770665243
+        }
+      }
+    },
+    {
+      "a": "astro",
+      "b": "react-router",
+      "delta": 3.1755724489623307,
+      "low": 1.651563954575185,
+      "high": 4.600534929796112,
+      "verdict": "unresolved",
+      "categories": {
+        "speed": {
+          "delta": 0.8370647384651022,
+          "low": -2.3218491912606316,
+          "high": 3.5882443283771557
+        },
+        "memory": {
+          "delta": 0.31970191709106643,
+          "low": 0.2976854658139355,
+          "high": 0.338160976575935
+        },
+        "cpu": {
+          "delta": 0.79439401882955,
+          "low": -0.5577628110043094,
+          "high": 1.7281746812079806
+        },
+        "output": {
+          "delta": 10.821012995410427,
+          "low": 10.821012995410427,
+          "high": 10.821012995410427
+        },
+        "graphics": {
+          "delta": -0.06396563027099944,
+          "low": -0.12793126054209938,
+          "high": 0.021321876756968346
+        },
+        "io": {
+          "delta": 9.751550935475414,
+          "low": 9.751550935475414,
+          "high": 9.751550935475414
+        },
+        "stability": {
+          "delta": 10.401904451941242,
+          "low": -20.33469483368945,
+          "high": 43.0636841541066
+        }
+      }
+    },
+    {
+      "a": "astro",
+      "b": "vite-react",
+      "delta": -1.0406605141986702,
+      "low": -2.2915490615905583,
+      "high": 0.10478663762801789,
+      "verdict": "unresolved",
+      "categories": {
+        "speed": {
+          "delta": -0.8340895167703479,
+          "low": -3.3192994998832392,
+          "high": 1.647818763539206
+        },
+        "memory": {
+          "delta": -0.3206094355522566,
+          "low": -0.34148132351563226,
+          "high": -0.3000442923765344
+        },
+        "cpu": {
+          "delta": -0.9007463986623634,
+          "low": -2.362675074369542,
+          "high": 0.06740462921414649
+        },
+        "output": {
+          "delta": -0.3512368886601678,
+          "low": -0.3512368886601678,
+          "high": -0.3512368886601678
+        },
+        "graphics": {
+          "delta": -0.06396563027089996,
+          "low": -0.14925313729877843,
+          "high": 0.02132187675706478
+        },
+        "io": {
+          "delta": -0.7509751161821896,
+          "low": -0.7509751161821896,
+          "high": -0.7509751161821896
+        },
+        "stability": {
+          "delta": -9.684808205022307,
+          "low": -28.32152284259249,
+          "high": 2.2215472225948827
+        }
+      }
+    },
+    {
+      "a": "nuxt",
+      "b": "sveltekit",
+      "delta": -1.1435750601831944,
+      "low": -2.700521556765078,
+      "high": 0.29782200478926973,
+      "verdict": "unresolved",
+      "categories": {
+        "speed": {
+          "delta": 1.851742663482085,
+          "low": -1.974307839247412,
+          "high": 5.5699572335056615
+        },
+        "memory": {
+          "delta": -0.6183443634357317,
+          "low": -0.6325687589603858,
+          "high": -0.6052996387692734
+        },
+        "cpu": {
+          "delta": -1.4582403075966965,
+          "low": -4.115385907821322,
+          "high": 0.3244926486184373
+        },
+        "output": {
+          "delta": -7.354946576431985,
+          "low": -7.354946576431985,
+          "high": -7.354946576431985
+        },
+        "graphics": {
+          "delta": -0.04264375351393568,
+          "low": -0.10660938378484174,
+          "high": 0.04264375351393669
+        },
+        "io": {
+          "delta": -10.931899027566338,
+          "low": -10.931899027566338,
+          "high": -10.931899027566338
+        },
+        "stability": {
+          "delta": 8.943485179532075,
+          "low": -3.0951640776437057,
+          "high": 28.756469545356698
+        }
+      }
+    },
+    {
+      "a": "nuxt",
+      "b": "react-router",
+      "delta": 3.0240161159498222,
+      "low": 2.204244413878595,
+      "high": 3.9809287490628242,
+      "verdict": "above +2",
+      "categories": {
+        "speed": {
+          "delta": -0.6122817766559336,
+          "low": -4.2379931168979095,
+          "high": 2.3694278307034415
+        },
+        "memory": {
+          "delta": 0.19565845343136345,
+          "low": 0.1733103966304463,
+          "high": 0.21938169352894374
+        },
+        "cpu": {
+          "delta": -0.03312373243505817,
+          "low": -3.0398200206466623,
+          "high": 1.7896472238563834
+        },
+        "output": {
+          "delta": 8.360040441265838,
+          "low": 8.360040441265838,
+          "high": 8.360040441265838
+        },
+        "graphics": {
+          "delta": -0.06396563027090707,
+          "low": -0.10660938378484174,
+          "high": -0.021321876756968346
+        },
+        "io": {
+          "delta": 14.412857908235601,
+          "low": 14.412857908235601,
+          "high": 14.412857908235601
+        },
+        "stability": {
+          "delta": 20.46940449841471,
+          "low": -1.21920580139649,
+          "high": 46.70355179939967
+        }
+      }
+    },
+    {
+      "a": "nuxt",
+      "b": "vite-react",
+      "delta": -1.192216847211179,
+      "low": -2.4760580365047815,
+      "high": -0.1989333605134606,
+      "verdict": "unresolved",
+      "categories": {
+        "speed": {
+          "delta": -2.2834360318913838,
+          "low": -5.179581084437051,
+          "high": 0.3837796862234037
+        },
+        "memory": {
+          "delta": -0.4446528992119596,
+          "low": -0.4631992982963179,
+          "high": -0.428895972839059
+        },
+        "cpu": {
+          "delta": -1.7282641499269715,
+          "low": -4.76394814938988,
+          "high": -0.046472209172811016
+        },
+        "output": {
+          "delta": -2.8122094428047575,
+          "low": -2.8122094428047575,
+          "high": -2.8122094428047575
+        },
+        "graphics": {
+          "delta": -0.0639656302708076,
+          "low": -0.12793126054171364,
+          "high": -0.021321876756679053
+        },
+        "io": {
+          "delta": 3.910331856577997,
+          "low": 3.910331856577997,
+          "high": 3.910331856577997
+        },
+        "stability": {
+          "delta": 0.3826918414511624,
+          "low": -3.918119610649577,
+          "high": 4.022647446375585
+        }
+      }
+    },
+    {
+      "a": "sveltekit",
+      "b": "react-router",
+      "delta": 4.167591176133016,
+      "low": 2.7636162668456388,
+      "high": 5.64620125634634,
+      "verdict": "above +2",
+      "categories": {
+        "speed": {
+          "delta": -2.4640244401380187,
+          "low": -7.1657217963474915,
+          "high": 2.193330147961177
+        },
+        "memory": {
+          "delta": 0.8140028168670952,
+          "low": 0.7935121826704332,
+          "high": 0.8377827958845673
+        },
+        "cpu": {
+          "delta": 1.4251165751616384,
+          "low": 0.748895757901857,
+          "high": 2.155648597300094
+        },
+        "output": {
+          "delta": 15.714987017697823,
+          "low": 15.714987017697823,
+          "high": 15.714987017697823
+        },
+        "graphics": {
+          "delta": -0.021321876756971392,
+          "low": -0.08528750702787338,
+          "high": 0.04264375351393669
+        },
+        "io": {
+          "delta": 25.34475693580194,
+          "low": 25.34475693580194,
+          "high": 25.34475693580194
+        },
+        "stability": {
+          "delta": 11.525919318882636,
+          "low": -18.19694280002334,
+          "high": 42.80435476509417
+        }
+      }
+    },
+    {
+      "a": "sveltekit",
+      "b": "vite-react",
+      "delta": -0.04864178702798431,
+      "low": -1.297139970144325,
+      "high": 1.2571613227830625,
+      "verdict": "within ±2",
+      "categories": {
+        "speed": {
+          "delta": -4.135178695373469,
+          "low": -7.405020171085787,
+          "high": -0.9703857600615992
+        },
+        "memory": {
+          "delta": 0.17369146422377213,
+          "low": 0.15801759270919394,
+          "high": 0.1896710394052182
+        },
+        "cpu": {
+          "delta": -0.270023842330275,
+          "low": -0.9580691531000554,
+          "high": 0.40011898251982003
+        },
+        "output": {
+          "delta": 4.542737133627227,
+          "low": 4.542737133627227,
+          "high": 4.542737133627227
+        },
+        "graphics": {
+          "delta": -0.021321876756871916,
+          "low": -0.08528750702787338,
+          "high": 0.04264375351422599
+        },
+        "io": {
+          "delta": 14.842230884144335,
+          "low": 14.842230884144335,
+          "high": 14.842230884144335
+        },
+        "stability": {
+          "delta": -8.560793338080913,
+          "low": -27.95087449383881,
+          "high": 3.0914500126019613
+        }
+      }
+    },
+    {
+      "a": "react-router",
+      "b": "vite-react",
+      "delta": -4.2162329631610005,
+      "low": -5.4631495132961145,
+      "high": -3.0239149811383896,
+      "verdict": "below -2",
+      "categories": {
+        "speed": {
+          "delta": -1.6711542552354501,
+          "low": -4.063797419411086,
+          "high": 0.8189449014025213
+        },
+        "memory": {
+          "delta": -0.6403113526433231,
+          "low": -0.6614406837893847,
+          "high": -0.6208554743240953
+        },
+        "cpu": {
+          "delta": -1.6951404174919134,
+          "low": -2.262420601751882,
+          "high": -1.1673928616030744
+        },
+        "output": {
+          "delta": -11.172249884070595,
+          "low": -11.172249884070595,
+          "high": -11.172249884070595
+        },
+        "graphics": {
+          "delta": 9.947598300641403e-14,
+          "low": -0.06396563027090504,
+          "high": 0.06396563027119433
+        },
+        "io": {
+          "delta": -10.502526051657604,
+          "low": -10.502526051657604,
+          "high": -10.502526051657604
+        },
+        "stability": {
+          "delta": -20.08671265696355,
+          "low": -45.14177193902641,
+          "high": -0.7570666053526541
+        }
+      }
+    }
+  ]
+}
