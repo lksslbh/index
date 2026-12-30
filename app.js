@@ -466,7 +466,7 @@ function setSheet(key,first=false,id=first?params.get('study'):null){
   desc=by.startsWith('-');
   $('heading').textContent=titles[key];
   $('browse-projects').hidden=key==='all';
-  const intro={web:'Compare load times, responsiveness and memory across web frameworks.',
+  const intro={web:'Static catalogue study · 29 December 2026 · 0–100 scale',
     tooling:'Compare clean builds, incremental edits and production output.',
     server:'Compare throughput, response times and memory at the same load.',
     engine:'Compare first results, sustained execution and memory use.',

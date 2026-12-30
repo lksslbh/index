@@ -81,7 +81,7 @@ function renderGuide(){
   document.title=title+' | Web Analysis';
   $(method?'method':'dictionary').setAttribute('aria-current','page');
   main.innerHTML='<div class="guide-title"><h1>'+title+'</h1><p>'+
-    (method?'How we design fair tests, collect measurements and calculate the Index.':'Search hardware measurements by name, unit or definition. Scored inputs contribute to a category. Diagnostics help explain a result and carry no points.')+'</p></div>'+
+    (method?'How the static catalogue study uses the 0–100 Index.':'Search hardware measurements by name, unit or definition. Scored inputs contribute to a category. Diagnostics help explain a result and carry no points.')+'</p><a class="text" href="benchmarks/#method">See the six-app pilot’s logarithmic scoring method '+icon('arrow')+'</a></div>'+
     (method?'<div class="reading" id="reading">'+methodology()+'</div>':
     '<div class="finder"><label class="search">'+icon('search')+'<input id="lookup" type="search" aria-label="Search metrics" placeholder="Search metrics, units or definitions"></label><select id="kind" aria-label="Measurement type"><option value="all">All measurements</option><option value="scored">Scored inputs</option><option value="diagnostics">Diagnostics</option></select><select id="scope" aria-label="Workload">'+Object.entries({all:'All workloads',web:titles.web}).map(([k,v])=>'<option value="'+k+'">'+(k==='all'?'All workloads':v)+'</option>').join('')+'</select><span id="total" role="status"></span></div><div id="reading" class="reading"></div>');
   main.append(footer);

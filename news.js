@@ -2,6 +2,17 @@
 
 // The first two framework stories also appear beside the homepage changelog.
 const posts=[{
+    slug:'six-app-pilot',category:'Framework news',date:'2026-12-30',
+    title:'Seven frameworks take on six apps',
+    summary:'Explore 588 measured turns, from filtering documentation to editing a notebook for five minutes.',
+    cover:'krate',label:'Six-app pilot',symbol:'code',decoration:'mesh',
+    sections:[
+      ['Six workloads on one Mac','All seven frameworks ran the same small apps in Chromium. Each framework ran 14 times per app. The results include each turn, the run order and the controls.'],
+      ['A logarithmic scale','The pilot gives each reference cost 100 points. Halving the adjusted cost adds 25 points, with no ceiling. The earlier static catalogue retains its own 0–100 scale.'],
+      ['What remains open','One session per app can help plan a larger experiment. More days and independent machines are needed to establish reliable differences. The site owner contributes to Krate.']
+    ],
+    href:'benchmarks/',action:'Explore the six apps'
+  },{
     slug:'catalogue-comparison',category:'Framework news',date:db.study.date,
     title:'Five more frameworks join the catalogue test',
     summary:'Astro, Nuxt, React Router, SvelteKit and Vite + React ran alongside Krate and Next.js on one Mac.',

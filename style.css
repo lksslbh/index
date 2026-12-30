@@ -1276,3 +1276,9 @@ a.platform-row:hover{background:var(--subtle)}
 @container (max-width:265px){
  .chart .stick strong{font-size:9px}
 }
+
+.pilot-link{display:flex;gap:12px;width:100%;background:var(--subtle);padding:10px 15px;border-radius:6px;margin-top:16px;font-size:14px;font-weight:550}
+.pilot-link strong{color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.pilot-link b{color:var(--gray);font-size:13px;font-weight:400;margin-left:auto}
+.pilot-link i{font-style:normal;color:var(--accent);margin-left:4px}
+@media(max-width:820px){.pilot-link b{display:none}.pilot-link i{margin-left:auto}.pilot-link{font-size:13px;gap:10px;padding:9px 12px}}
