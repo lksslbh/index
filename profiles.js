@@ -35,14 +35,74 @@ function scoreStrip(e,group){
       '<p>'+(value==null?'Unreported':'Rank <b>'+rank(values,value,higher(k))+'</b> of '+values.length)+' · Median '+formatted(k,median(values))+'</p></div>';
   }).join('')+'</div>';
 }
+function profileStats(e){
+  const stats=projectStats.projects[e.id];
+  return stats?.repo===e.repo?stats:null;
+}
+function statsHeader(e){
+  const stats=profileStats(e);
+  if(!stats)return '';
+  const compact=new Intl.NumberFormat('en-US',{notation:'compact',maximumSignificantDigits:3});
+  const fact=(label,symbol,value,scope)=>{
+    const full=scope+' · '+value.toLocaleString('en-US')+' '+label;
+    const rounded=compact.format(value);
+    return '<a class="profile-stat" href="#popularity" title="'+esc(full)+'" aria-label="'+esc(full)+'. See sources">'+
+      '<small>'+esc(label)+'</small><strong>'+icon(symbol)+(value>=1000?'≈ ':'')+rounded+'</strong></a>';
+  };
+  return fact('GitHub stars','star',stats.stars,stats.repo+' · '+projectStats.captured)+
+    fact('npm downloads · 30d','download',stats.downloads,stats.package+' · '+projectStats.start+' – '+projectStats.end);
+}
+function popularityInfo(e,stats){
+  const {start,end,previousStart,previousEnd,captured}=projectStats;
+  const day=(iso,year=true)=>new Date(iso+'T00:00:00Z').toLocaleDateString('en-GB',{
+    day:'numeric',month:'short',year:year?'numeric':undefined,timeZone:'UTC'
+  });
+  const pkg=encodeURIComponent(stats.package).replace('%40','@');
+  const github='https://github.com/'+stats.repo;
+  const npm=(from,to)=>'https://api.npmjs.org/downloads/point/'+from+':'+to+'/'+pkg;
+  const row=(name,value,url,source)=>'<div class="context-entry"><dt>'+name+'</dt><dd><b>'+
+    value.toLocaleString('en-US')+'</b><a class="text" href="'+esc(url)+'">'+esc(source)+' '+icon('external')+'</a></dd></div>';
+  const change=stats.previous?(stats.downloads/stats.previous-1)*100:null;
+  const trend=change==null?'':(change>=0?'+':'')+change.toFixed(1)+'% from <a class="text" href="'+
+    esc(npm(previousStart,previousEnd))+'">'+stats.previous.toLocaleString('en-US')+' in the prior 30 days</a>. ';
+  const scope=e.id==='vite-react'?'Vite includes projects using other UI libraries. ':e.id==='react-router'?
+    'The package also serves apps using only the router. ':'';
+  return '<p><b>Reported</b> · '+esc(stats.repo)+' on '+day(captured)+'</p><dl>'+
+    row('GitHub stars',stats.stars,github+'/stargazers','GitHub')+
+    row('Forks',stats.forks,github+'/forks','GitHub')+
+    row('npm downloads',stats.downloads,npm(start,end),stats.package+' · '+day(start,false)+' – '+day(end))+
+    row('Stable releases',stats.releases,'https://registry.npmjs.org/'+pkg,'npm · year to '+day(end))+
+    '</dl><p>'+trend+scope+'Repeat downloads count, so we can’t infer unique users. Releases count published x.y.z versions of '+esc(stats.package)+'.</p>';
+}
+function transferEstimate(e){
+  const metrics=entry(e)?.metrics;
+  const kib=cohort?.pilot?metrics?.transfer_kib:metrics?.total_transfer_kib;
+  if(!eligible(e)||!Number.isFinite(kib)||kib<0)return '<p>No eligible transfer measurement for this selection.</p>';
+  const gib=kib*1000/(1024*1024),usd=gib*0.01;
+  const scope=cohort?.pilot?'cold journey':'first catalogue visit';
+  return '<p><b>Estimated</b> · Outbound traffic only</p><strong class="context-number">≈ $'+
+    usd.toFixed(4)+' per 1,000 visits</strong><p><b>Measured</b> · '+kib.toLocaleString('en-US',{maximumFractionDigits:1})+
+    ' KiB per '+scope+' in the selected benchmark.</p><p><b>Assumed</b> · 1,000 identical visits transfer '+
+    gib.toFixed(3)+' GiB, all billed at <a class="text" href="https://docs.digitalocean.com/products/spaces/details/pricing/">'+
+    'DigitalOcean Spaces’ $0.01/GiB</a> overage rate.</p><p>Within the included allowance this traffic could cost $0 extra. Base fees, storage and compute are excluded.</p>';
+}
+function developerEvidence(stats){
+  return '<p><b>Observed</b> · Benchmark app only</p><strong class="context-number">'+stats.direct.length+
+    ' direct dependencies</strong><p>The <a class="text" href="benchmarks/Install-evidence.zip" download>npm lockfile (ZIP)</a> lists '+
+    stats.locked+' package paths, including indirect dependencies. Optional packages may never be installed.</p>'+
+    '<p>We verified <a class="text" href="benchmarks/Install-checks.html">one clean install</a> with scripts disabled and ran '+
+    '<a class="text" href="benchmarks/Implementation-checks.html">'+stats.checks+' browser checks</a> across six apps. These tests can’t tell us how quickly a developer could build the same apps.</p>';
+}
 function profileContext(e){
-  const values=db.context[e.id]||{};
+  const values=db.context[e.id]||{},stats=profileStats(e);
   const groups=Object.entries(db.contextFields).map(([group,definitions])=>{
-    const rows=Object.entries(definitions);
+    const popularity=group==='Popularity';
+    const covered=popularity&&stats?['downloads','forks','releases']:[];
+    const rows=Object.entries(definitions).filter(([key])=>!covered.includes(key));
     const published=rows.filter(([key])=>values[key]);
     const pending=rows.filter(([key])=>!values[key]);
-    const star=group==='Popularity'?'<div class="context-entry"><dt>GitHub stars</dt><dd><b>'+
-      icon('star')+e.stars.toLocaleString('en')+'</b><small>Repository · '+date+'</small></dd></div>':'';
+    const insight=popularity&&stats?popularityInfo(e,stats):group==='Costs'?transferEstimate(e):
+      group==='Developer experience'&&stats?developerEvidence(stats):'';
     const known=published.map(([key,[unit,definition]])=>{
       const item=values[key];
       const value=unit==='USD'?item.value.toLocaleString('en',{style:'currency',currency:'USD',maximumFractionDigits:6}):
@@ -51,14 +111,13 @@ function profileContext(e){
         esc(definition)+' · '+esc(item.scope)+'</small><a class="text" href="'+esc(item.source)+'">'+
         esc(item.as_of)+' '+icon('external')+'</a></dd></div>';
     }).join('');
-    const expandable=pending.length?'<details><summary>'+pending.length+' unreported fields</summary><dl>'+
+    const expandable=pending.length?'<details><summary>'+pending.length+' unreported field'+(pending.length===1?'':'s')+'</summary><dl>'+
       pending.map(([key,[unit,def]])=>'<div><dt>'+esc(nice(key))+' · '+esc(unit)+'</dt><dd>'+esc(def)+'</dd></div>').join('')+
       '</dl></details>':'';
-    const missing=group==='Costs'?'No published pricing or operating costs.':'No published development study.';
-    return '<section><h3>'+group+'</h3>'+(star||known?'<dl>'+star+known+'</dl>':'<p>'+missing+'</p>')+expandable+'</section>';
+    return '<section'+(popularity?' id="popularity"':'')+'><h3>'+group+'</h3>'+insight+(known?'<dl>'+known+'</dl>':'')+expandable+'</section>';
   }).join('');
   return '<section class="project-context"><h2>Project information</h2>'+
-    '<p>These details are independent of the hardware Index. Unreported values are unknown.</p><div>'+groups+'</div></section>';
+    '<p>These figures do not affect the Index. Unreported fields remain unknown.</p><div>'+groups+'</div></section>';
 }
 function pairDetails(e){
   if(cohort?.pilot)return '';
@@ -118,7 +177,8 @@ function projectSummary(e){
     '<select id="jump" aria-label="Choose a different tool">'+members(sheet).sort((a,b)=>a.name.localeCompare(b.name)).map(t=>
       '<option value="'+profileURL(t)+'" '+(e===t?'selected':'')+'>'+esc(t.name)+'</option>').join('')+'</select></div>'+
     '<div class="identity"><div class="project-name">'+logo(e)+'<div><h1>'+esc(e.name)+'</h1>'+repoLink(e)+'</div></div>'+
-    '<div class="repo-facts">'+facts.map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('')+'</div></div>'+
+    '<div class="repo-facts">'+statsHeader(e)+facts.map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('')+'</div></div>'+
+    (e.id==='vite-react'?'<p class="stats-scope">Stars and downloads cover Vite alone. Usage of Vite with React is unknown.</p>':'')+
     projectIntro(e)+'<nav class="workloads" aria-label="Workloads">'+e.tabs.map(k=>'<a href="'+profileURL(e,k)+'" '+(sheet===k?'aria-current="page"':'')+'>'+titles[k]+'</a>').join('')+'</nav>';
 }
 function profileResults(e){
@@ -144,7 +204,7 @@ function renderProfile(e){
   main.innerHTML=projectSummary(e)+'<div id="scope-controls" hidden></div><h2 class="sr">Hardware results</h2>'+profileResults(e)+pairDetails(e)+evidenceDetails(entry(e))+profileContext(e)+
     '<details class="protocol"><summary>Scoring and test protocol</summary><strong>'+formula()+'</strong>'+
     '<p>'+esc(db.profiles[sheet].protocol)+'</p><a class="text" href="'+guideLink('methodology',sheet)+'">Full methodology '+icon('arrow')+'</a></details>'+
-    '<p class="metadata">GitHub metadata as of '+date+'. Language, stars and license apply to the entire repository.</p>';
+    '<p class="metadata">Repository language, license and creation year as of '+date+'.</p>';
   main.append(footer);
   scopeControls(e);
   mobileChoice($('jump'),'Choose a tool');
