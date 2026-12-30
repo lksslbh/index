@@ -76,7 +76,7 @@ tr.checked td{background:var(--soft)}
 #empty p{margin:4px 0 15px;color:var(--gray)}
 #empty button{margin:auto}
 .bottom,footer{color:var(--gray);font-size:12px;margin-top:13px;gap:10px}
-footer{margin:32px 0 75px}
+footer{margin:32px 0 75px;flex-wrap:wrap}
 #compare{position:fixed;z-index:7;bottom:22px;left:50%;transform:translateX(-50%);border-radius:13px;box-shadow:0 6px 30px #14162533;display:flex;gap:22px;align-items:center;background:#20252e;color:#fff;padding:9px 10px 9px 18px;white-space:nowrap}
 #compare button:hover{color:#ffbf89}
 #compare #show{background:white;border-radius:7px;padding:7px 12px;color:var(--ink);font-weight:600}
@@ -1277,8 +1277,23 @@ a.platform-row:hover{background:var(--subtle)}
  .chart .stick strong{font-size:9px}
 }
 
-.pilot-link{display:flex;gap:12px;width:100%;background:var(--subtle);padding:10px 15px;border-radius:6px;margin-top:16px;font-size:14px;font-weight:550}
-.pilot-link strong{color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
-.pilot-link b{color:var(--gray);font-size:13px;font-weight:400;margin-left:auto}
-.pilot-link i{font-style:normal;color:var(--accent);margin-left:4px}
-@media(max-width:820px){.pilot-link b{display:none}.pilot-link i{margin-left:auto}.pilot-link{font-size:13px;gap:10px;padding:9px 12px}}
+/* Reuse the existing scope picker layout for workload selection. */
+#scope-workload+button{min-width:172px}
+@media(min-width:921px) and (max-width:1140px){
+ #scope-controls:has(#scope-workload){display:grid;grid-template-columns:1fr 1fr 1.6fr 1fr auto;gap:9px}
+ #scope-controls:has(#scope-workload) .mobile-choice{min-width:0!important;width:100%}
+}
+@media(max-width:920px){
+ #scope-controls:has(#scope-workload)>div:has(#scope-device){grid-column:auto;grid-row:auto;align-content:start}
+ #scope-controls:has(#scope-workload){align-items:start}
+ #scope-controls:has(#scope-workload) .scope-info{grid-column:1/-1;min-height:30px}
+ #scope-controls:has(#scope-workload) .scope-info br{display:none}
+ #scope-controls:has(#scope-workload) .scope-info b{margin-left:10px}
+}
+.signed-bar{display:flex;position:relative;width:100%;height:100%;padding:0}
+.signed-bar>i:first-child{margin-left:var(--start,0)}
+.signed-bar i{display:block;height:100%}
+.signed-bar:after{position:absolute;content:'';height:100%;left:var(--zero);border-left:1px solid var(--ink)}
+.evidence .links{display:flex;gap:8px 18px;flex-wrap:wrap;margin:12px 0}
+.evidence pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--subtle);padding:14px}
+.evidence #progress{margin-left:10px}

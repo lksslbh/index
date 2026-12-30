@@ -4,6 +4,7 @@ const matchesScope=(study,scope)=>study.scope&&['platform','device','browser'].e
 const campaign=()=>db.results.filter(c=>c.batch===cohort.batch);
 const scoped=scope=>campaign().find(c=>matchesScope(c,scope));
 function relatedStudy(key){
+  if(key==='web'&&usePilot)return {plan:'pilot-'+pilotKey};
   if(!cohort?.scope||key==='all')return;
   const scope={...cohort.scope,browser:key==='web'?cohort.scope.browser:''};
   const day=db.datasets?.[key]?.days.find(d=>d.date===cohort.date);
@@ -13,7 +14,7 @@ function coverageText(r,c=cohort){
   const total=Object.keys(c.cells).length;
   return r.measured+'/'+total+' measured'+(r.measured===total?'':' · '+(total-r.measured)+' '+r.status);
 }
-const rawNote=c=>Object.keys(c.cells).length>1?'Raw metrics show the least favourable median across configurations.':'Raw metrics show the median across blocks.';
+const rawNote=c=>c.pilot?(c.pilot==='all'?'Common measurements are weighted means across six apps. Choose an app to inspect its readings.':'Measurements are means of 14 turns.'):Object.keys(c.cells).length>1?'Raw metrics show the least favourable median across configurations.':'Raw metrics show the median across blocks.';
 const deviceName=c=>c.hardware+' ('+c.architecture.replace('-','‑')+')';
 function scopeControls(profile){
   const box=$('scope-controls');
@@ -29,16 +30,24 @@ function scopeControls(profile){
   const pick=(key,title,items,value)=>'<div><span>'+title+'</span><select id="scope-'+key+'" aria-label="'+title+'">'+
     items.map(([id,name])=>'<option value="'+esc(id)+'" '+(id===value?'selected':'')+'>'+esc(name)+'</option>').join('')+'</select></div>';
   const host=cells[0];
-  box.innerHTML=pick('platform','Platform',[[host.platform,host.platform]],host.platform)+
+  box.innerHTML=(cohort.pilot?pick('workload','Workload',Object.entries(pilotNames),cohort.pilot):'')+pick('platform','Platform',[[host.platform,host.platform]],host.platform)+
     pick('device','Hardware',[[host.device,deviceName(host)]],host.device)+
     pick('browser','Browser engine',[[host.browser,host.browser]],host.browser)+
     '<button class="scope-info" type="button" aria-haspopup="dialog">'+icon('info')+'<span>'+
-      Object.keys(cohort.cells).length+' of '+cells.length+' configuration<br><b>Coverage &amp; weights</b></span></button>';
+      (cohort.pilot?(cohort.pilot==='all'?'6 of 6 apps':'14 of 14 rounds'):Object.keys(cohort.cells).length+' of '+cells.length+' configuration')+'<br><b>Coverage &amp; weights</b></span></button>';
+  if(cohort.pilot)$('scope-workload').onchange=e=>location.assign(studyURL('pilot-'+e.target.value));
   box.querySelector('.scope-info').onclick=showCoverage;
   for(const select of box.querySelectorAll('select'))mobileChoice(select,select.getAttribute('aria-label'));
 }
 
 function showCoverage(){
+  if(cohort.pilot){
+    modal('Coverage & weights','<p>One Chromium session per app, with 14 balanced rounds of seven frameworks on an Apple M5 Pro. The site owner contributes to Krate. Independent replication is pending.</p>'+
+      '<ul class="coverage-list">'+Object.entries(pilotSource.workloads).map(([key,w])=>
+      '<li><div><a class="text" href="'+esc(studyURL('pilot-'+key))+'">'+pilotNames[key]+'</a><strong>'+w.weight+'%</strong></div><span>'+esc(w.title)+' · '+esc(w.size)+' · 98 turns</span></li>').join('')+'</ul>'+
+      '<p>'+formula()+'</p><p>The reference is 100 points. Halving an adjusted cost adds 25 points.</p><a class="text" href="'+guideLink('methodology','scoring')+'">Scoring methodology '+icon('arrow')+'</a> · <a class="text" href="?page=evidence">Evidence</a>');
+    return;
+  }
   const cells=Object.entries(cohort.cells);
   const singles=campaign().filter(c=>Object.keys(c.cells).length===1);
   const rows=cells.map(([key,cell])=>{
@@ -55,13 +64,14 @@ function showCoverage(){
   }).join('');
   modal('Coverage & weights','<p>'+esc(studyLabel(cohort))+' · '+esc(cohort.policy.replaceAll('-',' '))+'</p>'+
     '<p>All '+Object.keys(cohort.entries).length+' frameworks ran on the same Mac. Each Index covers this configuration only. Protocol '+esc(cohort.version)+' weights the seven categories shown in the breakdown. Energy is excluded. '+rawNote(cohort)+'</p>'+
-    '<ul class="coverage-list">'+rows+'</ul><a class="text" href="?page=methodology#scoring">Scoring methodology '+icon('arrow')+'</a>');
+    '<ul class="coverage-list">'+rows+'</ul><a class="text" href="'+guideLink('methodology','scoring')+'">Scoring methodology '+icon('arrow')+'</a>');
 }
 
 function profileLink(e,c){
   return '?'+new URLSearchParams({tool:e.id,sheet,study:c.plan}).toString();
 }
 function platformBreakdown(e){
+  if(cohort?.pilot)return pilotBreakdown(e);
   if(!cohort?.scope)return '';
   const list=campaign().filter(c=>c.scope.browser===cohort.scope.browser&&!c.scope.device);
   const rows=list.sort((a,b)=>a.scope.platform.localeCompare(b.scope.platform));

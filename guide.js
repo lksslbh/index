@@ -1,6 +1,6 @@
 'use strict';
 const decisionNotes={
- web:'Will visitors see the product quickly and be able to interact with it? Check cold load and slow interactions together. A large initial download can delay a visit on a slow connection.',
+ web:usePilot?'Use these limits to narrow the comparison. Select an individual app to check its own timings, memory use and production size.':'Will visitors see the product quickly and be able to interact with it? Check cold load and slow interactions together. A large initial download can delay a visit on a slow connection.',
  tooling:'How long does a release take, and how long does every edit interrupt a developer? A fast production build can still have slow feedback during development.',
  server:'Can the service keep requests responsive at your target traffic? Compare tail latency with completed requests, memory and CPU. Throughput at one offered load does not establish capacity.',
  engine:'Is startup or sustained execution the bottleneck? Short scripts pay startup costs repeatedly. Long-lived hosts also need stable throughput and memory after work stops.',
@@ -8,12 +8,12 @@ const decisionNotes={
  native:'Will the application launch quickly, type smoothly and coexist with other apps? Inspect startup and key-to-paint time together with idle memory and installation size.'
 };
 const explain={
-  index:'The weighted average of category scores on a fixed 0–100 scale. Matching each reference earns 50 points.',
+  index:usePilot?'Logarithmic Index across eight categories. A reference cost earns 100 points. Higher is better.':'The weighted average of category scores on a fixed 0–100 scale. Matching each reference earns 50 points.',
   ...Object.fromEntries(Object.entries(db.axes).map(([k,v])=>[k,v[1]])),
   ...Object.fromEntries(Object.entries(db.labels).map(([k,v])=>[k,v[2]]))
 };
-const currentPage=['methodology','metrics','news'].includes(params.get('page'))?params.get('page'):null;
-const guideLink=(page,anchor='')=>'?page='+page+(anchor?'#'+anchor:'');
+const currentPage=['methodology','metrics','news','evidence'].includes(params.get('page'))?params.get('page'):null;
+const guideLink=(page,anchor='')=>'?page='+page+(usePilot?'':'&study='+cataloguePlan)+(anchor?'#'+anchor:'');
 const isGuide=!!currentPage;
 function guideSection(id,title,body){
   return '<section class="chapter" id="'+id+'"><h2>'+esc(title)+'</h2>'+body+'</section>';
@@ -31,9 +31,10 @@ function protocol(key){
   return guideSection(key,titles[key],'<p class="decision">'+decisionNotes[key]+'</p><h3>Run the workload</h3><p>'+esc(p.protocol)+'</p>'+
     '<h3>Category weights</h3><p>'+
     Object.entries(p.weights).map(([k,w])=>scoreNames[k]+' '+percent(w)).join(' · ')+'</p><div class="measure-grid">'+measures+
-    '</div><h3>Checks in the protocol</h3>'+checks+'<a class="text" href="?sheet='+key+'">Explore '+titles[key].toLowerCase()+' '+icon('arrow')+'</a>');
+    '</div><h3>Checks in the protocol</h3>'+checks+'<a class="text" href="?sheet='+key+'&amp;study='+cataloguePlan+'">Explore '+titles[key].toLowerCase()+' '+icon('arrow')+'</a>');
 }
 function methodology(){
+  if(usePilot)return pilotMethod();
   const design=guideSection('design','Test design',`
     <p>We compare tools that complete the same task under the same conditions. Each workload defines the input, the expected output and the checks a tool must pass.</p>
     <ol>
@@ -71,7 +72,7 @@ function methodology(){
   const evidence=guideSection('evidence','Evidence and limitations',`
     <p>Keep the run plan, build identifiers, raw readings and verification records together. Each study documents its setup, review status, exclusions and relevant project affiliations. Remove private details before sharing measurements.</p>
     <p>Compare results only for matching workloads, conditions and scoring versions. References and weights are design choices. Check the underlying measurements against the needs of your project.</p>
-    <p>Scoring protocol ${esc(db.version)} · <a class="text" href="?page=metrics">Browse metric definitions ${icon('arrow')}</a></p>`);
+    <p>Scoring protocol ${esc(db.version)} · <a class="text" href="?page=metrics&amp;study=${cataloguePlan}">Browse metric definitions ${icon('arrow')}</a></p>`);
   return design+capture+scoring+comparison+Object.keys(db.profiles).map(protocol).join('')+evidence;
 }
 function renderGuide(){
@@ -81,7 +82,7 @@ function renderGuide(){
   document.title=title+' | Web Analysis';
   $(method?'method':'dictionary').setAttribute('aria-current','page');
   main.innerHTML='<div class="guide-title"><h1>'+title+'</h1><p>'+
-    (method?'How the static catalogue study uses the 0–100 Index.':'Search hardware measurements by name, unit or definition. Scored inputs contribute to a category. Diagnostics help explain a result and carry no points.')+'</p><a class="text" href="benchmarks/#method">See the six-app pilot’s logarithmic scoring method '+icon('arrow')+'</a></div>'+
+    (method?(usePilot?'Six apps · Web suite 1.0.0 · Logarithmic Index':'Static catalogue · 29 December 2026 · 0–100 Index'):'Search hardware measurements by name, unit or definition. Scored inputs contribute to a category. Diagnostics help explain a result and carry no points.')+'</p></div>'+
     (method?'<div class="reading" id="reading">'+methodology()+'</div>':
     '<div class="finder"><label class="search">'+icon('search')+'<input id="lookup" type="search" aria-label="Search metrics" placeholder="Search metrics, units or definitions"></label><select id="kind" aria-label="Measurement type"><option value="all">All measurements</option><option value="scored">Scored inputs</option><option value="diagnostics">Diagnostics</option></select><select id="scope" aria-label="Workload">'+Object.entries({all:'All workloads',web:titles.web}).map(([k,v])=>'<option value="'+k+'">'+(k==='all'?'All workloads':v)+'</option>').join('')+'</select><span id="total" role="status"></span></div><div id="reading" class="reading"></div>');
   main.append(footer);
@@ -112,7 +113,7 @@ function renderGuide(){
       if(type!=='diagnostics')for(const [k,entries] of scored){
         const axis=entries[0].axis;
         if(!match([k,metricLabel(k),unit(k),explain[k],metricLabel(axis),...entries.map(e=>titles[e.track])].join(' ')))continue;
-        const refs=entries.map(({track,m})=>'<a href="?page=methodology#'+track+'">'+sheets[track]+' · '+esc(reference(m))+'</a>');
+        const refs=entries.map(({track,m})=>'<a href="'+guideLink('methodology',track)+'">'+sheets[track]+' · '+esc(reference(m))+'</a>');
         add('Scored · '+metricLabel(axis),'<div><dt>'+esc(metricLabel(k))+' <small>'+esc(unit(k))+'</small></dt><dd>'+
           esc(explain[k])+' <b>'+direction(k)+'.</b><div class="ref-links">'+refs.join('')+'</div></dd></div>');
       }
@@ -133,6 +134,7 @@ function renderGuide(){
       buildContents($('reading'),'.chapter');
       if(update&&location.protocol!=='file:'){
         const query=new URLSearchParams({page:'metrics'});
+        if(!usePilot)query.set('study',cataloguePlan);
         if(scope!=='all')query.set('sheet',scope);
         if(type!=='all')query.set('kind',type);
         if(q)query.set('q',q);
@@ -328,3 +330,20 @@ document.addEventListener('focusout',hideResult);
 document.addEventListener('scroll',hideResult,true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){hideResult();if($('tooltip'))$('tooltip').hidden=true}});
 function resultAttrs(e,k){return ' data-result="'+e.id+'" data-field="'+k+'"'}
+
+function pilotMethod(){
+  const weightSummary=Object.entries(pilotSource.weights).map(([k,v])=>scoreNames[k]+' '+percent(v)).join(' + ');
+  const groups=Object.entries(pilotSource.workloads.dynamic.definitions);
+  const costs=groups.map(([axis,items])=>Object.entries(items).map(([key,[ref,offset]])=>
+    '<div><small>'+metricLabel(axis)+' · '+percent(db.profiles.web.weights[axis])+' category weight</small><strong>'+metricLabel(key)+'</strong><p>'+explain[key]+'</p>'+
+    '<small>Reference '+reference({name:key,reference:ref})+(offset?' · Offset '+offset+' '+unit(key):'')+'</small></div>').join('')).join('');
+  return guideSection('web','Web frameworks','<p>'+db.profiles.web.protocol+'</p><p>Each round included every framework once. The schedule balanced order and neighbouring frameworks. Tests used standard builds, Chromium 161 with software rendering, macOS 27.2.1 and an Apple M5 Pro.</p><dl>'+
+    Object.entries(pilotSource.workloads).map(([key,w])=>'<div><dt><a class="text" href="?study=pilot-'+key+'">'+pilotNames[key]+'</a></dt><dd>'+esc(w.title)+' · '+esc(w.size)+' · '+w.weight+'% of the six-app average</dd></div>').join('')+'</dl>')+
+    guideSection('scoring','Scoring','<p>All measured inputs are costs. Matching a reference earns 100 points. Halving an adjusted cost adds 25 points. Doubling it subtracts 25. Scores can exceed 100 or fall below zero.</p>'+
+      '<div class="equation">100 + 25 × log₂((reference + offset) / (cost + offset))</div>'+
+      '<p>Retained memory, missed frames and slowdown use an offset of one in their own units because they can be zero. All other offsets are zero.</p>'+
+      '<p>Each turn averages metric scores within categories and applies these weights.</p><p>'+weightSummary+'</p>'+
+      '<p>Each workload averages 14 turns per framework. The six-app summary applies the workload weights above to those scores. Common raw costs use the same weights for display. Server-only costs enter the server app’s categories before averaging.</p>')+
+    guideSection('references','Measurements and references','<div class="measure-grid">'+costs+'</div>')+
+    guideSection('limits','Interpreting the pilot','<p>A single day cannot establish reliable differences across machines or days. Differences in the leaderboard describe the measured runs. SD is the sample standard deviation across 14 turns. A small lead may reflect noise.</p><p>The site owner contributes to Krate. Independent replication is pending. Delivery and deployment were strongly correlated and retain their original weights. An initial preflight exceeded the idle CPU threshold and stopped before collecting observations.</p><p><a class="text" href="?page=evidence">Reports and evidence</a> · <a class="text" href="?page=methodology&amp;study='+cataloguePlan+'">Static catalogue methodology</a></p>');
+}

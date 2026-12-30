@@ -11,7 +11,7 @@ const posts=[{
       ['A logarithmic scale','The pilot gives each reference cost 100 points. Halving the adjusted cost adds 25 points, with no ceiling. The earlier static catalogue retains its own 0–100 scale.'],
       ['What remains open','One session per app can help plan a larger experiment. More days and independent machines are needed to establish reliable differences. The site owner contributes to Krate.']
     ],
-    href:'benchmarks/',action:'Explore the six apps'
+    href:'?study=pilot-all',action:'Explore the six apps'
   },{
     slug:'catalogue-comparison',category:'Framework news',date:db.study.date,
     title:'Five more frameworks join the catalogue test',
@@ -22,7 +22,7 @@ const posts=[{
       ['A fresh comparison','We repeated the measurements for Krate and Next.js in the same seven rounds as the new entries. Each implementation ran once in every position. The leaderboard uses only the results from those rounds.'],
       ['What the numbers describe','These results cover the selected production builds on a local connection in Chromium. Other rendering modes, networks, browsers and devices can change the order.']
     ],
-    href:'?view=table#analysis',action:'Compare measurements'
+    href:'?study='+cataloguePlan+'&view=table#analysis',action:'Compare measurements'
   },{
     slug:'paired-comparisons',category:'Framework news',date:db.study.date,
     title:'How close are two frameworks?',
@@ -33,7 +33,7 @@ const posts=[{
       ['Read the margin','A difference entirely within two Index points counts as a practical tie. If the interval overlaps a two-point boundary, the result is unresolved. The leaderboard still sorts by the mean.'],
       ['Look beyond the Index','For a memory-constrained project, expand the paired comparison in a profile and check Memory. In the detailed charts, look at both typical and peak browser memory.']
     ],
-    href:'?page=methodology#scoring',action:'Read the scoring method'
+    href:'?page=methodology&study='+cataloguePlan+'#scoring',action:'Read the scoring method'
   },{
     slug:'project-requirements', category:'Guides', date:'2026-12-29',
     title:'How to shortlist frameworks before you know your limits',
@@ -58,7 +58,7 @@ function cover(post){
 }
 const versionsPanel=document.querySelector('.updates');
 versionsPanel.insertAdjacentHTML('beforeend',db.tools.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(e=>
-  '<a href="?tool='+e.id+'">'+logo(e)+'<span><b>'+esc(e.name)+'</b><small>'+esc(db.study.versions[e.id])+'</small></span>'+icon('right')+'</a>'
+  '<a href="?tool='+e.id+'&amp;study='+(usePilot?'pilot-'+pilotKey:cataloguePlan)+'">'+logo(e)+'<span><b>'+esc(e.name)+'</b><small>'+esc(db.study.versions[e.id])+'</small></span>'+icon('right')+'</a>'
 ).join(''));
 const webUpdates=versionsPanel.outerHTML;
 function renderHomeStories(){

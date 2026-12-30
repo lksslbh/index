@@ -19,6 +19,17 @@ function studyFacts(c){
     .filter(Boolean).map(esc).join(' · ');
 }
 function openArchive(){
+  const pilotItem='<section class="study-item" data-state="'+(usePilot?'selected':'other')+'"><div><b>30 Dec 2026</b><span>'+(usePilot?'Selected':'Preliminary')+'</span></div>'+
+    '<p>Six small apps · Seven frameworks · 588 turns</p><small>Apple M5 Pro · Chromium · Logarithmic Index</small>'+
+    '<p>One session per app. Each framework ran 14 times per session. These results cannot establish differences across days.</p><div>'+
+    (usePilot?'':'<a class="control" href="'+esc(studyURL('pilot-all'))+'">View study '+icon('arrow')+'</a>')+
+    '<a class="text" href="?page=evidence">Reports and evidence '+icon('arrow')+'</a></div></section>';
+  if(usePilot){
+    modal('Study archive','<p>Each study has its own scoring scale.</p><div class="study-list">'+pilotItem+
+      '<section class="study-item"><div><b>29 Dec 2026</b><span>Separate conditions</span></div><p>Static catalogue · Seven frameworks · 49 turns</p>'+
+      '<small>Apple M5 Pro · Chromium · 0–100 Index</small><div><a class="control" href="'+esc(studyURL(cataloguePlan))+'">View study '+icon('arrow')+'</a></div></section></div>');
+    return;
+  }
   const file=db.datasets?.[sheet]?.archive;
   if(!file)return;
   if(!datasets.has(file)){
@@ -35,7 +46,7 @@ function openArchive(){
   const list=datasets.get(file).filter(c=>cohort&&!overall(cohort)?matchesScope(c,cohort.scope):overall(c));
   const run=db.study;
   modal('Study archive','<p>'+esc(titles[sheet])+'. Each ranking uses a single study.</p>'+
-    '<div class="study-list">'+list.map(c=>{
+    '<div class="study-list">'+pilotItem+list.map(c=>{
       const state=c.archived?'Evidence only':c.plan===cohort?.plan?'Selected':sameSeries(c,cohort)?'Matching conditions':'Separate conditions';
       const meta=Object.entries(c.entries).map(([id,r])=>{
         const name=db.tools.find(e=>e.id===id).name;
@@ -87,6 +98,7 @@ const signed=n=>(n>0?'+':'')+n.toLocaleString('en',{maximumFractionDigits:2});
 function difference(e,reference){
   if(!eligible(e)||!eligible(reference))return null;
   if(e===reference)return {delta:0,verdict:'Reference'};
+  if(cohort.pilot)return {delta:entry(e).index-entry(reference).index};
   const pair=cohort.pairs.find(p=>(p.a===e.id&&p.b===reference.id)||(p.b===e.id&&p.a===reference.id));
   if(!pair)return null;
   const [low,high,delta]=pair.a===e.id?[pair.low,pair.high,pair.delta]:[-pair.high,-pair.low,-pair.delta];
@@ -100,12 +112,14 @@ function uncertaintyCell(e,reference){
   const d=difference(e,reference);
   if(!d)return '<span class="missing">'+(entry(e)?.failed.length?'Ineligible':'—')+'</span>';
   if(e===reference)return '<span class="verdict reference">Reference</span>';
+  if(cohort.pilot)return signed(d.delta)+' pts';
   return '<div class="effect"><span class="verdict '+d.verdict.split(' ')[0].toLowerCase()+'">'+d.verdict+'</span>'+
     '<span>'+signed(d.delta)+' pts</span><small>95% interval '+intervalText(d)+'</small></div>';
 }
 function uncertaintyNote(reference){
   if(!reference)return '';
+  if(cohort.pilot)return '<div class="paired-note">'+icon('info')+'<span>Preliminary differences from <b>'+esc(reference.name)+'</b> on one Mac. '+(cohort.pilot==='all'?'The Index combines six apps.':'SD shows variation across 14 turns.')+' Small gaps may reflect measurement noise. <a class="text" href="'+guideLink('methodology','scoring')+'">Scoring method</a></span></div>';
   return '<div class="paired-note">'+icon('info')+'<span>Index differences are relative to <b>'+esc(reference.name)+
     '</b>. A 95% interval inside ±2 points indicates a practical tie. Intervals crossing a margin are unresolved. '+
-    '<a class="text" href="?page=methodology#scoring">How it works</a></span></div>';
+    '<a class="text" href="'+guideLink('methodology','scoring')+'">How it works</a></span></div>';
 }

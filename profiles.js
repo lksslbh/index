@@ -59,13 +59,14 @@ function profileContext(e){
     '<p>These details are independent of the hardware Index. Unreported values are unknown.</p><div>'+groups+'</div></section>';
 }
 function pairDetails(e){
+  if(cohort?.pilot)return '';
   if(!eligible(e))return '';
   const peers=rankAxis('index').filter(t=>t.id!==e.id);
   if(!peers.length)return '';
   return '<details class="protocol"><summary>Paired comparisons · '+peers.length+'</summary>'+
     '<p>Each row shows '+esc(e.name)+' minus the named framework across '+cohort.study_size+
     ' matched blocks. Expand a row for category scores and 95% intervals. '+
-    '<a class="text" href="?page=methodology#scoring">How to read the results '+icon('arrow')+'</a></p>'+
+    '<a class="text" href="'+guideLink('methodology','scoring')+'">How to read the results '+icon('arrow')+'</a></p>'+
     peers.map(other=>{
       const pair=cohort.pairs.find(p=>(p.a===e.id&&p.b===other.id)||(p.b===e.id&&p.a===other.id));
       const d=difference(e,other),first=pair.a===e.id;
@@ -80,7 +81,7 @@ function pairDetails(e){
     }).join('')+'</details>';
 }
 function evidenceDetails(r){
-  if(!r||!cohort.evidence)return '';
+  if(cohort?.pilot||!r||!cohort.evidence)return '';
   const records=Object.entries(r.diagnostics);
   const rows=records.map(([key,value])=>{
     const field=db.hardware[key];
@@ -125,7 +126,7 @@ function renderProfile(e){
   main.id='profile';
   main.innerHTML=projectSummary(e)+'<div id="scope-controls" hidden></div><h2 class="sr">Hardware results</h2>'+profileResults(e)+pairDetails(e)+evidenceDetails(entry(e))+profileContext(e)+
     '<details class="protocol"><summary>Scoring and test protocol</summary><strong>'+formula()+'</strong>'+
-    '<p>'+esc(db.profiles[sheet].protocol)+'</p><a class="text" href="?page=methodology#'+sheet+'">Full methodology '+icon('arrow')+'</a></details>'+
+    '<p>'+esc(db.profiles[sheet].protocol)+'</p><a class="text" href="'+guideLink('methodology',sheet)+'">Full methodology '+icon('arrow')+'</a></details>'+
     '<p class="metadata">GitHub metadata as of '+date+'. Language, stars and license apply to the entire repository.</p>';
   main.append(footer);
   scopeControls(e);
@@ -137,7 +138,7 @@ function renderProfile(e){
 // Keep the units of each observation. Never treat a missing measurement as zero.
 function pairs(){
   const [cold,warm]=speedKeys();
-  return [[cold,'peak_rss_mib'],[cold,warm],['median_rss_mib','peak_rss_mib'],[outputKey(),'speed'],['cpu','io'],['output','memory'],[cold,'index'],['speed','memory']]
+  return [...(usePilot?[[outputKey(),'loading'],['cpu','delivery'],['deployment','memory'],['responsiveness','memory']]:[]),[cold,'peak_rss_mib'],[cold,warm],['median_rss_mib','peak_rss_mib'],[outputKey(),'speed'],['cpu','io'],['output','memory'],[cold,'index'],['speed','memory']]
     .filter(pair=>pair.every(k=>members(sheet).filter(t=>eligible(t)).every(t=>axisValue(t,k)!=null)));
 }
 function scatter(group,focus,pairIndex){
@@ -202,14 +203,14 @@ function measurements(group,e){
     '<div class="dot-key"><strong>'+esc(e.name)+'</strong><span>Median</span></div>'+rows.join('')+'</section>';
 }
 function standings(e,k){
-  const sorted=rankAxis(k),values=sorted.map(t=>axisValue(t,k)),max=scaleMax(k,values);
+  const sorted=rankAxis(k),values=sorted.map(t=>axisValue(t,k)),max=scaleMax(k,values),min=Math.min(0,...values);
   const options=['index',...axes(),...metricKeys()].filter(key=>axisValue(e,key)!=null);
   return '<section class="peer-card" id="standings"><div class="peer-head"><h3>Rankings</h3></div>'+
     '<select id="rank-by" aria-label="Rank tools by">'+options.map(key=>'<option value="'+key+'" '+(k===key?'selected':'')+'>'+metricLabel(key)+' ('+unit(key)+')</option>').join('')+'</select>'+
     '<span class="rank-order">'+direction(k)+'</span>'+
     '<div class="standings-list" tabindex="0" role="region" aria-label="All '+metricLabel(k)+' rankings">'+
     sorted.map((t,i)=>'<a'+resultAttrs(t,k)+' href="'+profileURL(t)+'" '+(t===e?'aria-current="page"':'')+'><small>'+rank(values,values[i],higher(k))+'</small>'+logo(t)+
-      '<span>'+esc(t.name)+'</span><i '+barStyle(t,null,100*values[i]/max)+'></i><b>'+formatted(k,values[i])+'</b></a>').join('')+'</div></section>';
+      '<span>'+esc(t.name)+'</span><i '+barStyle(t,null,100*(values[i]-min)/(max-min))+'></i><b>'+formatted(k,values[i])+'</b></a>').join('')+'</div></section>';
 }
 function revealActive(){
   const active=document.querySelector('.standings-list [aria-current]');
@@ -226,7 +227,8 @@ document.addEventListener('change',event=>{
     revealActive();
   }
 });
-if(currentPage==='news')renderNews();
+if(currentPage==='evidence')renderEvidence();
+else if(currentPage==='news')renderNews();
 else if(isGuide)renderGuide();
 else if(tool){
   if(!tool.tabs.includes(sheet))sheet=tool.tabs[0];

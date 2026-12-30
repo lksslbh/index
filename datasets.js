@@ -2,6 +2,13 @@
 
 // Classic script bundles also work when the private site is opened directly from disk.
 const datasets=new Map(), pendingDatasets=new Map();
+if(usePilot){
+  datasets.set(pilotFile,pilotStudies(pilotData));
+  document.querySelector('footer a[href="measurements.csv"]').href='benchmarks/turns.csv';
+  document.querySelector('footer a[href="study.json"]').href=pilotFile;
+}else{
+  for(const id of ['method','dictionary'])$(id).href+='&study='+cataloguePlan;
+}
 window.registerResults=(version,data)=>{
   const script=document.currentScript;
   if(!script||script.dataset.version!==version)return;

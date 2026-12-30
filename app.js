@@ -122,13 +122,13 @@ const scoreNames={index:'Index',...Object.fromEntries(Object.entries(db.axes).ma
 const percent=w=>Number(w.toFixed(2))+'%';
 const formula=()=>axes().map(key=>percent(weights()[key])+' '+scoreNames[key]).join(' + ');
 const metricNames=db.labels;
-const parts={speed:'#5575df',memory:'#19a480',cpu:'#8a61c6',output:'#ed8433',graphics:'#d55275',io:'#2996bb',stability:'#647385'};
+const parts={responsiveness:'#5575df',loading:'#2395ad',deployment:'#ed8433',delivery:'#bc602d',rendering:'#d55275',sustained:'#647385',speed:'#5575df',memory:'#19a480',cpu:'#8a61c6',output:'#ed8433',graphics:'#d55275',io:'#2996bb',stability:'#647385'};
 const metricLabel=k=>scoreNames[k]||metricNames[k][0];
 const unit=k=>scoreNames[k]?'pts':metricNames[k][1];
 const higher=k=>!!scoreNames[k]||k==='valid_rps';
 const direction=k=>higher(k)?'Higher is better':'Lower is better';
-const speedKeys=()=>db.profiles[sheet].metrics.speed.map(m=>m.name);
-const outputKey=()=>db.profiles[sheet].metrics.output[0].name;
+const speedKeys=()=>db.profiles[sheet].metrics[usePilot?'loading':'speed'].map(m=>m.name);
+const outputKey=()=>db.profiles[sheet].metrics[usePilot?'deployment':'output'][0].name;
 const memoryKeys=()=>db.profiles[sheet].metrics.memory.map(m=>m.name);
 const metricKeys=()=>Object.values(db.profiles[sheet].metrics).flat().map(m=>m.name);
 function axisValue(e,k){
@@ -139,15 +139,17 @@ function axisValue(e,k){
 }
 const formatted=(k,n)=>n==null?'—':scoreNames[k]?n.toFixed(1):fmtMetric(k,n);
 const withUnit=(k,n)=>n==null?'—':formatted(k,n)+(unit(k)==='%'?'':' ')+unit(k);
-const headline=['index','speed','memory'];
+glyphs.loading=glyphs.speed;
+const headline=['index',usePilot?'loading':'speed','memory'];
 const chartTypes=headline.map(metricLabel);
 function chartSummary(k){
+  if(cohort?.pilot)return {index:'Weighted score across eight categories',loading:cohort.pilot==='dynamic'?'Readiness and server response':'Cold and repeat readiness',memory:'Median, peak and retained memory'}[k];
   if(k==='index')return 'Weighted score across seven categories';
   if(k==='memory')return memoryKeys().length===3?'Median, peak and idle usage':'Median and peak usage';
   return speedSummary[sheet];
 }
 function scaleMax(k,values){
-  if(scoreNames[k])return db.scoring.maximum;
+  if(scoreNames[k])return usePilot?Math.ceil(Math.max(100,...values)/20)*20:db.scoring.maximum;
   const top=Math.max(0.001,...values),magnitude=10**Math.floor(Math.log10(top));
   return Math.ceil(top/magnitude*2)*magnitude/2;
 }
@@ -224,7 +226,7 @@ function chart(k,i){
     '<div class="chart-top"><h2>'+icon(k)+label+'</h2>'+
     '<button class="export-chart" data-export="'+k+'" '+(leaders.length?'':'disabled')+' aria-label="Share or download '+label+'" title="Share or download">'+icon('download')+'</button>'+
     '<button class="zoom" data-zoom="'+k+'" aria-label="Expand '+metricLabel(k)+'" title="View all '+sorted.length+' values">'+icon('enlarge')+'</button></div>'+
-    '<p class="chart-note">'+chartSummary(k)+'<span>0–100 ↑</span></p>'+
+    '<p class="chart-note">'+chartSummary(k)+'<span>'+(usePilot?'Ref. 100':'0–100')+' ↑</span></p>'+
     (leaders.length?'<div class="plot"><div class="grid" aria-hidden="true">'+grid+'</div><div class="sticks" style="--slots:'+leaders.length+'">'+bars+'</div></div>':
     '<p class="emptychart">No '+metricLabel(k).toLowerCase()+' data published.</p>')+'</section>';
 }
@@ -294,7 +296,7 @@ function fullChart(k){
     '<div class="ranklist">'+list.map(e=>{
       const v=axisValue(e,k);
       return '<a href="'+profileURL(e)+'" data-inspect="'+e.id+'">'+logo(e)+'<span>'+esc(e.name)+'</span><span class="rail"><i '+barStyle(e,100*v/max)+'></i></span><b>'+formatted(k,v)+'</b></a>';
-    }).join('')+'</div>'+'<p>'+esc(explain[k])+'</p><a class="text" href="?page=methodology#scoring">Scoring methodology '+icon('arrow')+'</a>'+(!list.length?'<p>No published values.</p>':''));
+    }).join('')+'</div>'+'<p>'+esc(explain[k])+'</p><a class="text" href="'+guideLink('methodology','scoring')+'">Scoring methodology '+icon('arrow')+'</a>'+(!list.length?'<p>No published values.</p>':''));
 }
 function highlight(btn){
   if(tool||isGuide)return;
@@ -323,6 +325,15 @@ function metricRow(e,k,bars,value,description){
   return '<a href="'+profileURL(e)+'" class="metric-row"'+resultAttrs(e,k)+' data-inspect="'+e.id+'" aria-label="'+esc(e.name+' · '+description)+'">'+
     '<span class="metric-name">'+logo(e)+esc(e.name)+'</span><span class="track">'+bars+'</span><b>'+value+'</b></a>';
 }
+function axisBase(k){
+  return Math.min(0,...rankAxis(k).map(e=>axisValue(e,k)));
+}
+function signedBar(e,value,low,high){
+  if(low>=0)return toolBar(e,100*value/high);
+  const start=100*(Math.min(value,0)-low)/(high-low);
+  const width=100*Math.abs(value)/(high-low);
+  return '<span class="signed-bar" style="--zero:'+(-100*low/(high-low))+'%;--start:'+start+'%">'+toolBar(e,width)+'</span>';
+}
 function toolBar(e,width){
   return '<i '+barStyle(e,width)+'></i>';
 }
@@ -335,17 +346,22 @@ function detailedCharts(){
   if(!entries.length)return limits()+planCards();
   const ceiling=scaleMax('index',entries.map(e=>entry(e).index));
   const key='<div class="parts">'+axes().map(k=>'<span><i style="background:'+parts[k]+'"></i>'+scoreNames[k]+' '+percent(weights()[k])+'</span>').join('')+'</div>';
+  const losses=r=>axes().reduce((sum,k)=>sum+Math.max(0,-r.axes[k])*weights()[k]/100,0);
+  const offset=Math.max(...entries.map(t=>losses(entry(t))));
+  const span=ceiling+2*offset;
   const scores=entries.map(e=>{
     const r=entry(e);
-    const bars=axes().map(k=>metricBar(parts[k],r.axes[k]*weights()[k]/ceiling)).join('');
+    const ordered=axes().sort((a,b)=>Number(r.axes[a]>=0)-Number(r.axes[b]>=0));
+    const segments=ordered.map(k=>metricBar(parts[k],Math.abs(r.axes[k])*weights()[k]/span)).join('');
+    const bars=offset?'<span class="signed-bar" style="--zero:'+100*offset/span+'%">'+metricBar('transparent',100*(offset-losses(r))/span)+segments+'</span>':segments;
     return metricRow(e,'index',bars,formatted('index',r.index),'Index '+withUnit('index',r.index));
   });
-  const cards=[detailCard('index','Index breakdown','Contributions in points · 50 is the reference',scores,key)];
+  const cards=[detailCard('index','Index breakdown',offset?'Negative contributions appear left of zero.':'Contributions in points · '+db.scoring.reference+' is the reference',scores,key)];
   for(const k of [...axes(),...metricKeys()]){
     const sorted=rankAxis(k);
     if(!sorted.length)continue;
     const scale=scaleMax(k,sorted.map(t=>axisValue(t,k)));
-    const rows=sorted.map(e=>metricRow(e,k,toolBar(e,100*axisValue(e,k)/scale),formatted(k,axisValue(e,k)),metricLabel(k)+' '+withUnit(k,axisValue(e,k))));
+    const rows=sorted.map(e=>metricRow(e,k,signedBar(e,axisValue(e,k),axisBase(k),scale),formatted(k,axisValue(e,k)),metricLabel(k)+' '+withUnit(k,axisValue(e,k))));
     cards.push(detailCard(k,metricLabel(k),unit(k)+' · '+direction(k)+' · '+(scoreNames[k]?'mean score':cohort?.cells?rawNote(cohort):'median across blocks'),rows));
   }
   return limits()+peerCharts(entries)+cards.join('');
@@ -400,6 +416,7 @@ const raw = (e,k) => {
   if(k==='difference')return difference(e,rankAxis('index')[0])?.delta;
   if(k==='index') return eligible(e)?entry(e).index:null;
   if(k==='coverage')return entry(e)?.status&&coverageText(entry(e));
+  if(k==='sd')return entry(e)?.sd;
   if(k==='version') return entry(e)?.version;
   if(k.startsWith('config:'))return entry(e)?.configuration?.[k.slice(7)];
   if(k.startsWith('axis:')) return entry(e)?.axes[k.slice(5)];
@@ -418,13 +435,13 @@ function display(e,k){
   if(v==null) return '<span class="missing" title="'+(k==='license'?'No single SPDX identifier':'No published measurement')+'">—</span>';
   if(k.startsWith('metric:'))return formatted(k.slice(7),v);
   if(k==='index') return '<b class="total-score">'+formatted(k,v)+'</b>';
-  if(k.startsWith('axis:')) return '<span class="cell-score"><i class="rail" style="--value:'+(100*v/axisCeilings[k.slice(5)])+'%"><i '+barStyle(e)+'></i></i>'+formatted(k.slice(5),v)+'</span>';
+  if(k.startsWith('axis:')) return '<span class="cell-score"><i class="rail">'+signedBar(e,v,axisBase(k.slice(5)),axisCeilings[k.slice(5)])+'</i>'+formatted(k.slice(5),v)+'</span>';
   return esc(typeof v==='number' && k!=='created' ? +v.toFixed(2) : v);
 }
 let axisCeilings={};
 function initial(){
   if(sheet==='all')return ['name','category','language','license','created','repo'];
-  if(cohort)return ['name','index','difference',...axes().map(k=>'axis:'+k),'coverage',
+  if(cohort)return ['name','index','difference',...(cohort.pilot&&cohort.pilot!=='all'?['sd']:[]),...axes().map(k=>'axis:'+k),'coverage',
     ...speedKeys().slice(0,2).map(k=>'metric:'+k),'metric:peak_rss_mib','metric:'+outputKey(),'version','stack'];
   return ['name','stack','language','license','created','repo'];
 }
@@ -432,6 +449,7 @@ function setSheet(key,first=false,id=first?params.get('study'):null){
   sheet=key;
   if(!dialog.open) $('body').replaceChildren();
   cohort=activeStudy(sheet,id);
+  if(cohort?.pilot)document.title='Web frameworks · '+pilotNames[cohort.pilot]+' | Web Analysis';
   axisCeilings=cohort?Object.fromEntries(axes().map(k=>[k,scaleMax(k,rankAxis(k).map(e=>axisValue(e,k)))])):{};
   chosen.clear();
   if(first){
@@ -445,7 +463,8 @@ function setSheet(key,first=false,id=first?params.get('study'):null){
     delete options.category;
     options.index='Index';
     if(cohort?.cells)options.coverage='Coverage';
-    if(cohort?.pairs.length)options.difference='Index vs. '+rankAxis('index')[0].name+' (pts)';
+    if(cohort?.pilot&&cohort.pilot!=='all')options.sd='Index SD (pts)';
+    if(cohort?.pilot||cohort?.pairs.length)options.difference='Index vs. '+rankAxis('index')[0].name+' (pts)';
     options.version='Tested version';
     for(const axis of axes()) options['axis:'+axis]=scoreNames[axis];
     for(const k of metricKeys())options['metric:'+k]=metricLabel(k)+' ('+unit(k)+')';
@@ -466,7 +485,8 @@ function setSheet(key,first=false,id=first?params.get('study'):null){
   desc=by.startsWith('-');
   $('heading').textContent=titles[key];
   $('browse-projects').hidden=key==='all';
-  const intro={web:'Static catalogue study · 29 December 2026 · 0–100 scale',
+  const pilotApp=cohort?.pilot&&pilotSource.workloads[cohort.pilot];
+  const intro={web:cohort?.pilot?'Preliminary · '+(pilotApp?pilotApp.title+' · '+pilotApp.size+' · 98 turns':'Six small apps · 588 turns')+' · One Mac, one session per app':'Static catalogue study · 29 December 2026 · 0–100 scale',
     tooling:'Compare clean builds, incremental edits and production output.',
     server:'Compare throughput, response times and memory at the same load.',
     engine:'Compare first results, sustained execution and memory use.',
@@ -488,6 +508,7 @@ function updateURL(){
   const url=new URL(location.href);
   url.search='';
   if(cohort)url.searchParams.set('study',cohort.plan);
+  else if(sheet==='all')url.searchParams.set('study',usePilot?'pilot-'+pilotKey:cataloguePlan);
   if(preferredView!=='charts')url.searchParams.set('view',preferredView);
   if(chosen.size)url.searchParams.set(dialog.open&&dialog.querySelector('.matrix')?'compare':'products',[...chosen].join(','));
   for(const el of document.querySelectorAll('#facets select'))if(el.value)url.searchParams.set(el.name,el.value);
@@ -580,11 +601,11 @@ function download(){
     const s=String(v??'');return '"'+(typeof v!=='number'&&/^[=+@\-\t\r]/.test(s)?"'":"")+s.replaceAll('"','""')+'"';
   }).join(',')).join('\r\n');
   const reference=cohort?rankAxis('index')[0]:null;
-  const headers=columns.flatMap(k=>k==='difference'?[options[k],'95% low','95% high','Interpretation']:[options[k]]);
+  const headers=columns.flatMap(k=>k==='difference'?(cohort?.pilot?[options[k]]:[options[k],'95% low','95% high','Interpretation']):[options[k]]);
   const rows=visible.map(e=>columns.flatMap(k=>{
     if(k==='difference'){
       const d=difference(e,reference);
-      return [d?.delta,d?.low,d?.high,d?.verdict];
+      return cohort.pilot?[d?.delta]:[d?.delta,d?.low,d?.high,d?.verdict];
     }
     return [k==='index'&&entry(e)?.failed.length?'Ineligible':raw(e,k)];
   }));
@@ -600,7 +621,7 @@ function download(){
   const text=csv([headers,...rows]);
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));
-  a.download='web-analysis-'+sheet+(cohort?.date?'-'+cohort.date:'')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  a.download='web-analysis-'+sheet+(cohort?.pilot?'-'+cohort.pilot:'')+(cohort?.date?'-'+cohort.date:'')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
 $('sheets').onclick=e=>{const btn=e.target.closest('[data-sheet]');if(btn&&!btn.disabled)chooseSheet(btn.dataset.sheet)};
 $('heads').onclick=e=>{const k=e.target.closest('[data-sort]')?.dataset.sort;if(k){desc=k===sort?!desc:(['created','index','difference'].includes(k)||k.startsWith('axis:')||(k.startsWith('metric:')&&higher(k.slice(7))));sort=k;render();$('heads').querySelector('[data-sort="'+k+'"]').focus({preventScroll:true})}};

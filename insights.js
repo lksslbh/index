@@ -47,7 +47,7 @@ function renderLeaders(){
   const main=speedKeys()[0];
   const topics=[['index','Highest Index'],[main,'Fastest '+({web:'page load',tooling:'clean build',native:'launch',engine:'first result',runtime:'startup',server:'p95 response'})[sheet]],
     ['peak_rss_mib','Lowest peak memory'],[outputKey(),'Smallest output']];
-  box.innerHTML='<div class="lead-head"><h2>Category leaders</h2><span>'+rankAxis('index').length+' eligible tools · '+studyDate(cohort)+'</span></div><div class="lead-grid">'+topics.map(([key,title])=>{
+  box.innerHTML='<div class="lead-head"><h2>Category leaders</h2><span>'+rankAxis('index').length+(cohort.pilot?' frameworks · Preliminary · ':' eligible tools · ')+studyDate(cohort)+'</span></div><div class="lead-grid">'+topics.map(([key,title])=>{
     const ranked=rankAxis(key);
     if(!ranked.length)return '';
     const value=axisValue(ranked[0],key);
